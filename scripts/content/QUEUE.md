@@ -153,10 +153,10 @@ the pages are already shown, the queries already exist, nothing new competes.
     the fact-check of the French Mississippi page). Also: "named after the
     Illinois River" is unproven for Illinois.
 
-6b. `todo` **Colorado River states, FR and ES**, the same script with a French and a Spanish
+6b. `todo` (demand weak on 28 Nov: "rio colorado" 109 in the English keyword tool; keep for a week with a free new-page slot) **Colorado River states, FR and ES**, the same script with a French and a Spanish
     text, hreflang en/fr/es both ways, linked from the French and Spanish learn hubs and rivers
     pages. Demand to check first in the Saturday reading (rio colorado, fleuve colorado).
-12. `todo` (after the reading of 28 November 2026) **Competitor gaps with demand.** Run
+12. `running` (28 Nov reading, `--volumes`: east coast states 1,105, most expensive states to live in 831, west coast states 625, commonwealth states 432, sales tax by state 420, pacific northwest 161; every climate topic 0, so no climate page. 29 Nov `35660d76a`: east and west coast answered on `/learn/states-with-oceans/`, retitled, not a new page. Next: most expensive states and commonwealth states, checked against existing pages first) (after the reading of 28 November 2026) **Competitor gaps with demand.** Run
     `python3 scripts/seo/competitor-gaps.py --volumes` and take the topics with real Bing demand.
     The likely first one is one page on the climate of the states (coldest, hottest, snowiest,
     driest, wettest), computed from NOAA data like the House-seats page, never one page per
