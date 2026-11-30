@@ -62,6 +62,10 @@ LOGO_FLAG = re.compile(r'\s*<span class="logo-flag">[^<]*</span>')
 # Source citations added by link-sources.py on 30 November 2026: the link goes,
 # its text stays, so citing a source re-dates no page.
 CITE = re.compile(r'<a href="[^"]*" rel="noopener" data-cite>(.*?)</a>', re.S)
+# The "Test yourself" game links added by link-games.py on 30 November 2026:
+# navigation, like the footer, so they re-date no page. Removed before COMMENT,
+# which would otherwise strip the markers and leave the line in.
+PRACTICE = re.compile(r'\s*<!-- practice-games -->.*?<!-- /practice-games -->', re.S)
 DECOR = re.compile('[\u2190\u2192\U0001F300-\U0001FAFF\u2600-\u26FF\u2700-\u27BF\uFE0F]')
 
 
@@ -78,6 +82,7 @@ def reader_text(html):
     html = DATE_MODIFIED.sub('', html)
     html = H1_BADGE_OLD.sub(r'\1', html)
     html = H1_BADGE_NEW.sub('<h1>', html)
+    html = PRACTICE.sub('', html)
     html = COMMENT.sub('', html)
     html = GA_BLOCK.sub('', html)
     html = THEME.sub('', html)
