@@ -36,7 +36,7 @@ OR = {'en': 'or', 'fr': 'ou', 'es': 'o'}
 STYLE = ('margin:24px 0 8px;padding:12px 16px;border-radius:10px;background:#FFFBEB;'
          'border:1px solid #F59E0B;font-size:.98rem;')
 A_STYLE = 'color:#0F2147;font-weight:800;'
-BLOCK = re.compile(r'\n?  <!-- practice-games -->.*?<!-- /practice-games -->', re.S)
+BLOCK = re.compile(r'\n?  <!-- practice-games -->.*?<!-- /practice-games -->\n?', re.S)
 
 # Fixed, checked lists (states.json keeps some pre-correction values for old grids).
 ORIGINAL13 = set('DE PA NJ GA CT MA MD SC NH VA NY NC RI'.split())
@@ -113,7 +113,7 @@ def line(lang, games, NAME):
     links = [f'<a href="{LANG[lang]}{g}/" style="{A_STYLE}">{NAME[(lang, g)]}</a>' for g in games]
     body = links[0] if len(links) == 1 else ', '.join(links[:-1]) + f' {OR[lang]} ' + links[-1]
     return (f'\n  <!-- practice-games -->\n  <p class="practice-games" style="{STYLE}"><strong>{LABEL[lang]}</strong> '
-            f'{body}.</p>\n  <!-- /practice-games -->')
+            f'{body}.</p>\n  <!-- /practice-games -->\n')
 
 
 def pick(order, start, n, skip):
