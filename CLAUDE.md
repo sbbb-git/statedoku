@@ -388,6 +388,19 @@ index, so what Bing knows is what they can cite.
 - **Lead with the answer.** The pages that earn clicks open with a direct,
   checkable answer (states and capitals, 13 colonies, electoral college,
   abbreviations). A new reference page does the same.
+- **Sources are linked, games are linked** (30 November 2026, SEO/GEO/AEO
+  audit). `scripts/link-sources.py` links the first mention of each official
+  source in a page's reading text (Census Bureau, USPS Publication 28, USGS,
+  NGS, NPS, NOAA, BEA, BLS, MERIC, National Archives, MIT Election Lab, FEMA):
+  346 links on 218 pages, marked `data-cite`. `scripts/link-games.py` puts one
+  "Test yourself" line with two or three fitting games before the date on the
+  100 EN and ES state pages, the 250 subpages and the articles that linked no
+  game (935 links on 445 pages): on 28 November Google had indexed 3 of the
+  63 game pages and never crawled `/play/`, and no state page linked a game.
+  Both are idempotent; re-run them after adding pages. `reader_text` drops
+  both (a `data-cite` link keeps its text, the game line between its
+  `practice-games` markers goes), so neither re-dates a page. Never put new
+  prose inside those markers.
 
 ## Facts on the page
 
@@ -565,7 +578,10 @@ icon, a stats icon, the languages), the day on one line,
 the grid with square cards, a small "give up" button and the mistakes as five
 circles, then a single line of small links at the foot of the page (they keep
 every hub one click from the homepage, which the click-depth audit needs).
-The rules open once on a first visit. The end of a game is a plain card under
+The rules open once on a first visit, from a small inline script right after
+their markup (since 30 November 2026: opened by game.js after the data loaded,
+they were the homepage's Largest Contentful Paint at 4.6 s on a phone; 2.4 s
+now); game.js finds the same key and leaves them alone. The end of a game is a plain card under
 the grid, no confetti. No email banner, no card list, no text block: do not
 bring them back. On a 390px phone the whole game fits one screen.
 Each clue card shows one emoji above its label, at the owner's request
