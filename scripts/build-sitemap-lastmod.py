@@ -59,6 +59,9 @@ THEME = re.compile(r'<meta name="theme-color"[^>]*>')
 # Decoration taken out on 25 October 2026, not content: the flag after the
 # name, emoji in front of a label, arrows at the end of a link.
 LOGO_FLAG = re.compile(r'\s*<span class="logo-flag">[^<]*</span>')
+# Source citations added by link-sources.py on 30 November 2026: the link goes,
+# its text stays, so citing a source re-dates no page.
+CITE = re.compile(r'<a href="[^"]*" rel="noopener" data-cite>(.*?)</a>', re.S)
 DECOR = re.compile('[\u2190\u2192\U0001F300-\U0001FAFF\u2600-\u26FF\u2700-\u27BF\uFE0F]')
 
 
@@ -80,6 +83,7 @@ def reader_text(html):
     html = THEME.sub('', html)
     html = LOGO_FLAG.sub('', html)
     html = DECOR.sub(' ', html)
+    html = CITE.sub(r'\1', html)
     # Spaces next to a tag left behind by the decoration go too, on both sides.
     return re.sub(r'\s*(<[^>]+>)\s*', r'\1', re.sub(r'\s+', ' ', html)).strip()
 
