@@ -41,7 +41,14 @@ MONTHS = {
 AUTHOR = {'@type': 'Person', 'name': 'Moses Tounby', 'url': f'{BASE}/about/'}
 PUBLISHER = {'@type': 'Organization', 'name': 'Statedoku', 'url': f'{BASE}/',
              'logo': {'@type': 'ImageObject', 'url': f'{BASE}/apple-touch-icon.png',
-                      'width': 180, 'height': 180}}
+                      'width': 180, 'height': 180},
+             # The accounts every footer links with rel="me" (30 November 2026, from the
+             # SEO/GEO/AEO audit: one entity, the same on every page, for answer engines).
+             'sameAs': ['https://x.com/statedoku', 'https://www.tiktok.com/@statedoku',
+                        'https://www.youtube.com/@Statedoku']}
+# Articles (learn/ in the three languages) say so: the WebPage carries an Article as
+# its main entity, unless the page has its own Article block already.
+ARTICLE_PATH = re.compile(r'^/((fr|es)/)?learn/[^/]+/$')
 
 
 def lastmod():
@@ -109,6 +116,13 @@ def stamp(url, modified, check):
     }
     if desc:
         block['description'] = html.unescape(desc.group(1))
+    if ARTICLE_PATH.match(url) and not art:
+        img = re.search(r'<meta property="og:image" content="([^"]*)"', s)
+        block['mainEntity'] = {'@type': 'Article', 'headline': title[:110], 'inLanguage': lang,
+                               'datePublished': published, 'dateModified': modified,
+                               'author': author, 'publisher': {'@type': 'Organization', 'name': 'Statedoku', 'url': f'{BASE}/'}}
+        if img:
+            block['mainEntity']['image'] = html.unescape(img.group(1))
     ld = ('\n  <script type="application/ld+json" data-page-dates>'
           + json.dumps(block, ensure_ascii=False).replace('</', '<\\/') + '</script>')
     new = LD.sub('', s)
