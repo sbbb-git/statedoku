@@ -15,6 +15,11 @@
     es: { 'Democratic': 'demócrata', 'Republican': 'republicano', 'Whig': 'whig', 'Federalist': 'federalista', 'Democratic-Republican': 'demócrata-republicano', 'National Republican': 'nacional republicano', 'Southern Democratic': 'demócrata del Sur', 'Constitutional Union': 'Unión Constitucional', 'Progressive': 'progresista', 'Populist': 'populista', "States' Rights Democratic": 'demócrata por los derechos de los estados', 'American Independent': 'independiente estadounidense', 'Unpledged electors and one faithless elector': 'electores no comprometidos y un elector infiel', 'Nullifier': 'anulacionista', 'Anti-Masonic': 'antimasónico', 'Liberal Republican': 'republicano liberal' }
   };
   var GREY = '#E2E8F0', NOVOTE = '#CBD5E1';
+  // Text on a coloured square: white where it reaches 4.5:1, near-black otherwise
+  // (30 November 2026: white on the Whig, Populist or no-vote squares read at 1.5 to 3.7).
+  function lum(h) { h = h.replace('#', ''); return [0, 2, 4].map(function (i) { var c = parseInt(h.substr(i, 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); })
+    .reduce(function (a, c, i) { return a + c * [0.2126, 0.7152, 0.0722][i]; }, 0); }
+  function ink(bg) { return /^#[0-9a-f]{6}$/i.test(bg) && 1.05 / (lum(bg) + 0.05) < 4.5 ? '#111827' : '#fff'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function party(lang, p) { return p ? ((PARTY[lang] || {})[p] || p) : ''; }
   function winner(st) { var b = null, n = -1; for (var k in st.ev) if (st.ev[k] > n) { n = st.ev[k]; b = k; } return b; }
@@ -108,7 +113,7 @@
     var first = firstYear(D);
     return '<div class="em-strip">' + Object.keys(D.years).map(Number).sort(function (a, b) { return a - b; }).filter(function (y) { return y >= (first[c] || 9999); }).map(function (y) {
       var st = D.years[y].states[c], w = st ? cand(D.years[y], winner(st)) : null;
-      return '<button type="button" data-y="' + y + '" title="' + y + (w ? ': ' + esc(w.name) : '') + '" style="background:' + (w ? w.color || '#64748B' : NOVOTE) + '"' + (y === sel ? ' class="on"' : '') + '><span>' + String(y).slice(2) + '</span></button>';
+      return '<button type="button" data-y="' + y + '" title="' + y + (w ? ': ' + esc(w.name) : '') + '" style="background:' + (w ? w.color || '#64748B' : NOVOTE) + ';color:' + ink(w ? w.color || '#64748B' : NOVOTE) + '"' + (y === sel ? ' class="on"' : '') + '><span>' + String(y).slice(2) + '</span></button>';
     }).join('') + '</div>';
   }
 
