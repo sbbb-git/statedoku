@@ -166,11 +166,11 @@
 <div id="sp-overlay"></div>
 
 <!-- Stats Modal -->
-<div class="modal" id="stats-modal" role="dialog" aria-modal="true">
+<div class="modal" id="stats-modal" role="dialog" aria-modal="true" aria-labelledby="stats-title">
   <div class="modal-overlay"></div>
   <div class="modal-content">
     <div class="modal-header">
-      <h3 data-i18n="stats">Statistiques</h3>
+      <h3 id="stats-title" data-i18n="stats">Statistiques</h3>
       <button class="modal-close" aria-label="Fermer">✕</button>
     </div>
     <div class="stats-grid">
@@ -184,11 +184,11 @@
 </div>
 
 <!-- How To Play Modal -->
-<div class="modal" id="howto-modal" role="dialog" aria-modal="true">
+<div class="modal" id="howto-modal" role="dialog" aria-modal="true" aria-labelledby="howto-title">
   <div class="modal-overlay"></div>
   <div class="modal-content">
     <div class="modal-header">
-      <h3 data-i18n="how_to_play">Comment jouer</h3>
+      <h3 id="howto-title" data-i18n="how_to_play">Comment jouer</h3>
       <button class="modal-close" aria-label="Fermer">✕</button>
     </div>
     <div class="howto-content">
@@ -198,12 +198,26 @@
     </div>
   </div>
 </div>
+<script>
+/* First visit: open the rules as soon as they are parsed, not after the game
+   data has loaded (30 November 2026: on a slow phone the rules were the
+   largest paint, at 4.6 s). The buttons work at once; game.js later finds the
+   key set and does not open them again. */
+(function () {
+  var m = document.getElementById('howto-modal');
+  try { if (!m || localStorage.getItem('statedoku_onboarded_v1')) return; localStorage.setItem('statedoku_onboarded_v1', '1'); } catch (e) { return; }
+  m.classList.add('open');
+  function close() { m.classList.remove('open'); }
+  ['.modal-close', '.modal-overlay', '#howto-play'].forEach(function (s) { var b = m.querySelector(s); if (b) b.addEventListener('click', close); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
 
-<div class="modal" id="email-modal" role="dialog" aria-modal="true">
+<div class="modal" id="email-modal" role="dialog" aria-modal="true" aria-labelledby="email-title">
   <div class="modal-overlay"></div>
   <div class="modal-content email-modal-content">
     <div class="modal-header">
-      <h3 data-i18n="email_modal_title">Un puzzle. Chaque jour. Dans ta boîte.</h3>
+      <h3 id="email-title" data-i18n="email_modal_title">Un puzzle. Chaque jour. Dans ta boîte.</h3>
       <button class="modal-close" aria-label="Fermer">✕</button>
     </div>
     <div class="email-body">
