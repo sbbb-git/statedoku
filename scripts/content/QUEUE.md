@@ -165,6 +165,14 @@ the pages are already shown, the queries already exist, nothing new competes.
 
 ## Deepen what already ranks
 
+13. `todo` **Cost-of-living pages, one dataset.** `/learn/states-by-cost-of-living/` contradicts
+    `/learn/most-expensive-states/` (fact-check of 30 Nov 2026): NY 4th ~135 vs AK above NY in the
+    2025 annual average, MA ~146 vs 148.5, CA ~138 vs 143.1, Mississippi called the cheapest vs
+    Oklahoma 84.7, Oregon and New Hampshire in its top 10. Take one table (C2ER 2025 annual average
+    as published by MERIC, primary read; the archive was unreachable on 30 Nov) for all 50 states,
+    put it on `states-by-cost-of-living` and make `most-expensive-states` quote the same figures;
+    the bottom five (OK, MS, WV, AL, KS) and Vermont 113.5 are unverified. Then link the two pages.
+
 7. `done 2026-11-26 bc3ed9b42` (`img/maps/great-lakes-states.svg` by `scripts/build-great-lakes-map.py`, lakes from Natural Earth 1:50m projected with the map's Albers; fact-checker 30 claims, 0 wrong; FR and ES Great Lakes pages, if any, not touched) **Great Lakes map** on `/learn/states-with-great-lakes/`: the eight
    states and which lakes each touches, on a map. Demand: "great lakes map" 6,572.
 8. `done 2026-11-27 2ce45359b` (`img/maps/national-parks-by-state.svg` by `scripts/build-national-parks-map.py`, 64 parks asserted; the count moved from 63 to 64 on the four parks pages and the hub after Chiricahua, 20 October 2026; fact-checker 24 claims, 0 wrong, 2 stale sentences fixed) **National parks map** on `/learn/national-parks-by-state/`: parks per
