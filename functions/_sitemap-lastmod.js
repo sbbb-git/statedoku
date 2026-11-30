@@ -5,7 +5,7 @@
 // cache-bust pass rewrites 2,000 pages without changing a word, and
 // stamping them all as fresh is what gets lastmod discounted.
 export const LASTMOD = {
-  "/": "2026-11-16",
+  "/": "2026-11-30",
   "/about/": "2026-11-22",
   "/api/": "2026-08-07",
   "/archive/": "2026-10-25",
@@ -15,7 +15,7 @@ export const LASTMOD = {
   "/careers/marketing-growth-intern/": "2026-11-30",
   "/careers/web-developer-intern/": "2026-11-30",
   "/cities/": "2026-10-07",
-  "/es/": "2026-11-16",
+  "/es/": "2026-11-30",
   "/es/about/": "2026-11-19",
   "/es/archive/": "2026-10-25",
   "/es/aviso-legal/": "2026-10-05",
@@ -160,7 +160,7 @@ export const LASTMOD = {
   "/es/widgets/": "2026-10-25",
   "/facts/": "2026-11-04",
   "/faq/": "2026-10-25",
-  "/fr/": "2026-11-16",
+  "/fr/": "2026-11-30",
   "/fr/about/": "2026-11-19",
   "/fr/archive/": "2026-10-25",
   "/fr/faq/": "2026-10-25",
