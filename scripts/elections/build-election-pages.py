@@ -106,7 +106,7 @@ T = {
      ('Which state has picked the winner most often since 1976?', f'Ohio, in 12 of the {F["n76"]} elections; the only miss was 2020.'),
      (f'Which states changed sides between {F["prev"]} and {F["last"]}?', f'{names("en", F["flips"])}, all from the Democratic to the Republican candidate.')]),
  'fr': dict(
-   title='Cartes des élections présidentielles américaines par État, 1804 à 2024 | Statedoku',
+   title='Présidentielles américaines par État, cartes de 1804 à 2024 | Statedoku',
    desc="Toutes les présidentielles américaines sur une carte interactive, de 1804 à 2024 : qui a gagné chaque État, les grands électeurs et le vote populaire.",
    h1='Les élections présidentielles américaines État par État, de 1804 à 2024', crumb='Cartes des présidentielles',
    sub="Choisissez une année pour voir qui a gagné chaque État, et touchez un État pour tout son historique.",
@@ -131,7 +131,7 @@ T = {
      ('Quel État a le plus souvent voté pour le vainqueur depuis 1976 ?', f"L'Ohio, à 12 des {F['n76']} élections ; la seule erreur est 2020."),
      (f"Quels États ont changé de camp entre {F['prev']} et {F['last']} ?", f"{names('fr', F['flips'])}, tous passés du candidat démocrate au candidat républicain.")]),
  'es': dict(
-   title='Mapas de las elecciones presidenciales de EE. UU. por estado, 1804 a 2024 | Statedoku',
+   title='Mapas electorales de EE. UU. por estado, 1804 a 2024 | Statedoku',
    desc='Todas las elecciones presidenciales de EE. UU. en un mapa interactivo, de 1804 a 2024: quién ganó cada estado, votos electorales y voto popular.',
    h1='Elecciones presidenciales de EE. UU. estado por estado, de 1804 a 2024', crumb='Mapas de las presidenciales',
    sub='Elige un año para ver quién ganó cada estado y toca un estado para ver todo su historial.',

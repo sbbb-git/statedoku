@@ -428,7 +428,7 @@ for i, (n, d, new) in enumerate(versions):
     rows_es.append(f'        <tr><td><strong>{n}</strong></td><td>{fmt_es(d)}</td><td>{span}</td><td>{added}</td></tr>')
 TABLE_ES = '\n'.join(rows_es)
 
-TITLE_ES = 'Bandera de Estados Unidos: 50 estrellas, 13 franjas y 27 versiones'
+TITLE_ES = 'Bandera de Estados Unidos: 50 estrellas y 27 versiones'
 DESC_ES = ('La bandera de Estados Unidos tiene 50 estrellas, una por estado, y 13 franjas por las colonias originales. '
            'Sus 27 versiones desde 1777, estado por estado.')
 assert 70 <= len(DESC_ES) <= 160, len(DESC_ES)

@@ -294,7 +294,7 @@ def job_page(o):
         'workHours': '20 hours per week',
         'directApply': False,
     }
-    title = f'{o["title"]}, paid remote internship in New York | Statedoku'
+    title = f'{o["title"]}: paid, remote, New York | Statedoku'
     out = head(title, o['meta'], path,
                ld(posting) + crumbs([('Home', '/'), ('Careers', '/careers/'), (o['title'], path)]))
     out += (f'    <p class="legal-meta"><a href="/careers/">Careers</a></p>\n'

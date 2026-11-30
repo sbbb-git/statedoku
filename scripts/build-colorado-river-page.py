@@ -16,7 +16,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = 'https://statedoku.com/learn/colorado-river-states/'
-TITLE = 'Colorado River States: the 7 Basin States and the 5 on the River'
+TITLE = 'Colorado River States and the 7 Basin States'
 DESC = ('The Colorado River runs through or along 5 states and its basin covers 7. Map, the 1922 compact, '
         'Hoover and Glen Canyon dams, source and mouth.')
 assert 70 <= len(DESC) <= 160, len(DESC)
