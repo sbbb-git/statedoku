@@ -6,7 +6,7 @@
 // stamping them all as fresh is what gets lastmod discounted.
 export const LASTMOD = {
   "/": "2026-11-30",
-  "/about/": "2026-11-22",
+  "/about/": "2026-12-01",
   "/api/": "2026-08-07",
   "/archive/": "2026-10-25",
   "/careers/": "2026-11-22",
@@ -16,7 +16,7 @@ export const LASTMOD = {
   "/careers/web-developer-intern/": "2026-11-30",
   "/cities/": "2026-10-07",
   "/es/": "2026-11-30",
-  "/es/about/": "2026-11-19",
+  "/es/about/": "2026-12-01",
   "/es/archive/": "2026-10-25",
   "/es/aviso-legal/": "2026-10-05",
   "/es/faq/": "2026-10-07",
@@ -161,7 +161,7 @@ export const LASTMOD = {
   "/facts/": "2026-11-04",
   "/faq/": "2026-10-25",
   "/fr/": "2026-11-30",
-  "/fr/about/": "2026-11-19",
+  "/fr/about/": "2026-12-01",
   "/fr/archive/": "2026-10-25",
   "/fr/faq/": "2026-10-25",
   "/fr/how-to-play/": "2026-10-25",
