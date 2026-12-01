@@ -159,10 +159,16 @@ publisher content" the AdSense policy names, ads must sit 150 px from a game,
 and Google had indexed none of them. Ads belong on the articles and state
 pages, never on a page whose main content is the game.
 The three homepages are game screens too: since 7 October they carry no
-`ad-slot` (two used to sit inside the solved and game-over banners). They keep
-the `adsbygoogle.js` tag and the `google-adsense-account` meta in the head,
-which is how AdSense verifies the site; if Auto ads are ever switched on,
-exclude the homepages and `play/` in the AdSense console.
+`ad-slot` (two used to sit inside the solved and game-over banners). Since
+1 December 2026, at the owner's choice after the SEO/GEO/AEO audit, they keep
+only the `google-adsense-account` meta in the head, which verifies the site,
+and load no `adsbygoogle.js`: about 270 KB and 0.8 s of main thread on a phone
+for a screen that shows no ad, and without the script Auto ads cannot serve on
+the game. `js/ads.js` loads the script only to fill an ad slot, and the
+homepages have none, so `ADS_ENABLED` does not bring it back. If AdSense asks
+to verify the site again, choose the meta tag method in the console; do not
+put the script back on the homepages. Still exclude `play/` from Auto ads in
+the console if they are switched on (the game pages carry no script either).
 Nine more followed the same day, missed by the first filter because their slugs
 said "mondial" or did not name the tournament: six French World Cup 2026 pages,
 the Estadio Azteca history and the two USA-Mexico soccer rivalry pages, 6 Bing
@@ -600,9 +606,9 @@ the ends of links were taken out of every page (`reader_text` ignores them,
 so that dated no page). Keep it that way: no emoji to decorate a heading, a
 chip or a link (the clue cards are the one exception); the flag is an image.
 
-About 390 KB of the homepage's 808 KB on a phone (25 October 2026) is the
-AdSense script and what it pulls in, kept for site verification during the
-review; GA4 is 178 KB more. Our own files are about 190 KB.
+About 390 KB of the homepage's 808 KB on a phone (25 October 2026) was the
+AdSense script and what it pulls in; it left the homepages on 1 December 2026
+(above). GA4 is 178 KB more, after consent only. Our own files are about 190 KB.
 
 **One hint per grid, from 17 November 2026** (owner's choice after the
 16 November audit: 26% of finished grids won, 43% of shown grids got a first
