@@ -270,7 +270,7 @@ def page(lang):
     <div class="related-grid">{rel}</div>
   </div>
   <div class="ad-slot ad-slot-inline" data-ad-slot="PLACEHOLDER_LEARN_BOTTOM" data-ad-format="auto"></div>
-</main>{footer.replace("</body>", '<script src="/js/election-map.js?v=2" defer></script>' + chr(10) + "</body>", 1)}'''
+</main>{footer.replace("</body>", '<script src="/js/election-map.js?v=3" defer></script>' + chr(10) + "</body>", 1)}'''
 
 
 DASHES = re.compile('[‐-―−]')

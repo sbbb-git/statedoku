@@ -403,7 +403,10 @@ index, so what Bing knows is what they can cite.
   100 EN and ES state pages, the 250 subpages and the articles that linked no
   game (935 links on 445 pages): on 28 November Google had indexed 3 of the
   63 game pages and never crawled `/play/`, and no state page linked a game.
-  Both are idempotent; re-run them after adding pages. `reader_text` drops
+  Both are idempotent; re-run them after adding pages, and after any page
+  generator (`build-election-pages.py`, `build-house-seats-page.py`,
+  `build-colorado-river-page.py`, `build-us-flag-page.py`...), which rewrites
+  its pages whole and drops both. `reader_text` drops
   both (a `data-cite` link keeps its text, the game line between its
   `practice-games` markers goes), so neither re-dates a page. Never put new
   prose inside those markers.
@@ -426,8 +429,11 @@ and must report 0 differences; run it after any edit that quotes a highpoint.
 
 Data articles are generated, not hand-typed. `scripts/build-house-seats-page.py`
 builds the three House-seats pages from the Census apportionment file in
-`scripts/data/` and asserts every figure its prose quotes; edit the script, not
-the HTML, and re-run it after the 2030 census.
+`scripts/data/`, computes the figures its prose quotes and asserts the main
+ones (36 asserts; on 1 December 2026 a fact-check found the seat changes,
+Ohio's 15, California's growth, Florida's ratio and the South's range
+computed but not asserted, all correct); edit the script, not the HTML, and
+re-run it after the 2030 census.
 
 On 5 October about 300 errors were corrected on the state subpages and 333 in
 the learn articles, each one confirmed by a second, independent check before
@@ -505,7 +511,7 @@ built by `scripts/elections/build-election-data.py` from the National Archives
 pages (parsed by `parse-nara.py`, public domain) and MIT Election Lab's file
 (CC0), both kept in `scripts/elections/sources/`; it asserts every state's
 popular-vote winner against its electoral votes and the national totals. Pages:
-`build-election-pages.py` (every figure in the prose computed and asserted)
+`build-election-pages.py` (the figures in the prose computed, the main ones asserted)
 and `add-state-voting.py` (idempotent, between `<!-- state-voting -->`
 markers); the map is `js/election-map.js`. After the 2028 election: add the
 year to the sources, re-run the three scripts. Step 2, agreed with the owner,
