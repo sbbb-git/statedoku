@@ -357,7 +357,7 @@ export const LASTMOD = {
   "/regions/mountain/": "2026-08-09",
   "/regions/new-england/": "2026-11-04",
   "/regions/northeast/": "2026-10-28",
-  "/regions/pacific/": "2026-11-26",
+  "/regions/pacific/": "2026-12-02",
   "/regions/south-atlantic/": "2026-10-07",
   "/regions/south/": "2026-11-28",
   "/regions/west-north-central/": "2026-11-04",
