@@ -165,7 +165,14 @@ the pages are already shown, the queries already exist, nothing new competes.
 
 ## Deepen what already ranks
 
-13. `todo` **Cost-of-living pages, one dataset.** `/learn/states-by-cost-of-living/` contradicts
+13b. `todo` **The other cost-of-living pages on the same data.** `/learn/cheapest-states-to-live/`
+    still calls Mississippi the cheapest (84.6) and Hawaii "about 189"; MERIC Q3 2026 has Oklahoma
+    83.8, Mississippi 86.6, Hawaii 186.0 (fact-check of 3 Dec). `/fr/learn/etats-moins-chers-vivre/`
+    quotes the 2025 annual figures (labelled, so not false, but NY and AK ranked the other way round).
+    Point both at `meric-2026q3.json` and extend `build-cost-of-living.py` to check them. The Spanish
+    page uses BEA RPP 2023, a different measure, and stays.
+
+13. `done 2026-12-03` (both pages now quote MERIC Q3 2026 only, read from meric.mo.gov and saved in `scripts/data/cost-of-living/meric-2026q3.json`; `scripts/build-cost-of-living.py` writes the three tables and checks every state figure in the prose against the data; follow-up 13b) **Cost-of-living pages, one dataset.** `/learn/states-by-cost-of-living/` contradicts
     `/learn/most-expensive-states/` (fact-check of 30 Nov 2026): NY 4th ~135 vs AK above NY in the
     2025 annual average, MA ~146 vs 148.5, CA ~138 vs 143.1, Mississippi called the cheapest vs
     Oklahoma 84.7, Oregon and New Hampshire in its top 10. Take one table (C2ER 2025 annual average

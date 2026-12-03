@@ -1,0 +1,476 @@
+{
+ "source": "MERIC, Cost of Living Data Series (C2ER data), https://meric.mo.gov/data/cost-living-data-series",
+ "period": "third quarter 2026",
+ "read": "2026-12-03",
+ "note": "US = 100. MERIC averages the participating cities and metro areas of each state. DC and Puerto Rico are kept but are not states.",
+ "states": {
+  "Oklahoma": {
+   "index": 83.8,
+   "grocery": 94.5,
+   "housing": 66.8,
+   "utilities": 97.5,
+   "transportation": 86.3,
+   "health": 95.8,
+   "misc": 88.2
+  },
+  "Mississippi": {
+   "index": 86.6,
+   "grocery": 94.0,
+   "housing": 71.3,
+   "utilities": 94.9,
+   "transportation": 90.2,
+   "health": 86.7,
+   "misc": 93.6
+  },
+  "Alabama": {
+   "index": 86.9,
+   "grocery": 96.4,
+   "housing": 69.7,
+   "utilities": 95.9,
+   "transportation": 89.7,
+   "health": 87.5,
+   "misc": 94.7
+  },
+  "West Virginia": {
+   "index": 87.9,
+   "grocery": 96.4,
+   "housing": 70.7,
+   "utilities": 92.2,
+   "transportation": 99.2,
+   "health": 89.6,
+   "misc": 94.9
+  },
+  "Kansas": {
+   "index": 88.8,
+   "grocery": 95.2,
+   "housing": 77.1,
+   "utilities": 97.5,
+   "transportation": 91.9,
+   "health": 93.3,
+   "misc": 92.5
+  },
+  "Missouri": {
+   "index": 88.8,
+   "grocery": 95.7,
+   "housing": 78.9,
+   "utilities": 93.7,
+   "transportation": 87.3,
+   "health": 95.2,
+   "misc": 92.7
+  },
+  "Iowa": {
+   "index": 89.1,
+   "grocery": 96.7,
+   "housing": 76.1,
+   "utilities": 88.2,
+   "transportation": 96.3,
+   "health": 95.5,
+   "misc": 94.6
+  },
+  "Arkansas": {
+   "index": 89.1,
+   "grocery": 93.8,
+   "housing": 77.7,
+   "utilities": 97.1,
+   "transportation": 90.8,
+   "health": 85.9,
+   "misc": 95.2
+  },
+  "Tennessee": {
+   "index": 90.0,
+   "grocery": 96.6,
+   "housing": 81.7,
+   "utilities": 87.2,
+   "transportation": 89.8,
+   "health": 89.2,
+   "misc": 95.1
+  },
+  "Indiana": {
+   "index": 90.6,
+   "grocery": 98.2,
+   "housing": 78.6,
+   "utilities": 94.8,
+   "transportation": 97.1,
+   "health": 94.7,
+   "misc": 94.4
+  },
+  "Nebraska": {
+   "index": 90.9,
+   "grocery": 98.9,
+   "housing": 77.8,
+   "utilities": 89.6,
+   "transportation": 89.3,
+   "health": 104.5,
+   "misc": 97.6
+  },
+  "Georgia": {
+   "index": 91.0,
+   "grocery": 97.4,
+   "housing": 78.2,
+   "utilities": 97.9,
+   "transportation": 93.3,
+   "health": 99.1,
+   "misc": 95.8
+  },
+  "North Dakota": {
+   "index": 91.0,
+   "grocery": 94.6,
+   "housing": 78.3,
+   "utilities": 84.0,
+   "transportation": 96.2,
+   "health": 107.0,
+   "misc": 98.6
+  },
+  "New Mexico": {
+   "index": 91.1,
+   "grocery": 96.1,
+   "housing": 84.1,
+   "utilities": 80.9,
+   "transportation": 93.4,
+   "health": 101.3,
+   "misc": 95.4
+  },
+  "Texas": {
+   "index": 91.1,
+   "grocery": 95.7,
+   "housing": 78.0,
+   "utilities": 101.0,
+   "transportation": 93.8,
+   "health": 98.1,
+   "misc": 96.5
+  },
+  "Louisiana": {
+   "index": 91.8,
+   "grocery": 95.5,
+   "housing": 82.9,
+   "utilities": 84.3,
+   "transportation": 95.4,
+   "health": 93.9,
+   "misc": 98.6
+  },
+  "South Dakota": {
+   "index": 91.9,
+   "grocery": 97.5,
+   "housing": 85.6,
+   "utilities": 84.0,
+   "transportation": 96.4,
+   "health": 104.2,
+   "misc": 93.9
+  },
+  "Ohio": {
+   "index": 92.3,
+   "grocery": 98.2,
+   "housing": 83.7,
+   "utilities": 99.8,
+   "transportation": 93.8,
+   "health": 92.5,
+   "misc": 95.0
+  },
+  "Michigan": {
+   "index": 92.5,
+   "grocery": 99.0,
+   "housing": 83.5,
+   "utilities": 97.6,
+   "transportation": 99.0,
+   "health": 88.3,
+   "misc": 95.0
+  },
+  "South Carolina": {
+   "index": 92.6,
+   "grocery": 99.3,
+   "housing": 80.1,
+   "utilities": 95.9,
+   "transportation": 95.8,
+   "health": 97.6,
+   "misc": 98.1
+  },
+  "Kentucky": {
+   "index": 93.0,
+   "grocery": 100.8,
+   "housing": 79.0,
+   "utilities": 87.5,
+   "transportation": 95.4,
+   "health": 93.3,
+   "misc": 102.5
+  },
+  "Wyoming": {
+   "index": 93.3,
+   "grocery": 99.7,
+   "housing": 84.9,
+   "utilities": 94.8,
+   "transportation": 91.3,
+   "health": 99.8,
+   "misc": 97.1
+  },
+  "Minnesota": {
+   "index": 93.8,
+   "grocery": 99.8,
+   "housing": 80.1,
+   "utilities": 95.5,
+   "transportation": 95.2,
+   "health": 111.1,
+   "misc": 99.8
+  },
+  "Illinois": {
+   "index": 95.2,
+   "grocery": 99.5,
+   "housing": 84.4,
+   "utilities": 100.4,
+   "transportation": 101.9,
+   "health": 103.9,
+   "misc": 98.5
+  },
+  "North Carolina": {
+   "index": 96.6,
+   "grocery": 101.2,
+   "housing": 89.9,
+   "utilities": 96.7,
+   "transportation": 93.2,
+   "health": 106.1,
+   "misc": 99.8
+  },
+  "Pennsylvania": {
+   "index": 97.0,
+   "grocery": 99.2,
+   "housing": 88.2,
+   "utilities": 109.2,
+   "transportation": 101.4,
+   "health": 96.5,
+   "misc": 99.7
+  },
+  "Wisconsin": {
+   "index": 97.8,
+   "grocery": 99.7,
+   "housing": 96.5,
+   "utilities": 93.9,
+   "transportation": 95.4,
+   "health": 102.2,
+   "misc": 99.0
+  },
+  "Idaho": {
+   "index": 98.0,
+   "grocery": 97.8,
+   "housing": 99.6,
+   "utilities": 72.0,
+   "transportation": 107.7,
+   "health": 103.1,
+   "misc": 100.0
+  },
+  "Virginia": {
+   "index": 99.4,
+   "grocery": 100.1,
+   "housing": 99.2,
+   "utilities": 99.2,
+   "transportation": 98.4,
+   "health": 97.9,
+   "misc": 99.8
+  },
+  "Utah": {
+   "index": 100.2,
+   "grocery": 98.1,
+   "housing": 107.8,
+   "utilities": 88.2,
+   "transportation": 102.3,
+   "health": 89.9,
+   "misc": 98.4
+  },
+  "Puerto Rico": {
+   "index": 100.7,
+   "grocery": 107.9,
+   "housing": 96.9,
+   "utilities": 162.3,
+   "transportation": 92.2,
+   "health": 68.7,
+   "misc": 92.2
+  },
+  "Delaware": {
+   "index": 101.6,
+   "grocery": 103.1,
+   "housing": 100.7,
+   "utilities": 99.6,
+   "transportation": 98.4,
+   "health": 102.2,
+   "misc": 102.8
+  },
+  "Florida": {
+   "index": 101.6,
+   "grocery": 105.2,
+   "housing": 103.8,
+   "utilities": 96.0,
+   "transportation": 98.7,
+   "health": 100.7,
+   "misc": 100.3
+  },
+  "Nevada": {
+   "index": 102.3,
+   "grocery": 103.3,
+   "housing": 111.8,
+   "utilities": 81.2,
+   "transportation": 114.0,
+   "health": 101.4,
+   "misc": 95.8
+  },
+  "Colorado": {
+   "index": 102.6,
+   "grocery": 101.0,
+   "housing": 108.0,
+   "utilities": 87.1,
+   "transportation": 96.3,
+   "health": 103.4,
+   "misc": 103.9
+  },
+  "Arizona": {
+   "index": 107.8,
+   "grocery": 100.2,
+   "housing": 119.9,
+   "utilities": 100.9,
+   "transportation": 103.7,
+   "health": 97.4,
+   "misc": 105.0
+  },
+  "New Hampshire": {
+   "index": 109.6,
+   "grocery": 99.9,
+   "housing": 116.0,
+   "utilities": 116.1,
+   "transportation": 103.3,
+   "health": 105.1,
+   "misc": 108.8
+  },
+  "Montana": {
+   "index": 109.6,
+   "grocery": 102.1,
+   "housing": 124.7,
+   "utilities": 82.3,
+   "transportation": 104.3,
+   "health": 106.9,
+   "misc": 108.3
+  },
+  "Oregon": {
+   "index": 110.8,
+   "grocery": 105.1,
+   "housing": 120.0,
+   "utilities": 96.9,
+   "transportation": 118.3,
+   "health": 114.9,
+   "misc": 106.1
+  },
+  "Rhode Island": {
+   "index": 112.3,
+   "grocery": 104.0,
+   "housing": 119.0,
+   "utilities": 123.6,
+   "transportation": 100.0,
+   "health": 103.3,
+   "misc": 111.7
+  },
+  "Washington": {
+   "index": 113.3,
+   "grocery": 106.1,
+   "housing": 120.2,
+   "utilities": 98.9,
+   "transportation": 129.0,
+   "health": 110.5,
+   "misc": 110.5
+  },
+  "Maine": {
+   "index": 114.0,
+   "grocery": 101.7,
+   "housing": 133.3,
+   "utilities": 122.8,
+   "transportation": 100.8,
+   "health": 114.9,
+   "misc": 103.5
+  },
+  "Connecticut": {
+   "index": 114.1,
+   "grocery": 105.9,
+   "housing": 124.8,
+   "utilities": 123.0,
+   "transportation": 103.9,
+   "health": 109.6,
+   "misc": 109.4
+  },
+  "Vermont": {
+   "index": 114.2,
+   "grocery": 102.4,
+   "housing": 129.6,
+   "utilities": 112.6,
+   "transportation": 103.5,
+   "health": 108.9,
+   "misc": 109.9
+  },
+  "New Jersey": {
+   "index": 116.4,
+   "grocery": 106.7,
+   "housing": 140.4,
+   "utilities": 105.2,
+   "transportation": 101.7,
+   "health": 115.8,
+   "misc": 106.3
+  },
+  "Maryland": {
+   "index": 119.9,
+   "grocery": 108.5,
+   "housing": 146.7,
+   "utilities": 114.4,
+   "transportation": 104.1,
+   "health": 106.0,
+   "misc": 109.0
+  },
+  "Alaska": {
+   "index": 127.1,
+   "grocery": 124.9,
+   "housing": 128.8,
+   "utilities": 150.7,
+   "transportation": 114.9,
+   "health": 132.0,
+   "misc": 123.0
+  },
+  "New York": {
+   "index": 127.2,
+   "grocery": 102.0,
+   "housing": 178.5,
+   "utilities": 105.5,
+   "transportation": 107.3,
+   "health": 109.5,
+   "misc": 106.4
+  },
+  "District of Columbia": {
+   "index": 135.3,
+   "grocery": 108.1,
+   "housing": 193.6,
+   "utilities": 108.5,
+   "transportation": 105.8,
+   "health": 119.2,
+   "misc": 112.8
+  },
+  "California": {
+   "index": 137.9,
+   "grocery": 109.4,
+   "housing": 183.6,
+   "utilities": 139.1,
+   "transportation": 136.8,
+   "health": 109.2,
+   "misc": 114.6
+  },
+  "Massachusetts": {
+   "index": 148.6,
+   "grocery": 105.1,
+   "housing": 215.6,
+   "utilities": 156.0,
+   "transportation": 107.4,
+   "health": 129.1,
+   "misc": 120.8
+  },
+  "Hawaii": {
+   "index": 186.0,
+   "grocery": 134.3,
+   "housing": 307.1,
+   "utilities": 196.4,
+   "transportation": 137.4,
+   "health": 110.9,
+   "misc": 123.3
+  }
+ }
+}

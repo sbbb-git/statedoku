@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Cost-of-living tables from one dataset: MERIC's state index for one quarter.
+
+Reads scripts/data/cost-of-living/meric-<period>.json (read from
+meric.mo.gov, US = 100; DC and Puerto Rico are kept there but are not
+states) and writes, between <!-- col:<name> --> markers:
+  learn/most-expensive-states/   col:top10   the ten highest of the 50 states
+  learn/states-by-cost-of-living/ col:cheap10 and col:dear10, index and housing
+Then checks every figure the two pages quote next to a state name against
+the data, so a new quarter cannot leave an old number in the prose: run it,
+read what it reports, fix the prose, run it again. Ranks are over the 50
+states only.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / 'scripts' / 'data' / 'cost-of-living' / 'meric-2026q3.json'
+EXP = ROOT / 'learn' / 'most-expensive-states' / 'index.html'
+ALL = ROOT / 'learn' / 'states-by-cost-of-living' / 'index.html'
+
+d = json.loads(DATA.read_text(encoding='utf-8'))
+S = {k: v for k, v in d['states'].items() if k not in ('District of Columbia', 'Puerto Rico')}
+assert len(S) == 50, len(S)
+SLUG = {s['names']['en']: s['names']['en'].lower().replace(' ', '-')
+        for s in json.loads((ROOT / 'data' / 'states.json').read_text(encoding='utf-8'))}
+dear = sorted(S, key=lambda k: -S[k]['index'])
+cheap = sorted(S, key=lambda k: S[k]['index'])
+
+
+def link(n):
+    return f'<a href="/states/{SLUG[n]}/">{n}</a>'
+
+
+def rank_rows(names, cols):
+    out = []
+    for i, n in enumerate(names, 1):
+        # Equal indexes share a rank, as in MERIC's own table.
+        i = 1 + sum(1 for m in names if (S[m]['index'] > S[n]['index']) == (names is dear) and S[m]['index'] != S[n]['index'])
+        cells = ''.join(f'<td>{S[n][c]:.1f}</td>' for c in cols)
+        out.append(f'        <tr><td>{i}</td><td>{link(n)}</td>{cells}</tr>')
+    return '\n'.join(out)
+
+
+def put(html, name, body):
+    a, b = f'<!-- col:{name} -->', f'<!-- /col:{name} -->'
+    i, j = html.index(a) + len(a), html.index(b)
+    return html[:i] + '\n' + body + '\n        ' + html[j:]
+
+
+exp = EXP.read_text(encoding='utf-8')
+exp = put(exp, 'top10', rank_rows(dear[:10], ['index']))
+EXP.write_text(exp, encoding='utf-8')
+allp = ALL.read_text(encoding='utf-8')
+allp = put(allp, 'cheap10', rank_rows(cheap[:10], ['index', 'housing']))
+allp = put(allp, 'dear10', rank_rows(dear[:10], ['index', 'housing']))
+ALL.write_text(allp, encoding='utf-8')
+
+# Every figure in the reading text that follows a state name must be one of
+# that state's seven values ("N in <State>" counts for the state after it).
+# A sentence that names several states, like a range, is accepted when the
+# figure belongs to any state named in that sentence.
+names = sorted(list(S) + ['District of Columbia'], key=len, reverse=True)
+allv = {**S, 'District of Columbia': d['states']['District of Columbia']}
+name_re = re.compile('|'.join(re.escape(n) for n in names))
+bad = checked = 0
+for path in (EXP, ALL):
+    text = re.sub(r'<script[^>]*>.*?</script>|<style[^>]*>.*?</style>', ' ', path.read_text(encoding='utf-8'), flags=re.S)
+    text = re.sub(r'<!-- col:\w+ -->.*?<!-- /col:\w+ -->', ' ', text, flags=re.S)
+    text = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', text))
+    for sent in re.split(r'(?<=[.!?])\s', text):
+        found = [(m.start(), m.end(), m.group(0)) for m in name_re.finditer(sent)]
+        for m in re.finditer(r'\b(\d{2,3}\.\d)\b', sent):
+            after = re.match(r'\s+in\s+(' + name_re.pattern + ')', sent[m.end():])
+            before = [f for f in found if f[1] <= m.start() and m.start() - f[1] <= 60]
+            if after:
+                n = after.group(1)
+            elif before:
+                n = max(before)[2]
+            else:
+                continue
+            v = float(m.group(1))
+            checked += 1
+            if v in allv[n].values() or any(v in allv[f[2]].values() for f in found):
+                continue
+            bad += 1
+            print(f'{path.relative_to(ROOT)}: {n} quoted at {v}, data has index {allv[n]["index"]}')
+print(f'tables written: top 10, cheapest 10, most expensive 10 ({d["period"]}); {checked} quoted figures checked, {bad} wrong')
+sys.exit(1 if bad else 0)
