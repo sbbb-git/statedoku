@@ -165,7 +165,7 @@ the pages are already shown, the queries already exist, nothing new competes.
 
 ## Deepen what already ranks
 
-13b. `todo` **The other cost-of-living pages on the same data.** `/learn/cheapest-states-to-live/`
+13b. `running` (EN `done 2026-12-04 563137d15`: `/learn/cheapest-states-to-live/` on MERIC Q3 2026, checked by `build-cost-of-living.py`; left: the French page, and the Spanish page that uses BEA RPP 2023 and names another cheapest state, to be labelled clearly or moved to the same data) **The other cost-of-living pages on the same data.** `/learn/cheapest-states-to-live/`
     still calls Mississippi the cheapest (84.6) and Hawaii "about 189"; MERIC Q3 2026 has Oklahoma
     83.8, Mississippi 86.6, Hawaii 186.0 (fact-check of 3 Dec). `/fr/learn/etats-moins-chers-vivre/`
     quotes the 2025 annual figures (labelled, so not false, but NY and AK ranked the other way round).
