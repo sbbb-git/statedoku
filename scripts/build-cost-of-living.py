@@ -6,8 +6,9 @@ meric.mo.gov, US = 100; DC and Puerto Rico are kept there but are not
 states) and writes, between <!-- col:<name> --> markers:
   learn/most-expensive-states/   col:top10   the ten highest of the 50 states
   learn/states-by-cost-of-living/ col:cheap10 and col:dear10, index and housing
-Then checks every figure the two pages quote next to a state name against
-the data, so a new quarter cannot leave an old number in the prose: run it,
+  learn/cheapest-states-to-live/  col:cheapcap, index, housing and capital
+Then checks every figure the three pages quote next to a state name against
+the data (visible text only, not JSON-LD), so a new quarter cannot leave an old number in the prose: run it,
 read what it reports, fix the prose, run it again. Ranks are over the 50
 states only.
 """
@@ -20,12 +21,14 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'scripts' / 'data' / 'cost-of-living' / 'meric-2026q3.json'
 EXP = ROOT / 'learn' / 'most-expensive-states' / 'index.html'
 ALL = ROOT / 'learn' / 'states-by-cost-of-living' / 'index.html'
+CHEAP = ROOT / 'learn' / 'cheapest-states-to-live' / 'index.html'
 
 d = json.loads(DATA.read_text(encoding='utf-8'))
 S = {k: v for k, v in d['states'].items() if k not in ('District of Columbia', 'Puerto Rico')}
 assert len(S) == 50, len(S)
-SLUG = {s['names']['en']: s['names']['en'].lower().replace(' ', '-')
-        for s in json.loads((ROOT / 'data' / 'states.json').read_text(encoding='utf-8'))}
+_ST = json.loads((ROOT / 'data' / 'states.json').read_text(encoding='utf-8'))
+SLUG = {s['names']['en']: s['names']['en'].lower().replace(' ', '-') for s in _ST}
+CAPITAL = {s['names']['en']: s['capital'] for s in _ST}
 dear = sorted(S, key=lambda k: -S[k]['index'])
 cheap = sorted(S, key=lambda k: S[k]['index'])
 
@@ -35,12 +38,12 @@ def link(n):
 
 
 def rank_rows(names, cols, desc):
-    """Rank over all 50 states, highest first when desc; equal indexes share a rank, as in MERIC's table."""
+    """Rank over all 50 states, highest first when desc; equal indexes share a rank, (MERIC prints its ranks without gaps; these use the usual 1, 2, 2, 4)."""
     out = []
     for n in names:
         v = S[n]['index']
         i = 1 + sum(1 for m in S if (S[m]['index'] > v if desc else S[m]['index'] < v))
-        cells = ''.join(f'<td>{S[n][c]:.1f}</td>' for c in cols)
+        cells = ''.join(f'<td>{CAPITAL[n]}</td>' if c == 'capital' else f'<td>{S[n][c]:.1f}</td>' for c in cols)
         out.append(f'        <tr><td>{i}</td><td>{link(n)}</td>{cells}</tr>')
     return '\n'.join(out)
 
@@ -65,6 +68,9 @@ allp = ALL.read_text(encoding='utf-8')
 allp = put(allp, 'cheap10', rank_rows(cheap[:10], ['index', 'housing'], False))
 allp = put(allp, 'dear10', rank_rows(dear[:10], ['index', 'housing'], True))
 ALL.write_text(allp, encoding='utf-8')
+ch = CHEAP.read_text(encoding='utf-8')
+ch = put(ch, 'cheapcap', rank_rows(cheap[:10], ['index', 'housing', 'capital'], False))
+CHEAP.write_text(ch, encoding='utf-8')
 
 # Every figure in the reading text that follows a state name must be one of
 # that state's seven values ("N in <State>" counts for the state after it).
@@ -74,7 +80,7 @@ names = sorted(list(S) + ['District of Columbia'], key=len, reverse=True)
 allv = {**S, 'District of Columbia': d['states']['District of Columbia']}
 name_re = re.compile('|'.join(re.escape(n) for n in names))
 bad = checked = 0
-for path in (EXP, ALL):
+for path in (EXP, ALL, CHEAP):
     text = re.sub(r'<script[^>]*>.*?</script>|<style[^>]*>.*?</style>', ' ', path.read_text(encoding='utf-8'), flags=re.S)
     text = re.sub(r'<!-- col:\w+ -->.*?<!-- /col:\w+ -->', ' ', text, flags=re.S)
     text = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', text))
