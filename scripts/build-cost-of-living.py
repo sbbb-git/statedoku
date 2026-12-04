@@ -34,28 +34,36 @@ def link(n):
     return f'<a href="/states/{SLUG[n]}/">{n}</a>'
 
 
-def rank_rows(names, cols):
+def rank_rows(names, cols, desc):
+    """Rank over all 50 states, highest first when desc; equal indexes share a rank, as in MERIC's table."""
     out = []
-    for i, n in enumerate(names, 1):
-        # Equal indexes share a rank, as in MERIC's own table.
-        i = 1 + sum(1 for m in names if (S[m]['index'] > S[n]['index']) == (names is dear) and S[m]['index'] != S[n]['index'])
+    for n in names:
+        v = S[n]['index']
+        i = 1 + sum(1 for m in S if (S[m]['index'] > v if desc else S[m]['index'] < v))
         cells = ''.join(f'<td>{S[n][c]:.1f}</td>' for c in cols)
         out.append(f'        <tr><td>{i}</td><td>{link(n)}</td>{cells}</tr>')
     return '\n'.join(out)
 
 
+def check_ranks(body):
+    r = [int(x) for x in re.findall(r'<tr><td>(\d+)</td>', body)]
+    assert r[0] == 1 and r == sorted(r), r
+    return body
+
+
 def put(html, name, body):
     a, b = f'<!-- col:{name} -->', f'<!-- /col:{name} -->'
+    check_ranks(body)
     i, j = html.index(a) + len(a), html.index(b)
     return html[:i] + '\n' + body + '\n        ' + html[j:]
 
 
 exp = EXP.read_text(encoding='utf-8')
-exp = put(exp, 'top10', rank_rows(dear[:10], ['index']))
+exp = put(exp, 'top10', rank_rows(dear[:10], ['index'], True))
 EXP.write_text(exp, encoding='utf-8')
 allp = ALL.read_text(encoding='utf-8')
-allp = put(allp, 'cheap10', rank_rows(cheap[:10], ['index', 'housing']))
-allp = put(allp, 'dear10', rank_rows(dear[:10], ['index', 'housing']))
+allp = put(allp, 'cheap10', rank_rows(cheap[:10], ['index', 'housing'], False))
+allp = put(allp, 'dear10', rank_rows(dear[:10], ['index', 'housing'], True))
 ALL.write_text(allp, encoding='utf-8')
 
 # Every figure in the reading text that follows a state name must be one of
