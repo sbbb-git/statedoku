@@ -863,7 +863,11 @@ it better. Where to look:
 
 Week-on-week deltas only, and under about 20 events a figure is noise. Write
 in `seo-snapshots/JOURNAL.md` which reading led to which change. Do not send
-the owner these figures as a report.
+the owner these figures as a report. One exception, his request of
+5 December 2026: at the end of each weekly routine, a short email to him with
+the week's key figures only (AdSense status, Google indexed pages, Google and
+Bing clicks, daily game grids, first moves, wins, rating) and the change made.
+The routine's prompt carries the address; it never goes in this repo.
 
 Event start dates, so a jump on that day is not mistaken for a trend:
 `play_start`, `puzzle_start/solve/lost` and `classroom_share` from 12 October
