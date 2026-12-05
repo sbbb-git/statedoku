@@ -740,11 +740,15 @@ re-run after a bank rebuild, which would otherwise drop the tags.
 
 ## Search performance readings
 
-`.github/workflows/seo-snapshot.yml` runs every Saturday at 01:17 UTC and commits
-raw JSON to `seo-snapshots/`. Read the committed file; do not ask for a live API
-call.
+`.github/workflows/seo-snapshot.yml` runs every Friday at 17:17 UTC (and
+`audience.yml` at 17:09) and commits raw JSON to `seo-snapshots/`. Read the
+committed file; do not ask for a live API call. Until 5 December 2026 both ran
+on Saturday at 01:09 and 01:17; GitHub started them later every week (07:00 on
+31 October, 08:59 on 5 December) and the search snapshot landed after the
+routine had begun on 28 November and 5 December. Files are named by the run
+date, so the readings are now dated Friday.
 
-The weekly SEO routine reads it on **Saturday at 09:00 UTC**, eight hours
+The weekly SEO routine reads it on **Saturday at 09:00 UTC**, sixteen hours
 later, running on Opus 5.5 in a persistent host session that carries the repo
 (a routine that spawns a fresh session gets no repo and no push rights). It
 appends a line to `seo-snapshots/JOURNAL.md` every week: the scheduler reports

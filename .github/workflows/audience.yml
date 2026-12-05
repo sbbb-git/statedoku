@@ -12,10 +12,12 @@ name: Audience snapshot
 
 on:
   schedule:
-    # Saturday, just ahead of the search snapshot, so both are in place for the
-    # Saturday 09:00 UTC routine. Off the hour: every hand-written cron lands on
-    # :00 and the runner queue is busiest there.
-    - cron: '9 1 * * 6'
+    # Friday 17:09 UTC, just ahead of the search snapshot, so both are in place
+    # for the Saturday 09:00 UTC routine. Until 5 December 2026 this ran on
+    # Saturday at 01:09, and GitHub started it later every week (06:55 on
+    # 31 October, 08:57 on 5 December). Off the hour: every hand-written cron
+    # lands on :00 and the runner queue is busiest there.
+    - cron: '9 17 * * 5'
   workflow_dispatch:
 
 permissions:
