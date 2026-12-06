@@ -176,7 +176,7 @@ export const LASTMOD = {
   "/fr/learn/etats-catastrophes-naturelles/": "2026-10-22",
   "/fr/learn/etats-du-mississippi/": "2026-11-19",
   "/fr/learn/etats-les-plus-surs/": "2026-11-04",
-  "/fr/learn/etats-moins-chers-vivre/": "2026-11-04",
+  "/fr/learn/etats-moins-chers-vivre/": "2026-12-06",
   "/fr/learn/etats-niveau-etudes/": "2026-11-04",
   "/fr/learn/etats-par-pib/": "2026-11-04",
   "/fr/learn/etats-plus-d-immigrants/": "2026-11-04",
