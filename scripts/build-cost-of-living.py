@@ -22,6 +22,7 @@ DATA = ROOT / 'scripts' / 'data' / 'cost-of-living' / 'meric-2026q3.json'
 EXP = ROOT / 'learn' / 'most-expensive-states' / 'index.html'
 ALL = ROOT / 'learn' / 'states-by-cost-of-living' / 'index.html'
 CHEAP = ROOT / 'learn' / 'cheapest-states-to-live' / 'index.html'
+FR = ROOT / 'fr' / 'learn' / 'etats-moins-chers-vivre' / 'index.html'
 
 d = json.loads(DATA.read_text(encoding='utf-8'))
 S = {k: v for k, v in d['states'].items() if k not in ('District of Columbia', 'Puerto Rico')}
@@ -29,6 +30,7 @@ assert len(S) == 50, len(S)
 _ST = json.loads((ROOT / 'data' / 'states.json').read_text(encoding='utf-8'))
 SLUG = {s['names']['en']: s['names']['en'].lower().replace(' ', '-') for s in _ST}
 CAPITAL = {s['names']['en']: s['capital'] for s in _ST}
+FRNAME = {s['names']['en']: s['names']['fr'] for s in _ST}
 dear = sorted(S, key=lambda k: -S[k]['index'])
 cheap = sorted(S, key=lambda k: S[k]['index'])
 
@@ -71,6 +73,28 @@ ALL.write_text(allp, encoding='utf-8')
 ch = CHEAP.read_text(encoding='utf-8')
 ch = put(ch, 'cheapcap', rank_rows(cheap[:10], ['index', 'housing', 'capital'], False))
 CHEAP.write_text(ch, encoding='utf-8')
+
+# French page: the same ten and ten, French names, decimal comma, and the
+# one-line note each row already carries (kept by state, so a new quarter
+# reorders the rows without losing them; a state new to a list gets none).
+def fr_rows(html, name, names, desc):
+    a, b = f'<!-- col:{name} -->', f'<!-- /col:{name} -->'
+    old = html[html.index(a):html.index(b)]
+    notes = {re.search(r'href="/states/([^/]+)/"', r).group(1): re.findall(r'<td>([^<]*)</td>', r)[-1]
+             for r in re.findall(r'<tr>.*?</tr>', old)}
+    out = []
+    for n in names:
+        v = S[n]['index']
+        i = 1 + sum(1 for m in S if (S[m]['index'] > v if desc else S[m]['index'] < v))
+        out.append(f'        <tr><td>{i}</td><td><a href="/states/{SLUG[n]}/">{FRNAME[n]}</a></td>'
+                   f'<td>{v:.1f}'.replace('.', ',') + f'</td><td>{notes.get(SLUG[n], "")}</td></tr>')
+    return put(html, name, '\n'.join(out))
+
+
+fr = FR.read_text(encoding='utf-8')
+fr = fr_rows(fr, 'fr-cheap', cheap[:10], False)
+fr = fr_rows(fr, 'fr-dear', dear[:10], True)
+FR.write_text(fr, encoding='utf-8')
 
 # Every figure in the reading text that follows a state name must be one of
 # that state's seven values ("N in <State>" counts for the state after it).
