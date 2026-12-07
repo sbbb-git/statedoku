@@ -355,6 +355,7 @@ const Site = (() => {
     '.sd-toc a:hover{text-decoration:underline}' +
     'main h2[id],main h3[id]{scroll-margin-top:72px}' +
     'footer a{min-width:24px;text-align:center}' +
+    'main[tabindex="-1"]:focus{outline:0}' +
     '@media (max-width:600px){.sd-reading main table:not(.sc) th,.sd-reading main table:not(.sc) td{padding:8px 6px;font-size:.86rem;line-height:1.4}' +
     '.sd-reading main table:not(.sc) th{font-size:.74rem;letter-spacing:.02em}' +
     '.sd-reading main table.sd-bleed{width:auto;max-width:none;margin-left:-14px;margin-right:-14px}}' +
@@ -363,9 +364,10 @@ const Site = (() => {
     'linear-gradient(to right,rgba(15,33,71,.22),rgba(15,33,71,0)) 0 0/10px 100% no-repeat scroll,' +
     'linear-gradient(to left,rgba(15,33,71,.22),rgba(15,33,71,0)) 100% 0/10px 100% no-repeat scroll}' +
     'main table.sd-wide:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}' +
-    'th .sd-sort{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit}' +
+    'th .sd-sort{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;min-height:24px;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit}' +
     'th .sd-sort::after{content:"";flex:0 0 auto;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;opacity:.35}' +
     'th[aria-sort] .sd-sort::after{opacity:1}' +
+    '@media (max-width:600px){th:not([aria-sort]) .sd-sort::after{display:none}}' +
     'th[aria-sort="ascending"] .sd-sort::after{border-top:0;border-bottom:5px solid currentColor}' +
     'th .sd-sort:hover{text-decoration:underline}' +
     'th .sd-sort:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}' +
@@ -385,9 +387,16 @@ const Site = (() => {
   const main = document.querySelector('main');
   if (main && header) {
     if (!main.id) main.id = 'main-content';
-    main.setAttribute('tabindex', '-1');
     const skip = el('a', { href: '#' + main.id, class: 'sd-skip' }, T.skip);
-    skip.addEventListener('click', e => { e.preventDefault(); main.focus(); main.scrollIntoView(); });
+    // main takes focus only for the jump: left focusable, a click anywhere in
+    // a game would move focus to it.
+    skip.addEventListener('click', e => {
+      e.preventDefault();
+      main.setAttribute('tabindex', '-1');
+      main.focus({ preventScroll: true });
+      main.scrollIntoView();
+      main.addEventListener('blur', () => main.removeAttribute('tabindex'), { once: true });
+    });
     document.body.insertBefore(skip, document.body.firstChild);
   }
 
