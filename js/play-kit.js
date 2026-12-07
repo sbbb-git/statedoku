@@ -297,7 +297,7 @@
     var chip = $('.sdp-retry-chip');
     if (!n) { if (chip) chip.remove(); return; }
     var pn = panel(); if (!pn) return;
-    if (!chip) { chip = el('p', 'sdp-retry-chip'); pn.parentNode.insertBefore(chip, pn); }
+    if (!chip) { chip = el('p', 'sdp-retry-chip'); chip.setAttribute('role', 'status'); pn.parentNode.insertBefore(chip, pn); }
     chip.textContent = t.chip.replace('{n}', n);
   }
   function focusGame() {
@@ -571,6 +571,12 @@
     sb.addEventListener('click', function () {
       log = [];
       if (rty) { rty = null; marker(0); }
+      // Start hides itself: pressed from the keyboard, it took the focus
+      // with it and the player had to tab down the page again.
+      if (kb) setTimeout(function () {
+        var a = document.activeElement;
+        if (!a || a === document.body || a === sb || !a.getClientRects().length) focusGame();
+      }, 0);
       var now = Date.now();
       if (now - lastStart < 1000) return;
       lastStart = now;
