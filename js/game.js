@@ -710,7 +710,20 @@ const Game = (() => {
           e.preventDefault();
           _onCellClick(r, c);
           return;
-        default: return;
+        default:
+          // A letter typed on a cell opens the picker with that letter in
+          // it: on a keyboard, arrows to the cell and the name straight away.
+          if (e.key.length === 1 && /\p{L}/u.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            e.preventDefault();
+            _onCellClick(r, c);
+            const inp = document.getElementById('sp-input');
+            const panel = document.getElementById('search-panel');
+            if (inp && panel && panel.classList.contains('open')) {
+              inp.value = e.key;
+              inp.dispatchEvent(new Event('input'));
+            }
+          }
+          return;
       }
       e.preventDefault();
       const next = document.querySelector(`.cell[data-r="${nr}"][data-c="${nc}"]`);
@@ -2321,9 +2334,11 @@ const Game = (() => {
 
   const _emptyGrid = () => [[null,null,null],[null,null,null],[null,null,null]];
 
-  // Puts a saved game on the board. Anything that is not what the game
-  // writes (a grid of another shape, a state that does not exist) is dropped.
-  function _applySaved(d) {
+  // A saved game as the board can hold it. Anything that is not what the
+  // game writes (a grid of another shape, a state that does not exist, a
+  // state that does not fit its cell in a game still on) is dropped.
+  function _normalise(d) {
+    const n = {};
     const g = _emptyGrid();
     if (Array.isArray(d.grid)) {
       for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
@@ -2331,42 +2346,49 @@ const Game = (() => {
         if (typeof v === 'string' && _stateMap[v]) g[r][c] = v;
       }
     }
-    _grid      = g;
-    _solved    = !!d.solved;
-    _gameOver  = !!d.gameOver && !_solved;
-    _startTime = Number.isFinite(d.startTime) ? d.startTime : (_startTime || Date.now());
-    _errors    = Number.isInteger(d.errors) ? Math.max(0, Math.min(MAX_ERRORS, d.errors)) : 0;
-    _gaveUp    = !!d.gaveUp;
-    _solveTime = Number.isFinite(d.solveTime) ? d.solveTime : null;
-    _goldenFound = !!d.goldenFound;
-    _hint = d.hint && Number.isInteger(d.hint.r) && Number.isInteger(d.hint.c) ? d.hint : null;
-    _activeMs = Math.max(Number.isFinite(d.activeMs) && d.activeMs > 0 ? d.activeMs : 0, 0);
-    _tried = {};
-    if (d.tried && typeof d.tried === 'object') {
+    n.grid      = g;
+    n.solved    = !!d.solved;
+    n.gameOver  = !!d.gameOver && !n.solved;
+    n.startTime = Number.isFinite(d.startTime) ? d.startTime : (_startTime || Date.now());
+    n.errors    = Number.isInteger(d.errors) ? Math.max(0, Math.min(MAX_ERRORS, d.errors)) : 0;
+    n.gaveUp    = !!d.gaveUp;
+    n.solveTime = Number.isFinite(d.solveTime) ? d.solveTime : null;
+    n.goldenFound = !!d.goldenFound;
+    n.hint = d.hint && Number.isInteger(d.hint.r) && Number.isInteger(d.hint.c) ? d.hint : null;
+    n.activeMs = Number.isFinite(d.activeMs) && d.activeMs > 0 ? d.activeMs : 0;
+    n.tried = {};
+    if (d.tried && typeof d.tried === 'object' && !Array.isArray(d.tried)) {
       Object.keys(d.tried).forEach(k => {
-        if (/^[0-2],[0-2]$/.test(k) && Array.isArray(d.tried[k])) _tried[k] = d.tried[k].filter(id => typeof id === 'string' && _stateMap[id]);
+        if (/^[0-2],[0-2]$/.test(k) && Array.isArray(d.tried[k])) n.tried[k] = d.tried[k].filter(id => typeof id === 'string' && _stateMap[id]);
       });
     }
-    _completed = null;
-
     // Defensive: detect corrupt progress (states visible but game not won/lost)
     // This can happen after a dev panel "Solve" run, or a stale wrong-flash save.
     // Any non-locked (i.e. not a correct placement) state in the grid is a leak.
-    let dirty = false;
-    if (!_solved && !_gameOver) {
+    if (!n.solved && !n.gameOver) {
       for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
-        const st = _grid[r][c];
-        if (st && !_isValidForCell(r, c, st)) { _grid[r][c] = null; dirty = true; }
+        if (n.grid[r][c] && !_isValidForCell(r, c, n.grid[r][c])) n.grid[r][c] = null;
       }
     }
-    return dirty;
+    return n;
+  }
+
+  function _adopt(n) {
+    _grid = n.grid; _solved = n.solved; _gameOver = n.gameOver; _startTime = n.startTime;
+    _errors = n.errors; _gaveUp = n.gaveUp; _solveTime = n.solveTime; _goldenFound = n.goldenFound;
+    _hint = n.hint; _activeMs = n.activeMs; _tried = n.tried;
+    _completed = null;
   }
 
   function _loadProgress() {
     const d = Store.json(_progressKey(), null);
     if (!d || typeof d !== 'object') { _startTime = Date.now(); return; }
     try {
-      if (_applySaved(d)) _saveProgress();
+      const n = _normalise(d);
+      _adopt(n);
+      // What was saved is not what the board holds: write the board back, so
+      // that this tab and any other agree on one game.
+      if (_sig(d) !== _sig(n)) _saveProgress();
       if (!_solved && !_gameOver && _errors >= MAX_ERRORS) setTimeout(() => _triggerGameOver(), 100);
       else if (_gameOver) setTimeout(() => _showGameOverBanner(), 100);
     } catch(e) { _grid = _emptyGrid(); _solved = _gameOver = false; _errors = 0; _startTime = Date.now(); }
@@ -2381,16 +2403,16 @@ const Game = (() => {
     if (!_puzzle || !_started || _noSync) return;
     const d = Store.json(_progressKey(), null);
     if (!d || typeof d !== 'object') return;
-    if (_wrongFlash) {
-      // The refused state is on the board for the flash only: compare with
-      // the game as it was saved when the mistake was counted.
-      if (_sig(d) === _wrongFlash.saved) return;
-      _wrongFlash(true);
-    } else if (_sig(d) === _sig(_snapshot())) return;
+    let n;
+    try { n = _normalise(d); } catch (e) { return; }
+    // The refused state is on the board for the flash only: compare with
+    // the game as it was saved when the mistake was counted.
+    if (_sig(n) === (_wrongFlash ? _wrongFlash.saved : _sig(_snapshot()))) return;
+    if (_wrongFlash) _wrongFlash(true);
     const wasOver = _solved || _gameOver;
     const keepMs = _elapsedMs();
     _clockRun(false);
-    try { _applySaved(d); } catch (e) { return; }
+    _adopt(n);
     _activeMs = Math.max(_activeMs, keepMs);
     _closeSearch();
     _selectedCell = null;
