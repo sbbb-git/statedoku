@@ -262,8 +262,10 @@
   } catch(e){}
 })();
 </script>
-<script src="../js/puzzle.js?v=22"></script>
-<script src="../js/game.js?v=31"></script>
+<!-- Deferred (7 December 2026): parsing ends and the rules dialog paints without waiting for
+     the game code; game.js still starts the game on DOMContentLoaded, which comes after. -->
+<script src="../js/puzzle.js?v=22" defer></script>
+<script src="../js/game.js?v=31" defer></script>
 <script src="/js/feedback.js?v=1" defer></script>
 </body>
 </html>
