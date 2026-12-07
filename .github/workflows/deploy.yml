@@ -59,6 +59,11 @@ jobs:
       - name: Connections boards have one solution each
         run: python3 scripts/play/build-connections-boards.py --check
 
+      # State Flags shows 50 real flags (7 December 2026): each image, the
+      # credits and the six pages that use them must stay in step.
+      - name: State flags in step with their list
+        run: node scripts/play/build-flags.cjs --check
+
       # Every internal link reaches a shipped file, and _redirects keeps its
       # static rules before the dynamic ones: Cloudflare counts every rule after
       # a dynamic one as dynamic and skips past 100 (822 rules answered 404 on

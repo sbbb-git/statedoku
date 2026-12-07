@@ -615,8 +615,8 @@ longer does); "A random grid" on the result card and in the archive. "Your
 progress" (`js/progress.js`, loaded on demand from the menu config.js draws
 and from the stats dialog, versioned by `CONFIG.PROGRESS_VERSION`) reads only
 the browser's storage and the search index's game list. `sw.js` keeps no
-cache on purpose. Games: "Retry the N you missed" on 18 games (not
-Connections, Capitals Match or Flags; 54 articles say so in `sdp-retry-note`),
+cache on purpose. Games: "Retry the N you missed" on 19 games (not
+Connections or Capitals Match; 57 articles say so in `sdp-retry-note`),
 never touching best scores; the click-all map games are playable with a
 screen reader (named states and a list); the map is one tab stop with arrow
 keys. The games now send `play_start`, `play_complete` and `play_retry` to
@@ -625,6 +625,25 @@ keys. The games now send `play_start`, `play_complete` and `play_retry` to
 `play` per game, 7 days against 7. D1 game counts start on 7 December 2026:
 compare D1 with D1. `/api/events` refuses non-JSON (415) and allows 120 a
 minute per address. Tests: `scripts/test-events-api.mjs` in the deploy.
+
+**State Flags shows real flags, from 7 December 2026.** It used to draw the
+flags itself. The 50 current flags are WebP images in `img/flags/` (480 px,
+446 KB in all), built from Wikimedia Commons by
+`node scripts/play/build-flags.cjs` from `scripts/play/flags.json`, which holds
+per state the Commons file, licence, the state's own source (law or official
+page) showing it is the current flag, the date checked and a written
+description in three languages. File names are hashes, never the state: the
+image is on screen before the answer, so its name, its alt text ("A state
+flag: which state is it?") and its description never give the state away
+(the alt names it once answered). Levels Easy (10 of 20 distinctive flags),
+Normal (15), All 50 (5 lives); wrong choices come from look-alike groups and
+the same region; a slow (3 s) or failed image shows the description instead.
+The script also writes `img/flags/CREDITS.md` and the flag pictures of the
+three flags articles (`state-flags-gallery` markers, every `data-flag` img);
+`--check` runs in the deploy. A flag changes (Maine, Massachusetts and
+Illinois have had votes or commissions): check the state's source, edit its
+line (`v` + 1, `checked`, the three descriptions), re-run, look at the image,
+fact-check, and say so in the three articles.
 
 ## Weight
 
