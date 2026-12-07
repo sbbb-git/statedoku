@@ -1,0 +1,124 @@
+/* Shared styles of the 63 game pages and the three play hubs.
+   Loaded after style.css; the games keep their own inline CSS, this file
+   holds what play-kit.js draws (result card, review, best score, toast) and
+   the layout fixes every game needed on a phone and in an embed. */
+
+/* ---- Game page layout ------------------------------------------------- */
+.sdp-page .hub-hero{margin:18px auto 8px}
+.sdp-page .gc-share-wrap{margin:22px auto 4px;text-align:center}
+.sdp-page .game-panel,.sdp-page .pts-panel,.sdp-page .ab-panel{flex-wrap:wrap;row-gap:2px;max-width:100%;box-sizing:border-box}
+.sdp-page .game-panel .val,.sdp-page .pts-panel .val,.sdp-page .ab-panel .val{white-space:nowrap}
+.sdp-page .game-panel .lbl,.sdp-page .pts-panel .lbl,.sdp-page .ab-panel .lbl{flex:none}
+.sdp-page .controls,.sdp-page .pts-controls,.sdp-page .ab-controls{margin:10px 0}
+.sdp-page .gbtn,.sdp-page .pts-btn,.sdp-page .ab-btn{min-height:44px;padding:11px 22px;font-family:inherit}
+.sdp-page #g-start,.sdp-page #pts-start,.sdp-page #ab-start{font-size:1rem;padding:12px 34px}
+.sdp-page .ab-choice{min-height:48px;font-family:inherit}
+.sdp-page .ab-choice:disabled{cursor:default}
+.sdp-page .ab-choice:focus-visible,.sdp-page .gbtn:focus-visible,.sdp-page .pts-btn:focus-visible,.sdp-page .ab-btn:focus-visible,.sdp-page .pts-diff:focus-visible,.sdp-page .order-controls button:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+.sdp-page .order-controls button{min-width:40px;min-height:40px;font-size:.95rem}
+.sdp-page .order-controls button:disabled{opacity:.35;cursor:default}
+.sdp-page .order-item.ok{border-color:#059669;background:#ECFDF5}
+.sdp-page .order-item.no{border-color:#DC2626;background:#FEF2F2}
+.sdp-page .order-item .order-year{font-weight:800;color:#475569;font-size:.86rem}
+/* The map keeps its place while the 218 KB file is on its way. */
+.sdp-page .pts-map-wrap{aspect-ratio:975/626;display:flex;align-items:center;justify-content:center}
+.sdp-page .pts-map-wrap svg{flex:1 1 auto;min-width:0}
+.sdp-page .pts-map-wrap .sdp-loading{color:#64748B;font-size:.9rem;font-weight:600}
+.sdp-page .silhouette-wrap .sdp-loading{color:#64748B;font-size:.9rem;font-weight:600}
+/* Tiles: a state name never breaks in the middle of a word. */
+.sdp-page .connections-grid{gap:6px}
+.sdp-page .conn-cell{display:flex;align-items:center;justify-content:center;min-height:56px;padding:6px 4px;overflow-wrap:normal;word-break:normal;hyphens:none;font-size:.82rem;user-select:none}
+.sdp-page .conn-cell.shake,.sdp-page .match-item.shake{animation:sdp-shake .35s}
+.sdp-page .conn-cat small{display:block;font-weight:600;font-size:.82rem;margin-top:2px;opacity:.95}
+.sdp-page .match-item{min-height:44px;display:flex;align-items:center;user-select:none}
+@keyframes sdp-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.sdp-page .conn-cell.shake,.sdp-page .match-item.shake{animation:none}}
+@media (max-width:600px){
+  .sdp-page .hub-hero{margin:12px auto 4px}
+  .sdp-page .hub-hero h1{font-size:1.6rem;margin-bottom:6px}
+  .sdp-page .hub-hero .sub{font-size:.92rem;line-height:1.45}
+  .sdp-page .hub-chip{display:none}
+  .sdp-page .game-panel .lbl,.sdp-page .pts-panel .lbl,.sdp-page .ab-panel .lbl{font-size:.68rem;margin-left:6px!important}
+  .sdp-page .game-panel .lbl:first-child,.sdp-page .pts-panel .lbl:first-child,.sdp-page .ab-panel .lbl:first-child{margin-left:0!important}
+  .sdp-page .game-panel,.sdp-page .pts-panel,.sdp-page .ab-panel{padding:8px 10px;gap:5px;margin:6px 0 10px}
+  .sdp-page .game-card-hero,.sdp-page .pts-target,.sdp-page .ab-card{padding:12px 14px;margin:4px 0 8px}
+  .sdp-page .game-card-hero .qval,.sdp-page .pts-target .pt-name{font-size:1.4rem}
+  .sdp-page .pts-difficulty{gap:6px;margin:6px 0 10px}
+  .sdp-page .pts-diff{padding:8px 11px;font-size:.8rem;min-height:40px}
+  .sdp-page .conn-cell{font-size:clamp(.58rem,2.7vw,.74rem);letter-spacing:-.02em;padding:6px 1px}
+  .sdp-page .connections-grid{gap:5px}
+  .sdp-page .match-item{font-size:.86rem;padding:8px 10px}
+  .sdp-page .silhouette-wrap{min-height:200px;padding:14px}
+  .sdp-page .silhouette-wrap svg{max-height:200px}
+}
+
+/* ---- Best score line under the counters ------------------------------- */
+.sdp-best{text-align:center;font-size:.84rem;font-weight:700;color:#475569;margin:-2px 0 8px}
+.sdp-best b{color:#0F2147;font-weight:800}
+
+/* ---- Result card ------------------------------------------------------ */
+.sdp-score{font-size:1.15rem;margin-bottom:6px;color:#0F2147}
+.sdp-score strong{font-size:1.5rem;font-weight:900}
+.sdp-stars{font-size:1.5rem;letter-spacing:6px;color:#F59E0B;line-height:1}
+.sdp-stars .off{color:#E5E7EB}
+.sdp-meta{margin:10px 0 0;font-size:.9rem;font-weight:700;color:#475569}
+.sdp-meta .new{display:inline-block;background:#059669;color:#fff;border-radius:999px;padding:3px 12px;font-weight:800}
+.sdp-actions{margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.sdp-btn{min-height:44px;padding:11px 22px;border-radius:999px;border:none;background:#0F2147;color:#fff;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
+.sdp-btn.gold{background:#F59E0B;color:#0F2147}
+.sdp-btn.line{background:#fff;color:#0F2147;border:2px solid #0F2147;padding:9px 20px}
+.sdp-btn:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+.sdp-review{margin:18px 0 0;padding-top:14px;border-top:1px solid #E5E7EB;text-align:left}
+.sdp-review h3{margin:0 0 8px;font-size:1rem;font-weight:800;color:#0F2147}
+.sdp-review ul,.sdp-review ol{list-style:none;margin:0;padding:0}
+.sdp-review li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;padding:8px 10px;border-radius:8px;background:#fff;border:1px solid #E5E7EB;margin-bottom:6px;font-size:.9rem;line-height:1.35;color:#475569}
+.sdp-review .q{flex:1 1 100%;color:#475569;font-weight:600}
+.sdp-review .a{color:#047857;font-weight:800}
+.sdp-review .y{color:#B91C1C;font-weight:600;text-decoration:line-through;text-decoration-thickness:1px}
+.sdp-review .qs{flex:none;width:34px;height:34px}
+.sdp-review .qs svg{width:34px;height:34px;display:block}
+.sdp-review .qs svg path{fill:#0F2147}
+.sdp-review li.ok{border-color:#A7F3D0}
+.sdp-review li.no{border-color:#FECACA}
+.sdp-review .mk{flex:none;font-weight:900;width:1.2em;text-align:center}
+.sdp-review li.ok .mk{color:#059669}
+.sdp-review li.no .mk{color:#DC2626}
+.sdp-review .t{font-weight:800;color:#0F2147}
+.sdp-review .n{flex:1 1 100%;padding-left:calc(1.2em + 8px)}
+.sdp-review .n.inline{flex:0 1 auto;padding-left:0;margin-left:auto;font-weight:700}
+.sdp-review p{margin:0 0 8px;font-size:.9rem;color:#475569;line-height:1.5}
+.sdp-review p b{color:#0F2147}
+.sdp-perfect{margin:12px 0 0;font-weight:700;color:#047857;font-size:.92rem}
+
+/* ---- Toast ------------------------------------------------------------ */
+.sdp-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0F2147;color:#fff;font-weight:700;font-size:.92rem;padding:11px 20px;border-radius:999px;box-shadow:0 6px 24px rgba(15,33,71,.28);z-index:9999;max-width:calc(100vw - 32px);text-align:center}
+
+/* ---- Hubs ------------------------------------------------------------- */
+.game-card .gc-best{display:block;margin-top:8px;font-size:.8rem;font-weight:800;color:#047857}
+.game-card .gc-best .st{color:#F59E0B;letter-spacing:2px;margin-left:4px}
+.game-card .gc-best .st .off{color:#E5E7EB}
+.hub-progress{margin:12px auto 0;font-size:.9rem;font-weight:700;color:#0F2147}
+.hub-progress .bar{display:block;max-width:260px;height:6px;border-radius:999px;background:#E5E7EB;margin:8px auto 0;overflow:hidden}
+.hub-progress .bar i{display:block;height:100%;background:#059669;border-radius:999px}
+
+/* ---- Embeds (?embed=1, class set by ads.js): the game and nothing else -- */
+html.embed-mode .sdp-page .hub-chip,html.embed-mode .sdp-page .hub-hero .sub,html.embed-mode .sdp-page .gc-share-wrap,
+html.embed-mode .sdp-page .pgx,html.embed-mode .sdp-page .play-context,html.embed-mode .sdp-page .px8,
+html.embed-mode .sdp-page .faq-rendered,html.embed-mode .sdp-page .page-updated,html.embed-mode .sdp-page .sdp-below,
+html.embed-mode .sdp-page .practice-games{display:none!important}
+html.embed-mode .sdp-page .hub-hero{margin:4px auto 2px}
+html.embed-mode .sdp-page .hub-hero h1{font-size:1.15rem;margin:0}
+html.embed-mode .sdp-page .game-wrap,html.embed-mode .sdp-page .pts-wrap,html.embed-mode .sdp-page .ab-wrap{padding-top:4px;padding-bottom:8px}
+html.embed-mode .sdp-page .pts-map-wrap svg{max-height:330px}
+@media (max-width:600px){
+  .sdp-page .pts-difficulty{display:grid;grid-template-columns:1fr 1fr}
+  .sdp-page .pts-diff{line-height:1.25}
+}
+html.embed-mode .sdp-page .pts-map-wrap{aspect-ratio:auto;min-height:120px}
+html.embed-mode .sdp-page .pts-map-wrap svg{max-height:max(190px,calc(100vh - 335px))}
+html.embed-mode .sdp-page .pts-target,html.embed-mode .sdp-page .game-card-hero,html.embed-mode .sdp-page .ab-card{padding:8px 12px;margin:2px 0 6px}
+html.embed-mode .sdp-page .pts-target .pt-name,html.embed-mode .sdp-page .game-card-hero .qval{font-size:1.25rem}
+html.embed-mode .sdp-page .pts-difficulty{margin:4px 0 6px}
+html.embed-mode .sdp-page .pts-panel,html.embed-mode .sdp-page .game-panel,html.embed-mode .sdp-page .ab-panel{margin:4px 0 6px;padding:6px 12px}
+html.embed-mode .sdp-page .pts-feedback,html.embed-mode .sdp-page .feedback{margin:2px 0}
+html.embed-mode .sdp-page .pts-wrap>h2,html.embed-mode .sdp-page .pts-wrap>details{display:none}
