@@ -142,7 +142,7 @@ page = f'''{head_top}  <title>{TITLE} | Statedoku</title>
   <link rel="alternate" hreflang="es" href="{URL_ES}">
   <link rel="alternate" hreflang="x-default" href="{URL}">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
-  <link rel="stylesheet" href="/css/style.css?v=38">
+  <link rel="stylesheet" href="/css/style.css?v=39">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The US flag: 50 stars, 13 stripes, 27 versions">
   <meta property="og:description" content="{DESC}">
@@ -374,7 +374,7 @@ page_fr = f'''{head_top_fr}  <title>{nb(TITLE_FR)} | Statedoku</title>
   <link rel="alternate" hreflang="es" href="{URL_ES}">
   <link rel="alternate" hreflang="x-default" href="{URL}">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
-  <link rel="stylesheet" href="/css/style.css?v=38">
+  <link rel="stylesheet" href="/css/style.css?v=39">
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="{nb('Le drapeau américain : 50 étoiles, 13 bandes, 27 versions')}">
@@ -525,7 +525,7 @@ page_es = f'''{head_top_es}  <title>{TITLE_ES} | Statedoku</title>
   <link rel="alternate" hreflang="es" href="{URL_ES}">
   <link rel="alternate" hreflang="x-default" href="{URL}">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
-  <link rel="stylesheet" href="/css/style.css?v=38">
+  <link rel="stylesheet" href="/css/style.css?v=39">
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="La bandera de Estados Unidos: 50 estrellas, 13 franjas, 27 versiones">

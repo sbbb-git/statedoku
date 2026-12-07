@@ -2,7 +2,7 @@ const CONFIG = {
   // Cache-buster for the JSON files under /data/. Those are fetched at runtime,
   // so without a version query a returning player keeps the copy their browser
   // cached and never sees updated translations or state data. Bump on edit.
-  DATA_VERSION: '12',
+  DATA_VERSION: '13',
 
   // Version of js/search.js, loaded on the first use of the search button.
   // The search index (data/search-<lang>.json) follows DATA_VERSION.

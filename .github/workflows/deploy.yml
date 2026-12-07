@@ -52,6 +52,7 @@ jobs:
         run: |
           node scripts/build-picks-cells.cjs --check
           node scripts/test-picks-api.mjs
+          node scripts/test-events-api.mjs
 
       # States Connections deals 24 generated boards per language; each must
       # keep exactly one solution (7 December 2026).

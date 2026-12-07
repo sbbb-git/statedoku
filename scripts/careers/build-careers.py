@@ -190,7 +190,7 @@ def head(title, desc, path, extra_ld):
 
   <link rel="canonical" href="{url}">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
-  <link rel="stylesheet" href="/css/style.css?v=38">
+  <link rel="stylesheet" href="/css/style.css?v=39">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="{E(title)}">
@@ -221,7 +221,7 @@ def tail():
 
 {FOOTER}
 
-<script src="/config.js?v=18"></script>
+<script src="/config.js?v=19"></script>
 </body>
 </html>
 """
@@ -300,7 +300,7 @@ def job_page(o):
     out += (f'    <p class="legal-meta"><a href="/careers/">Careers</a></p>\n'
             f'    <h1>{E(o["title"])}</h1>\n    {body}\n    {apply_box(o)}\n'
             '    <p class="legal-back"><a href="/careers/">All open internships</a></p>\n')
-    out += tail().replace('<script src="/config.js?v=18"></script>\n', '<script src="/config.js?v=18"></script>\n<script src="/js/apply.js?v=1" defer></script>\n')
+    out += tail().replace('<script src="/config.js?v=19"></script>\n', '<script src="/config.js?v=19"></script>\n<script src="/js/apply.js?v=1" defer></script>\n')
     return path, out
 
 

@@ -87,7 +87,7 @@ page = f'''{head_top}  <title>{TITLE} | Statedoku</title>
   <link rel="alternate" hreflang="en" href="{URL}">
   <link rel="alternate" hreflang="x-default" href="{URL}">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
-  <link rel="stylesheet" href="/css/style.css?v=38">
+  <link rel="stylesheet" href="/css/style.css?v=39">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Colorado River States">
   <meta property="og:description" content="{DESC}">
