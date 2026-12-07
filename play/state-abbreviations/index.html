@@ -33,7 +33,7 @@
   <link rel="alternate" hreflang="x-default" href="https://statedoku.com/play/state-abbreviations/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
   <link rel="stylesheet" href="/css/style.css?v=38">
-  <link rel="stylesheet" href="/css/play.css?v=1">
+  <link rel="stylesheet" href="/css/play.css?v=2">
   <meta property="og:type" content="website">
   <meta property="og:title" content="USPS Abbreviations Quiz">
   <meta property="og:description" content="Match the 2-letter postal code to its US state. 20 rounds, multiple choice.">
@@ -181,8 +181,8 @@
     <li>Lose all three hearts and the game ends early, before round twenty.</li>
     <li>Stars follow your percentage: 18 out of 20 earns three stars, 12 earns two, 6 earns one.</li>
     <li>Your best score and your day to day streak live in your own browser. No account, no sign in.</li>
+    <li class="sdp-retry-note">If a game ends with mistakes, the result card offers to retry only what you missed: a short round with no lives, repeated until every answer is right. A retry never changes your best score.</li>
   </ul>
-
   <h2>The eight M states decide most games</h2>
   <p>Eight states begin with M and their codes are not in alphabetical order. Because the three wrong choices are drawn at random from the other 49 states, an M code often lands next to a second M state, and that is where the hearts go.</p>
   <div class="tw"><table>
@@ -248,14 +248,16 @@
   const T = {"round":"Round","score":"Score","lives":"Lives","whichState":"Which state has this abbreviation?","wellDone":"Well done!","gameOver":"Game over","tryAgain":"Play again","share":"Share result","backToHub":"← All games","start":"Start"};
   let queue = [];
   let round = 0;
-  let total = 20;
+  const TOTAL = 20;
+  // total: 20 in a game; in a retry round (rt) the abbreviations missed, and no lives.
+  let total = TOTAL, rt = false;
   let score = 0;
   let lives = 3;
   let answered = false;
   const $ = id => document.getElementById(id);
 
   function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-  function pickQueue(){ return shuffle(STATES.map(s=>s.id)).slice(0, total); }
+  function pickQueue(){ return shuffle(STATES.map(s=>s.id)).slice(0, TOTAL); }
   function nextRound(){
     answered=false;
     if (round >= total || queue.length === 0) return finish();
@@ -290,9 +292,9 @@
     } else {
       btn.classList.add('wrong');
       if (correctBtn) correctBtn.classList.add('correct');
-      lives--;
+      if (!rt) lives--;
       const right = correctBtn ? correctBtn.textContent : correctId;
-      if (window.SDPlay) SDPlay.miss({q: correctId, a: right, yours: btn.textContent});
+      if (window.SDPlay) SDPlay.miss({k: correctId, q: correctId, a: right, yours: btn.textContent});
       $('ab-feedback').textContent = '❌ → ' + right;
       $('ab-feedback').className = 'ab-feedback no';
       $('ab-lives').textContent = '❤️'.repeat(Math.max(0,lives))+'🤍'.repeat(3-lives);
@@ -305,10 +307,13 @@
     answered = true;
     document.querySelectorAll('.ab-choice').forEach(b => { b.disabled = true; });
     if (!window.SDPlay) { $('ab-result').style.display = 'block'; $('ab-result').textContent = score + '/' + total; return; }
-    SDPlay.finish({root: $('ab-result'), score: score, total: total, T: T, slug: 'state-abbreviations', prefix: '✉️', won: lives > 0});
+    SDPlay.finish({root: $('ab-result'), score: score, total: total, T: T, slug: 'state-abbreviations', prefix: '✉️', won: rt || lives > 0, retry: begin});
   }
-  $('ab-start').addEventListener('click', () => {
-    queue = pickQueue();
+  // keys: a retry round, made of the abbreviations missed.
+  function begin(keys){
+    rt = !!keys;
+    queue = rt ? shuffle(keys.filter(k => STATES.find(s => s.id === k))) : pickQueue();
+    total = queue.length;
     round = 0;
     score = 0;
     lives = 3;
@@ -317,7 +322,8 @@
     $('ab-result').style.display = 'none';
     $('ab-start').style.display = 'none';
     nextRound();
-  });
+  }
+  $('ab-start').addEventListener('click', () => begin());
 })();
 </script>
 <script src="/js/ads.js?v=1"></script>
@@ -354,8 +360,8 @@
   });
 })();
 </script>
-<script src="/js/play-kit.js?v=1" defer></script>
-<script src="/js/play-a11y.js?v=2" defer></script>
+<script src="/js/play-kit.js?v=2" defer></script>
+<script src="/js/play-a11y.js?v=3" defer></script>
 <script src="/js/feedback.js?v=1" defer></script>
 </body>
 </html>

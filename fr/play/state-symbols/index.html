@@ -33,7 +33,7 @@
   <link rel="alternate" hreflang="x-default" href="https://statedoku.com/play/state-symbols/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
   <link rel="stylesheet" href="/css/style.css?v=38">
-  <link rel="stylesheet" href="/css/play.css?v=1">
+  <link rel="stylesheet" href="/css/play.css?v=2">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Quiz Symboles d'États">
   <meta property="og:description" content="Associe oiseaux, fleurs et arbres officiels à leur État.">
@@ -189,17 +189,18 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
     const SHARE_PREFIX = "🌼";
     const T_ = {"round":"Manche","score":"Score","lives":"Vies","start":"Commencer","tryAgain":"Rejouer","share":"Partager","wellDone":"Bravo !","gameOver":"Terminé","easy":"Facile","normal":"Normal","hard":"Difficile","submit":"Valider","skip":"Passer","categories":"Catégories","solved":"Résolu","mistakes":"Erreurs","pick4":"Choisis 4 États qui partagent une catégorie","placeholder":"Tape un nom d’État…"};
     const TOTAL = 15;
-    let queue=[],round=0,score=0,lives=3,answered=false;
+    // total: 15 in a game; in a retry round (rt) the questions missed, and no lives.
+    let queue=[],round=0,score=0,lives=3,answered=false,total=TOTAL,rt=false,cur=null;
     const $ = id => document.getElementById(id);
 
     function pickQueue(){return shuffle(ITEMS).slice(0,TOTAL);}
 
     function nextRound(){
       answered=false;
-      if(round>=TOTAL||queue.length===0)return finish();
+      if(round>=total||queue.length===0)return finish();
       round++;
-      const it = queue.shift();
-      $('g-round').textContent = round+'/'+TOTAL;
+      const it = cur = queue.shift();
+      $('g-round').textContent = round+'/'+total;
       $('g-prompt').innerHTML = it.prompt;
       // Build 4 choices: correct + 3 random distractors
       const correct = it.answer;
@@ -226,8 +227,8 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
       } else {
         btn.classList.add('wrong');
         if(correctBtn)correctBtn.classList.add('correct');
-        lives--;
-        if(window.SDPlay)SDPlay.miss({q:$('g-prompt').textContent,a:(NAMES[correctId]||correctId),yours:btn.textContent});
+        if(!rt)lives--;
+        if(window.SDPlay)SDPlay.miss({k:ITEMS.indexOf(cur),q:$('g-prompt').textContent,a:(NAMES[correctId]||correctId),yours:btn.textContent});
         $('g-feedback').textContent='❌ → '+(NAMES[correctId]||correctId);
         $('g-feedback').className='feedback no';
         $('g-lives').textContent='❤️'.repeat(Math.max(0,lives))+'\u{1F90D}'.repeat(3-lives);
@@ -236,13 +237,16 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
       $('g-score').textContent=score;
       setTimeout(nextRound,btn.classList.contains('wrong')?1700:700);
     }
-    function finish(){renderResult($('g-result'),score,TOTAL,T_,"state-symbols",SHARE_PREFIX,{won:lives>0});}
-    $('g-start').addEventListener('click',()=>{
-      queue=pickQueue(); round=0; score=0; lives=3;
+    function finish(){renderResult($('g-result'),score,total,T_,"state-symbols",SHARE_PREFIX,{won:rt||lives>0,retry:begin});}
+    // keys: a retry round, made of the questions missed (their index in ITEMS).
+    function begin(keys){
+      rt=!!keys;
+      queue=rt?shuffle(keys.map(k=>ITEMS[k]).filter(Boolean)):pickQueue(); total=queue.length; round=0; score=0; lives=3;
       $('g-lives').textContent='❤️❤️❤️';
       $('g-score').textContent='0'; $('g-result').style.display='none'; $('g-start').style.display='none';
       nextRound();
-    });
+    }
+    $('g-start').addEventListener('click',()=>begin());
   })();
   </script>
 
@@ -287,6 +291,7 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
 
 <p>La carte annonce le type de symbole puis son nom anglais, par exemple <strong>Fleur d'État : Camellia</strong>, et propose quatre États. Un point par bonne réponse, une vie perdue par erreur, fin de partie à la troisième erreur. Le score se lit sur 15, avec trois étoiles à partir de 14, deux à partir de 9 et une à partir de 5. Le meilleur score reste enregistré localement.</p>
 
+<p class="sdp-retry-note">Si une partie se termine avec des erreurs, la carte de résultat propose de corriger uniquement les réponses manquées : une manche courte, sans vies, à répéter tant que des erreurs restent. Une correction ne change jamais le record.</p>
 <h2>Le vrai piège, les symboles partagés</h2>
 <p>Un tiers des questions porte sur un symbole qui n'appartient pas à un seul État. Le Northern Cardinal est l'oiseau de sept États, le Western Meadowlark de six, le Mockingbird de cinq. Côté arbres, le Sugar Maple est revendiqué par quatre États et le White Oak par trois. La méthode qui marche est donc l'élimination, pas le rappel direct, balaye les quatre propositions et cherche celle qui appartient à la famille du symbole.</p>
 <ul>
@@ -343,8 +348,8 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
   });
 })();
 </script>
-<script src="/js/play-kit.js?v=1" defer></script>
-<script src="/js/play-a11y.js?v=2" defer></script>
+<script src="/js/play-kit.js?v=2" defer></script>
+<script src="/js/play-a11y.js?v=3" defer></script>
 <script src="/js/feedback.js?v=1" defer></script>
 </body>
 </html>

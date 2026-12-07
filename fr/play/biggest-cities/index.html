@@ -33,7 +33,7 @@
   <link rel="alternate" hreflang="x-default" href="https://statedoku.com/play/biggest-cities/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
   <link rel="stylesheet" href="/css/style.css?v=38">
-  <link rel="stylesheet" href="/css/play.css?v=1">
+  <link rel="stylesheet" href="/css/play.css?v=2">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Quiz Plus grande ville">
   <meta property="og:description" content="Identifie la plus grande ville de chaque État.">
@@ -189,17 +189,18 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
     const SHARE_PREFIX = "🏙️";
     const T_ = {"round":"Manche","score":"Score","lives":"Vies","start":"Commencer","tryAgain":"Rejouer","share":"Partager","wellDone":"Bravo !","gameOver":"Terminé","easy":"Facile","normal":"Normal","hard":"Difficile","submit":"Valider","skip":"Passer","categories":"Catégories","solved":"Résolu","mistakes":"Erreurs","pick4":"Choisis 4 États qui partagent une catégorie","placeholder":"Tape un nom d’État…"};
     const TOTAL = 15;
-    let queue=[],round=0,score=0,lives=3,answered=false;
+    // total: 15 in a game; in a retry round (rt) the questions missed, and no lives.
+    let queue=[],round=0,score=0,lives=3,answered=false,total=TOTAL,rt=false,cur=null;
     const $ = id => document.getElementById(id);
 
     function pickQueue(){return shuffle(ITEMS).slice(0,TOTAL);}
 
     function nextRound(){
       answered=false;
-      if(round>=TOTAL||queue.length===0)return finish();
+      if(round>=total||queue.length===0)return finish();
       round++;
-      const it = queue.shift();
-      $('g-round').textContent = round+'/'+TOTAL;
+      const it = cur = queue.shift();
+      $('g-round').textContent = round+'/'+total;
       $('g-prompt').innerHTML = it.prompt;
       // Build 4 choices: correct + 3 random distractors
       const correct = it.answer;
@@ -226,8 +227,8 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
       } else {
         btn.classList.add('wrong');
         if(correctBtn)correctBtn.classList.add('correct');
-        lives--;
-        if(window.SDPlay)SDPlay.miss({q:$('g-prompt').textContent,a:(NAMES[correctId]||correctId),yours:btn.textContent});
+        if(!rt)lives--;
+        if(window.SDPlay)SDPlay.miss({k:ITEMS.indexOf(cur),q:$('g-prompt').textContent,a:(NAMES[correctId]||correctId),yours:btn.textContent});
         $('g-feedback').textContent='❌ → '+(NAMES[correctId]||correctId);
         $('g-feedback').className='feedback no';
         $('g-lives').textContent='❤️'.repeat(Math.max(0,lives))+'\u{1F90D}'.repeat(3-lives);
@@ -236,13 +237,16 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
       $('g-score').textContent=score;
       setTimeout(nextRound,btn.classList.contains('wrong')?1700:700);
     }
-    function finish(){renderResult($('g-result'),score,TOTAL,T_,"biggest-cities",SHARE_PREFIX,{won:lives>0});}
-    $('g-start').addEventListener('click',()=>{
-      queue=pickQueue(); round=0; score=0; lives=3;
+    function finish(){renderResult($('g-result'),score,total,T_,"biggest-cities",SHARE_PREFIX,{won:rt||lives>0,retry:begin});}
+    // keys: a retry round, made of the questions missed (their index in ITEMS).
+    function begin(keys){
+      rt=!!keys;
+      queue=rt?shuffle(keys.map(k=>ITEMS[k]).filter(Boolean)):pickQueue(); total=queue.length; round=0; score=0; lives=3;
       $('g-lives').textContent='❤️❤️❤️';
       $('g-score').textContent='0'; $('g-result').style.display='none'; $('g-start').style.display='none';
       nextRound();
-    });
+    }
+    $('g-start').addEventListener('click',()=>begin());
   })();
   </script>
 
@@ -289,8 +293,8 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
       <li>La partie s’arrête à zéro vie ou après la quinzième manche.</li>
       <li>Score sur 15, puis 1 étoile à partir de 30 % de bonnes réponses, 2 étoiles à 60 %, 3 étoiles à 90 %.</li>
       <li>Meilleur score et série de jours consécutifs sont gardés dans le stockage local du navigateur, sans compte ni serveur.</li>
+      <li class="sdp-retry-note">Si une partie se termine avec des erreurs, la carte de résultat propose de corriger uniquement les réponses manquées : une manche courte, sans vies, à répéter tant que des erreurs restent. Une correction ne change jamais le record.</li>
     </ul>
-
     <h2>Les pièges de ce quiz</h2>
     <p>Deux noms de villes reviennent pour deux États différents. Portland est la plus grande ville du Maine et celle de l’Oregon ; Charleston revient pour la Caroline du Sud et pour la Virginie-Occidentale. Quand l’un des deux tombe, la réponse se lit dans les quatre boutons proposés, jamais dans le nom de la ville.</p>
     <p>Le réflexe qui coûte le plus de vies consiste à répondre par la capitale. Sacramento, Albany, Tallahassee, Springfield, Harrisburg, Annapolis, Trenton, Carson City, Bismarck et Juneau sont des capitales, et aucune n’est la plus grande ville de son État. À l’inverse, 17 États cumulent les deux rôles : Phoenix, Atlanta, Boston, Denver, Indianapolis, Honolulu, Columbus, Nashville, Oklahoma City, Salt Lake City, Boise, Des Moines, Little Rock, Jackson, Providence, Charleston (Virginie-Occidentale) et Cheyenne. Sur ces dix-sept, une réponse par la capitale est la bonne.</p>
@@ -368,8 +372,8 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
   });
 })();
 </script>
-<script src="/js/play-kit.js?v=1" defer></script>
-<script src="/js/play-a11y.js?v=2" defer></script>
+<script src="/js/play-kit.js?v=2" defer></script>
+<script src="/js/play-a11y.js?v=3" defer></script>
 <script src="/js/feedback.js?v=1" defer></script>
 </body>
 </html>

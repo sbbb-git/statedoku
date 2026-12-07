@@ -33,7 +33,7 @@
   <link rel="alternate" hreflang="x-default" href="https://statedoku.com/play/state-abbreviations/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
   <link rel="stylesheet" href="/css/style.css?v=38">
-  <link rel="stylesheet" href="/css/play.css?v=1">
+  <link rel="stylesheet" href="/css/play.css?v=2">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Quiz Abréviations USPS">
   <meta property="og:description" content="Trouve l’abréviation USPS à 2 lettres pour chaque État. 20 manches, QCM.">
@@ -191,6 +191,7 @@
     </ul>
     <p>Les codes s'écrivent toujours en deux majuscules sans point, ce qui les distingue des anciennes abréviations de courrier du type Mass. ou Calif.</p>
 
+    <p class="sdp-retry-note">Si une partie se termine avec des erreurs, la carte de résultat propose de corriger uniquement les réponses manquées : une manche courte, sans vies, à répéter tant que des erreurs restent. Une correction ne change jamais le record.</p>
     <h2>Les huit États en M, le vrai obstacle</h2>
     <p>Huit États commencent par M et se partagent la même initiale. Deux seulement gardent leurs deux premières lettres, Massachusetts et Michigan. Les six autres piochent une lettre plus loin dans le nom, et c'est là que les erreurs se concentrent.</p>
     <div class="tw"><table>
@@ -243,14 +244,16 @@
   const T = {"round":"Manche","score":"Score","lives":"Vies","whichState":"Quel État a cette abréviation ?","wellDone":"Bravo !","gameOver":"Terminé","tryAgain":"Rejouer","share":"Partager","backToHub":"← Tous les jeux","start":"Commencer"};
   let queue = [];
   let round = 0;
-  let total = 20;
+  const TOTAL = 20;
+  // total: 20 in a game; in a retry round (rt) the abbreviations missed, and no lives.
+  let total = TOTAL, rt = false;
   let score = 0;
   let lives = 3;
   let answered = false;
   const $ = id => document.getElementById(id);
 
   function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-  function pickQueue(){ return shuffle(STATES.map(s=>s.id)).slice(0, total); }
+  function pickQueue(){ return shuffle(STATES.map(s=>s.id)).slice(0, TOTAL); }
   function nextRound(){
     answered=false;
     if (round >= total || queue.length === 0) return finish();
@@ -285,9 +288,9 @@
     } else {
       btn.classList.add('wrong');
       if (correctBtn) correctBtn.classList.add('correct');
-      lives--;
+      if (!rt) lives--;
       const right = correctBtn ? correctBtn.textContent : correctId;
-      if (window.SDPlay) SDPlay.miss({q: correctId, a: right, yours: btn.textContent});
+      if (window.SDPlay) SDPlay.miss({k: correctId, q: correctId, a: right, yours: btn.textContent});
       $('ab-feedback').textContent = '❌ → ' + right;
       $('ab-feedback').className = 'ab-feedback no';
       $('ab-lives').textContent = '❤️'.repeat(Math.max(0,lives))+'🤍'.repeat(3-lives);
@@ -300,10 +303,13 @@
     answered = true;
     document.querySelectorAll('.ab-choice').forEach(b => { b.disabled = true; });
     if (!window.SDPlay) { $('ab-result').style.display = 'block'; $('ab-result').textContent = score + '/' + total; return; }
-    SDPlay.finish({root: $('ab-result'), score: score, total: total, T: T, slug: 'state-abbreviations', prefix: '✉️', won: lives > 0});
+    SDPlay.finish({root: $('ab-result'), score: score, total: total, T: T, slug: 'state-abbreviations', prefix: '✉️', won: rt || lives > 0, retry: begin});
   }
-  $('ab-start').addEventListener('click', () => {
-    queue = pickQueue();
+  // keys: a retry round, made of the abbreviations missed.
+  function begin(keys){
+    rt = !!keys;
+    queue = rt ? shuffle(keys.filter(k => STATES.find(s => s.id === k))) : pickQueue();
+    total = queue.length;
     round = 0;
     score = 0;
     lives = 3;
@@ -312,7 +318,8 @@
     $('ab-result').style.display = 'none';
     $('ab-start').style.display = 'none';
     nextRound();
-  });
+  }
+  $('ab-start').addEventListener('click', () => begin());
 })();
 </script>
 <script src="/js/ads.js?v=1"></script>
@@ -349,8 +356,8 @@
   });
 })();
 </script>
-<script src="/js/play-kit.js?v=1" defer></script>
-<script src="/js/play-a11y.js?v=2" defer></script>
+<script src="/js/play-kit.js?v=2" defer></script>
+<script src="/js/play-a11y.js?v=3" defer></script>
 <script src="/js/feedback.js?v=1" defer></script>
 </body>
 </html>

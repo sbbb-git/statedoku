@@ -33,7 +33,7 @@
   <link rel="alternate" hreflang="x-default" href="https://statedoku.com/play/state-admission-order/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
   <link rel="stylesheet" href="/css/style.css?v=38">
-  <link rel="stylesheet" href="/css/play.css?v=1">
+  <link rel="stylesheet" href="/css/play.css?v=2">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ordre d'admission à l'Union">
   <meta property="og:description" content="Classe 8 États par année d'admission à l'Union.">
@@ -189,7 +189,8 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
     const SHARE_PREFIX = "⏳";
     const T_ = {"round":"Manche","score":"Score","lives":"Vies","start":"Commencer","tryAgain":"Rejouer","share":"Partager","wellDone":"Bravo !","gameOver":"Terminé","easy":"Facile","normal":"Normal","hard":"Difficile","submit":"Valider","skip":"Passer","categories":"Catégories","solved":"Résolu","mistakes":"Erreurs","pick4":"Choisis 4 États qui partagent une catégorie","placeholder":"Tape un nom d’État…"};
     const N = 8;
-    let order=[];
+    // n: 8 states in a game; in a retry round the states that sat at the wrong rank.
+    let order=[], n=N;
     const $ = id => document.getElementById(id);
 
     function pickList(){
@@ -217,24 +218,28 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
       const correctOrder = sample.slice().sort((a,b)=>a.value-b.value).map(s=>s.id);
       let score = 0;
       const yearOf={};sample.forEach(x=>{yearOf[x.id]=x.value;});
-      order.forEach((id,i)=>{if(yearOf[correctOrder[i]]===yearOf[id])score++;});
+      order.forEach((id,i)=>{if(yearOf[correctOrder[i]]===yearOf[id])score++;else if(window.SDPlay)SDPlay.miss({k:id});});
       $('g-submit').disabled=true;document.querySelectorAll('.order-controls button').forEach(b=>{b.disabled=true;});
       // Each row shows its year and whether it sits at the right rank.
       Array.from(document.querySelectorAll('#g-list .order-item')).forEach((row,i)=>{const id=order[i];row.classList.add(yearOf[correctOrder[i]]===yearOf[id]?'ok':'no');const y=document.createElement('span');y.className='order-year';y.textContent=yearOf[id];row.insertBefore(y,row.querySelector('.order-controls'));});
       const rows=correctOrder.map(id=>({t:NAMES[id],note:String(yearOf[id]),inline:true}));
-      $('g-feedback').textContent = score===N ? '✅ '+T_.wellDone : '❌ '+score+'/'+N;
-      $('g-feedback').className = score===N?'feedback ok':'feedback no';
-      $('g-score').textContent=score+'/'+N;
+      $('g-feedback').textContent = score===n ? '✅ '+T_.wellDone : '❌ '+score+'/'+n;
+      $('g-feedback').className = score===n?'feedback ok':'feedback no';
+      $('g-score').textContent=score+'/'+n;
       setTimeout(()=>{
-        renderResult($('g-result'),score,N,T_,"state-admission-order",SHARE_PREFIX,{rows:rows,rowsTitle:'order',won:score>=N*.3});
+        renderResult($('g-result'),score,n,T_,"state-admission-order",SHARE_PREFIX,{rows:rows,rowsTitle:'order',won:score>=n*.3,retry:begin});
       }, 800);
     }
-    $('g-start').addEventListener('click',()=>{
-      pickList();
+    // keys: a retry round, the states that sat at the wrong rank, to order among themselves.
+    function begin(keys){
+      if(keys){order=shuffle(keys.filter(k=>NAMES[k]));}else pickList();
+      n=order.length;
       $('g-submit').disabled=false;$('g-score').textContent='0';
       $('g-result').style.display='none'; $('g-start').style.display='none'; $('g-submit').style.display='inline-block';
+      $('g-feedback').innerHTML='&nbsp;'; $('g-feedback').className='feedback';
       render();
-    });
+    }
+    $('g-start').addEventListener('click',()=>begin());
     $('g-submit').addEventListener('click',submit);
   })();
   </script>
@@ -271,8 +276,8 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
       <li>Le score compte les États tombés à la bonne position, sur 8. Une inversion de deux voisins coûte donc deux points.</li>
       <li>Trois étoiles demandent un sans faute, 8 sur 8. Deux étoiles à partir de 5 bonnes positions, une étoile à partir de 3.</li>
       <li>En cas d'égalité d'année, le classement attendu suit l'ordre alphabétique du nom anglais. Pour 1788, cela donne Connecticut, Georgia, Maryland, Massachusetts, New Hampshire, New York, South Carolina, Virginia.</li>
+      <li class="sdp-retry-note">Si des États finissent au mauvais rang, la carte de résultat propose de corriger uniquement ceux-là, à classer entre eux, tant que des erreurs restent. Une correction ne change jamais le record.</li>
     </ul>
-
     <h2>Les années qui décident de la partie</h2>
     <p>Deux années concentrent onze des treize colonies d'origine. En 1787 entrent le Delaware, la Pennsylvanie et le New Jersey. En 1788 suivent huit États d'un coup: Géorgie, Connecticut, Massachusetts, Maryland, Caroline du Sud, Nouveau-Hampshire, Virginie et New York. La Caroline du Nord ferme la marche en 1789 et Rhode Island en 1790. Si ton tirage contient plusieurs colonies, l'essentiel du score se joue sur ces deux blocs.</p>
     <p>À l'autre bout de la liste, quatre États partagent l'année 1889: Dakota du Nord, Dakota du Sud, Montana et Washington. L'Idaho et le Wyoming les rejoignent en 1890. Le Nouveau-Mexique et l'Arizona arrivent ensemble en 1912 et referment le territoire contigu. L'Alaska et Hawaï, tous deux en 1959, sont les deux plus récents.</p>
@@ -372,8 +377,8 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
   });
 })();
 </script>
-<script src="/js/play-kit.js?v=1" defer></script>
-<script src="/js/play-a11y.js?v=2" defer></script>
+<script src="/js/play-kit.js?v=2" defer></script>
+<script src="/js/play-a11y.js?v=3" defer></script>
 <script src="/js/feedback.js?v=1" defer></script>
 </body>
 </html>
