@@ -146,7 +146,13 @@ if (ap.status !== 200) fail(`/api/apply health answered ${ap.status}`);
 else { try { apReady = JSON.parse(await ap.text()).ready; } catch { fail('/api/apply health is not JSON'); } }
 const apBad = await get(BASE + '/api/apply', { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/json' }, body: '{"role":"nope"}' });
 if (![400, 503].includes(apBad.status)) fail(`/api/apply answered ${apBad.status} to an unknown role`);
-console.log(`endpoints: 8 checked (/api/events, manifest, states.json, IndexNow key, /api/feedback twice, /api/apply twice); careers form ${apReady ? 'ready' : 'not ready (no RESEND_API_KEY on the Pages project, or no opening): the pages show the email address'}`);
+// /api/picks (7 December 2026): the health answer, and a date before the first
+// counted grid refused; no pick is ever written from here.
+const pk = await get(BASE + '/api/picks');
+if (pk.status !== 200 || (await pk.text()).trim() !== 'ok') fail(`/api/picks health answered ${pk.status}`);
+const pkBad = await get(BASE + '/api/picks?date=2020-01-01');
+if (pkBad.status !== 400) fail(`/api/picks answered ${pkBad.status} to a date before the first counted grid`);
+console.log(`endpoints: 10 checked (/api/events, manifest, states.json, IndexNow key, /api/feedback twice, /api/apply twice, /api/picks twice); careers form ${apReady ? 'ready' : 'not ready (no RESEND_API_KEY on the Pages project, or no opening): the pages show the email address'}`);
 
 if (failures) { console.log(`${failures} failure(s)`); process.exit(1); }
 console.log('production check passed');

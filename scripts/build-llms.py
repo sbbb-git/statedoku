@@ -155,8 +155,9 @@ RULES = [
     'A new grid appears at midnight in the player\'s local time. Everyone playing '
     'the same date gets the same grid. Past grids, from 1 June 2026, stay '
     'playable in the archive.',
-    'To pick a state, type at least four letters of its name. Abbreviations are '
-    'not searched.',
+    'To pick a state, start typing its name or its two-letter postal code. When '
+    'a grid is over, the game shows every accepted answer and, once five players '
+    'have finished that grid, the share of players who chose each state.',
     'Free, in the browser, no signup and no download. English, French and Spanish.',
 ]
 

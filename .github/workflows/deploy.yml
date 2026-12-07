@@ -43,6 +43,14 @@ jobs:
       - name: Parse every inline script
         run: node scripts/check-inline-scripts.cjs
 
+      # Rarity counts (7 December 2026): /api/picks keeps a state only where it
+      # fits its cell, from a table generated from js/puzzle.js. A stale table
+      # silently drops good picks; the unit test runs the Function on a fake D1.
+      - name: Picks table current and the picks Function tested
+        run: |
+          node scripts/build-picks-cells.cjs --check
+          node scripts/test-picks-api.mjs
+
       # Every internal link reaches a shipped file, and _redirects keeps its
       # static rules before the dynamic ones: Cloudflare counts every rule after
       # a dynamic one as dynamic and skips past 100 (822 rules answered 404 on
