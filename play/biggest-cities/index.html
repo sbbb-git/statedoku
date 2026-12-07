@@ -33,6 +33,7 @@
   <link rel="alternate" hreflang="x-default" href="https://statedoku.com/play/biggest-cities/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
   <link rel="stylesheet" href="/css/style.css?v=37">
+  <link rel="stylesheet" href="/css/play.css?v=1">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Biggest City Quiz">
   <meta property="og:description" content="Identify the biggest city of each US state.">
@@ -148,12 +149,11 @@
   "image": "https://statedoku.com/og/og-play-biggest-cities-en.jpg"
 }</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you play Biggest City Quiz?","acceptedAnswer":{"@type":"Answer","text":"Identify the biggest city of each US state. Scores tracked locally; streak preserved across days."}},{"@type":"Question","name":"Is this game free?","acceptedAnswer":{"@type":"Answer","text":"Yes, 100% free, no signup, no ads. Just play."}},{"@type":"Question","name":"Does it work on mobile?","acceptedAnswer":{"@type":"Answer","text":"Yes, fully responsive on phones, tablets and desktop."}}]}</script>
-<main>
+<main class="sdp-page">
   <section class="hub-hero">
     <span class="hub-chip">BIG CITIES</span>
     <h1>Biggest City Quiz</h1>
     <p class="sub">Identify the biggest city of each US state.</p>
-    <div class="gc-share-wrap"><span>Teachers: post this game to your class.</span><a class="gc-share" href="https://classroom.google.com/share?url=https%3A%2F%2Fstatedoku.com%2Fplay%2Fbiggest-cities%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l2.5 3H14l-2-2.4L10 20H7.5L10 17H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4zm3 2h6v1.6H7V8zm0 3h10v1.6H7V11z"/></svg>Share to Google Classroom</a></div>
   </section>
 
   <div class="game-wrap">
@@ -175,16 +175,14 @@
       <button class="gbtn gold" id="g-start">Start</button>
     </div>
     <div class="result-card" id="g-result" style="display:none"></div>
+    <div class="gc-share-wrap"><span>Teachers: post this game to your class.</span><a class="gc-share" href="https://classroom.google.com/share?url=https%3A%2F%2Fstatedoku.com%2Fplay%2Fbiggest-cities%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l2.5 3H14l-2-2.4L10 20H7.5L10 17H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4zm3 2h6v1.6H7V8zm0 3h10v1.6H7V11z"/></svg>Share to Google Classroom</a></div>
   </div>
 
   <script>
   (function(){
     
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function stars(s,t){const p=s/t;return p>=0.9?3:p>=0.6?2:p>=0.3?1:0;}
-function persistResult(slug,score,total,st){try{const k='sds_play_'+slug;const today=new Date().toISOString().slice(0,10);const prev=JSON.parse(localStorage.getItem(k)||'{}');const y=new Date(Date.now()-86400000).toISOString().slice(0,10);const streak=(prev.lastPlayed===today)?(prev.streak||0):(prev.lastPlayed===y)?((prev.streak||0)+1):1;localStorage.setItem(k,JSON.stringify({lastPlayed:today,streak:streak,best:Math.max(prev.best||0,score)}));if(window.gtag)window.gtag('event','play_complete',{game:slug,score:score,total:total,stars:st});}catch(e){}}
-async function shareResult(txt){try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){}try{await navigator.clipboard.writeText(txt);alert("Copied");}catch(e){alert(txt);}}
-function renderResult(rootEl,score,total,T_,slug,sharePrefix){if(rootEl._done)return;rootEl._done=true;document.querySelectorAll('.ab-choice,.order-controls button,#g-input,#g-submit,#g-skip').forEach(function(el){el.disabled=true;});const st=stars(score,total);const filled='★'.repeat(st);const off='☆'.repeat(3-st);rootEl.style.display='block';rootEl.innerHTML='<h2>'+(score>=total*.3?T_.wellDone:T_.gameOver)+'</h2>'+'<div style="font-size:1.05rem;margin-bottom:6px"><strong>'+score+'/'+total+'</strong> ('+Math.round(score/total*100)+'%)</div>'+'<div class="stars"><span>'+filled+'</span><span class="off">'+off+'</span></div>'+'<div style="margin-top:10px"><button class="gbtn gold" onclick="window.location.reload()">'+T_.tryAgain+'</button> <button class="gbtn" id="_share">'+T_.share+'</button></div>';document.getElementById('_share').addEventListener('click',()=>shareResult(sharePrefix+' '+score+'/'+total+' '+('⭐'.repeat(st)+'⬜'.repeat(3-st))+' statedoku.com'+window.location.pathname));persistResult(slug,score,total,st);}
+function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:rootEl,score:score,total:total,T:T_,slug:slug,prefix:sharePrefix};if(extra)for(var k in extra)o[k]=extra[k];if(window.SDPlay){window.SDPlay.finish(o);return;}if(rootEl._done)return;rootEl._done=true;rootEl.style.display='block';rootEl.innerHTML='<h2>'+(score>=total*.3?T_.wellDone:T_.gameOver)+'</h2><div style="font-size:1.05rem;margin-bottom:6px"><strong>'+score+'/'+total+'</strong></div>'+'<div style="margin-top:10px"><button class="gbtn gold" onclick="window.location.reload()">'+T_.tryAgain+'</button></div>';}
 
     const ITEMS = [{"prompt": "Huntsville is the biggest city of which state?", "answer": "AL"}, {"prompt": "Anchorage is the biggest city of which state?", "answer": "AK"}, {"prompt": "Phoenix is the biggest city of which state?", "answer": "AZ"}, {"prompt": "Little Rock is the biggest city of which state?", "answer": "AR"}, {"prompt": "Los Angeles is the biggest city of which state?", "answer": "CA"}, {"prompt": "Denver is the biggest city of which state?", "answer": "CO"}, {"prompt": "Bridgeport is the biggest city of which state?", "answer": "CT"}, {"prompt": "Wilmington is the biggest city of which state?", "answer": "DE"}, {"prompt": "Jacksonville is the biggest city of which state?", "answer": "FL"}, {"prompt": "Atlanta is the biggest city of which state?", "answer": "GA"}, {"prompt": "Honolulu is the biggest city of which state?", "answer": "HI"}, {"prompt": "Boise is the biggest city of which state?", "answer": "ID"}, {"prompt": "Chicago is the biggest city of which state?", "answer": "IL"}, {"prompt": "Indianapolis is the biggest city of which state?", "answer": "IN"}, {"prompt": "Des Moines is the biggest city of which state?", "answer": "IA"}, {"prompt": "Wichita is the biggest city of which state?", "answer": "KS"}, {"prompt": "Louisville is the biggest city of which state?", "answer": "KY"}, {"prompt": "New Orleans is the biggest city of which state?", "answer": "LA"}, {"prompt": "Portland is the biggest city of which state?", "answer": "ME", "distractors": ["AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY"]}, {"prompt": "Baltimore is the biggest city of which state?", "answer": "MD"}, {"prompt": "Boston is the biggest city of which state?", "answer": "MA"}, {"prompt": "Detroit is the biggest city of which state?", "answer": "MI"}, {"prompt": "Minneapolis is the biggest city of which state?", "answer": "MN"}, {"prompt": "Jackson is the biggest city of which state?", "answer": "MS"}, {"prompt": "Kansas City is the biggest city of which state?", "answer": "MO"}, {"prompt": "Billings is the biggest city of which state?", "answer": "MT"}, {"prompt": "Omaha is the biggest city of which state?", "answer": "NE"}, {"prompt": "Las Vegas is the biggest city of which state?", "answer": "NV"}, {"prompt": "Manchester is the biggest city of which state?", "answer": "NH"}, {"prompt": "Newark is the biggest city of which state?", "answer": "NJ"}, {"prompt": "Albuquerque is the biggest city of which state?", "answer": "NM"}, {"prompt": "New York City is the biggest city of which state?", "answer": "NY"}, {"prompt": "Charlotte is the biggest city of which state?", "answer": "NC"}, {"prompt": "Fargo is the biggest city of which state?", "answer": "ND"}, {"prompt": "Columbus is the biggest city of which state?", "answer": "OH"}, {"prompt": "Oklahoma City is the biggest city of which state?", "answer": "OK"}, {"prompt": "Portland is the biggest city of which state?", "answer": "OR", "distractors": ["AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY"]}, {"prompt": "Philadelphia is the biggest city of which state?", "answer": "PA"}, {"prompt": "Providence is the biggest city of which state?", "answer": "RI"}, {"prompt": "Charleston is the biggest city of which state?", "answer": "SC", "distractors": ["AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WI", "WY"]}, {"prompt": "Sioux Falls is the biggest city of which state?", "answer": "SD"}, {"prompt": "Nashville is the biggest city of which state?", "answer": "TN"}, {"prompt": "Houston is the biggest city of which state?", "answer": "TX"}, {"prompt": "Salt Lake City is the biggest city of which state?", "answer": "UT"}, {"prompt": "Burlington is the biggest city of which state?", "answer": "VT"}, {"prompt": "Virginia Beach is the biggest city of which state?", "answer": "VA"}, {"prompt": "Seattle is the biggest city of which state?", "answer": "WA"}, {"prompt": "Charleston is the biggest city of which state?", "answer": "WV", "distractors": ["AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WI", "WY"]}, {"prompt": "Milwaukee is the biggest city of which state?", "answer": "WI"}, {"prompt": "Cheyenne is the biggest city of which state?", "answer": "WY"}];
     const NAMES = {"AL":"Alabama","AK":"Alaska","AZ":"Arizona","AR":"Arkansas","CA":"California","CO":"Colorado","CT":"Connecticut","DE":"Delaware","FL":"Florida","GA":"Georgia","HI":"Hawaii","ID":"Idaho","IL":"Illinois","IN":"Indiana","IA":"Iowa","KS":"Kansas","KY":"Kentucky","LA":"Louisiana","ME":"Maine","MD":"Maryland","MA":"Massachusetts","MI":"Michigan","MN":"Minnesota","MS":"Mississippi","MO":"Missouri","MT":"Montana","NE":"Nebraska","NV":"Nevada","NH":"New Hampshire","NJ":"New Jersey","NM":"New Mexico","NY":"New York","NC":"North Carolina","ND":"North Dakota","OH":"Ohio","OK":"Oklahoma","OR":"Oregon","PA":"Pennsylvania","RI":"Rhode Island","SC":"South Carolina","SD":"South Dakota","TN":"Tennessee","TX":"Texas","UT":"Utah","VT":"Vermont","VA":"Virginia","WA":"Washington","WV":"West Virginia","WI":"Wisconsin","WY":"Wyoming"};
@@ -229,15 +227,16 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix){if(rootEl._done)re
         btn.classList.add('wrong');
         if(correctBtn)correctBtn.classList.add('correct');
         lives--;
+        if(window.SDPlay)SDPlay.miss({q:$('g-prompt').textContent,a:(NAMES[correctId]||correctId),yours:btn.textContent});
         $('g-feedback').textContent='❌ → '+(NAMES[correctId]||correctId);
         $('g-feedback').className='feedback no';
         $('g-lives').textContent='❤️'.repeat(Math.max(0,lives))+'\u{1F90D}'.repeat(3-lives);
-        if(lives<=0){setTimeout(finish,800);return;}
+        if(lives<=0){setTimeout(finish,1400);return;}
       }
       $('g-score').textContent=score;
-      setTimeout(nextRound,800);
+      setTimeout(nextRound,btn.classList.contains('wrong')?1700:700);
     }
-    function finish(){renderResult($('g-result'),score,TOTAL,T_,"biggest-cities",SHARE_PREFIX);}
+    function finish(){renderResult($('g-result'),score,TOTAL,T_,"biggest-cities",SHARE_PREFIX,{won:lives>0});}
     $('g-start').addEventListener('click',()=>{
       queue=pickQueue(); round=0; score=0; lives=3;
       $('g-lives').textContent='❤️❤️❤️';
@@ -385,6 +384,7 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix){if(rootEl._done)re
   });
 })();
 </script>
+<script src="/js/play-kit.js?v=1" defer></script>
 <script src="/js/play-a11y.js?v=2" defer></script>
 <script src="/js/feedback.js?v=1" defer></script>
 </body>

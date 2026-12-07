@@ -33,6 +33,7 @@
   <link rel="alternate" hreflang="x-default" href="https://statedoku.com/play/president-birth-states/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
   <link rel="stylesheet" href="/css/style.css?v=37">
+  <link rel="stylesheet" href="/css/play.css?v=1">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Presidents by State">
   <meta property="og:description" content="Match US presidents to their state of birth.">
@@ -148,12 +149,11 @@
   "image": "https://statedoku.com/og/og-play-president-birth-states-en.jpg"
 }</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you play Presidents by State?","acceptedAnswer":{"@type":"Answer","text":"Match US presidents to their state of birth. Scores tracked locally; streak preserved across days."}},{"@type":"Question","name":"Is this game free?","acceptedAnswer":{"@type":"Answer","text":"Yes, 100% free, no signup, no ads. Just play."}},{"@type":"Question","name":"Does it work on mobile?","acceptedAnswer":{"@type":"Answer","text":"Yes, fully responsive on phones, tablets and desktop."}}]}</script>
-<main>
+<main class="sdp-page">
   <section class="hub-hero">
     <span class="hub-chip">PRESIDENTS</span>
     <h1>Presidents by State</h1>
     <p class="sub">Match US presidents to their state of birth.</p>
-    <div class="gc-share-wrap"><span>Teachers: post this game to your class.</span><a class="gc-share" href="https://classroom.google.com/share?url=https%3A%2F%2Fstatedoku.com%2Fplay%2Fpresident-birth-states%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l2.5 3H14l-2-2.4L10 20H7.5L10 17H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4zm3 2h6v1.6H7V8zm0 3h10v1.6H7V11z"/></svg>Share to Google Classroom</a></div>
   </section>
 
   <div class="game-wrap">
@@ -175,16 +175,14 @@
       <button class="gbtn gold" id="g-start">Start</button>
     </div>
     <div class="result-card" id="g-result" style="display:none"></div>
+    <div class="gc-share-wrap"><span>Teachers: post this game to your class.</span><a class="gc-share" href="https://classroom.google.com/share?url=https%3A%2F%2Fstatedoku.com%2Fplay%2Fpresident-birth-states%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l2.5 3H14l-2-2.4L10 20H7.5L10 17H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4zm3 2h6v1.6H7V8zm0 3h10v1.6H7V11z"/></svg>Share to Google Classroom</a></div>
   </div>
 
   <script>
   (function(){
     
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function stars(s,t){const p=s/t;return p>=0.9?3:p>=0.6?2:p>=0.3?1:0;}
-function persistResult(slug,score,total,st){try{const k='sds_play_'+slug;const today=new Date().toISOString().slice(0,10);const prev=JSON.parse(localStorage.getItem(k)||'{}');const y=new Date(Date.now()-86400000).toISOString().slice(0,10);const streak=(prev.lastPlayed===today)?(prev.streak||0):(prev.lastPlayed===y)?((prev.streak||0)+1):1;localStorage.setItem(k,JSON.stringify({lastPlayed:today,streak:streak,best:Math.max(prev.best||0,score)}));if(window.gtag)window.gtag('event','play_complete',{game:slug,score:score,total:total,stars:st});}catch(e){}}
-async function shareResult(txt){try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){}try{await navigator.clipboard.writeText(txt);alert("Copied");}catch(e){alert(txt);}}
-function renderResult(rootEl,score,total,T_,slug,sharePrefix){if(rootEl._done)return;rootEl._done=true;document.querySelectorAll('.ab-choice,.order-controls button,#g-input,#g-submit,#g-skip').forEach(function(el){el.disabled=true;});const st=stars(score,total);const filled='★'.repeat(st);const off='☆'.repeat(3-st);rootEl.style.display='block';rootEl.innerHTML='<h2>'+(score>=total*.3?T_.wellDone:T_.gameOver)+'</h2>'+'<div style="font-size:1.05rem;margin-bottom:6px"><strong>'+score+'/'+total+'</strong> ('+Math.round(score/total*100)+'%)</div>'+'<div class="stars"><span>'+filled+'</span><span class="off">'+off+'</span></div>'+'<div style="margin-top:10px"><button class="gbtn gold" onclick="window.location.reload()">'+T_.tryAgain+'</button> <button class="gbtn" id="_share">'+T_.share+'</button></div>';document.getElementById('_share').addEventListener('click',()=>shareResult(sharePrefix+' '+score+'/'+total+' '+('⭐'.repeat(st)+'⬜'.repeat(3-st))+' statedoku.com'+window.location.pathname));persistResult(slug,score,total,st);}
+function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:rootEl,score:score,total:total,T:T_,slug:slug,prefix:sharePrefix};if(extra)for(var k in extra)o[k]=extra[k];if(window.SDPlay){window.SDPlay.finish(o);return;}if(rootEl._done)return;rootEl._done=true;rootEl.style.display='block';rootEl.innerHTML='<h2>'+(score>=total*.3?T_.wellDone:T_.gameOver)+'</h2><div style="font-size:1.05rem;margin-bottom:6px"><strong>'+score+'/'+total+'</strong></div>'+'<div style="margin-top:10px"><button class="gbtn gold" onclick="window.location.reload()">'+T_.tryAgain+'</button></div>';}
 
     const ITEMS = [{"prompt": "George Washington", "answer": "VA"}, {"prompt": "John Adams", "answer": "MA"}, {"prompt": "Thomas Jefferson", "answer": "VA"}, {"prompt": "James Madison", "answer": "VA"}, {"prompt": "James Monroe", "answer": "VA"}, {"prompt": "John Quincy Adams", "answer": "MA"}, {"prompt": "Martin Van Buren", "answer": "NY"}, {"prompt": "William Henry Harrison", "answer": "VA"}, {"prompt": "John Tyler", "answer": "VA"}, {"prompt": "James K. Polk", "answer": "NC"}, {"prompt": "Zachary Taylor", "answer": "VA"}, {"prompt": "Millard Fillmore", "answer": "NY"}, {"prompt": "Franklin Pierce", "answer": "NH"}, {"prompt": "James Buchanan", "answer": "PA"}, {"prompt": "Abraham Lincoln", "answer": "KY"}, {"prompt": "Andrew Johnson", "answer": "NC"}, {"prompt": "Ulysses S. Grant", "answer": "OH"}, {"prompt": "Rutherford B. Hayes", "answer": "OH"}, {"prompt": "James A. Garfield", "answer": "OH"}, {"prompt": "Chester A. Arthur", "answer": "VT"}, {"prompt": "Grover Cleveland", "answer": "NJ"}, {"prompt": "Benjamin Harrison", "answer": "OH"}, {"prompt": "William McKinley", "answer": "OH"}, {"prompt": "Theodore Roosevelt", "answer": "NY"}, {"prompt": "William Howard Taft", "answer": "OH"}, {"prompt": "Woodrow Wilson", "answer": "VA"}, {"prompt": "Warren G. Harding", "answer": "OH"}, {"prompt": "Calvin Coolidge", "answer": "VT"}, {"prompt": "Herbert Hoover", "answer": "IA"}, {"prompt": "Franklin D. Roosevelt", "answer": "NY"}, {"prompt": "Harry S. Truman", "answer": "MO"}, {"prompt": "Dwight D. Eisenhower", "answer": "TX"}, {"prompt": "John F. Kennedy", "answer": "MA"}, {"prompt": "Lyndon B. Johnson", "answer": "TX"}, {"prompt": "Richard Nixon", "answer": "CA"}, {"prompt": "Gerald Ford", "answer": "NE"}, {"prompt": "Jimmy Carter", "answer": "GA"}, {"prompt": "Ronald Reagan", "answer": "IL"}, {"prompt": "George H. W. Bush", "answer": "MA"}, {"prompt": "Bill Clinton", "answer": "AR"}, {"prompt": "George W. Bush", "answer": "CT"}, {"prompt": "Barack Obama", "answer": "HI"}, {"prompt": "Donald Trump", "answer": "NY"}, {"prompt": "Joe Biden", "answer": "PA"}];
     const NAMES = {"AL":"Alabama","AK":"Alaska","AZ":"Arizona","AR":"Arkansas","CA":"California","CO":"Colorado","CT":"Connecticut","DE":"Delaware","FL":"Florida","GA":"Georgia","HI":"Hawaii","ID":"Idaho","IL":"Illinois","IN":"Indiana","IA":"Iowa","KS":"Kansas","KY":"Kentucky","LA":"Louisiana","ME":"Maine","MD":"Maryland","MA":"Massachusetts","MI":"Michigan","MN":"Minnesota","MS":"Mississippi","MO":"Missouri","MT":"Montana","NE":"Nebraska","NV":"Nevada","NH":"New Hampshire","NJ":"New Jersey","NM":"New Mexico","NY":"New York","NC":"North Carolina","ND":"North Dakota","OH":"Ohio","OK":"Oklahoma","OR":"Oregon","PA":"Pennsylvania","RI":"Rhode Island","SC":"South Carolina","SD":"South Dakota","TN":"Tennessee","TX":"Texas","UT":"Utah","VT":"Vermont","VA":"Virginia","WA":"Washington","WV":"West Virginia","WI":"Wisconsin","WY":"Wyoming"};
@@ -229,15 +227,16 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix){if(rootEl._done)re
         btn.classList.add('wrong');
         if(correctBtn)correctBtn.classList.add('correct');
         lives--;
+        if(window.SDPlay)SDPlay.miss({q:$('g-prompt').textContent,a:(NAMES[correctId]||correctId),yours:btn.textContent});
         $('g-feedback').textContent='❌ → '+(NAMES[correctId]||correctId);
         $('g-feedback').className='feedback no';
         $('g-lives').textContent='❤️'.repeat(Math.max(0,lives))+'\u{1F90D}'.repeat(3-lives);
-        if(lives<=0){setTimeout(finish,800);return;}
+        if(lives<=0){setTimeout(finish,1400);return;}
       }
       $('g-score').textContent=score;
-      setTimeout(nextRound,800);
+      setTimeout(nextRound,btn.classList.contains('wrong')?1700:700);
     }
-    function finish(){renderResult($('g-result'),score,TOTAL,T_,"president-birth-states",SHARE_PREFIX);}
+    function finish(){renderResult($('g-result'),score,TOTAL,T_,"president-birth-states",SHARE_PREFIX,{won:lives>0});}
     $('g-start').addEventListener('click',()=>{
       queue=pickQueue(); round=0; score=0; lives=3;
       $('g-lives').textContent='❤️❤️❤️';
@@ -373,6 +372,7 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix){if(rootEl._done)re
   });
 })();
 </script>
+<script src="/js/play-kit.js?v=1" defer></script>
 <script src="/js/play-a11y.js?v=2" defer></script>
 <script src="/js/feedback.js?v=1" defer></script>
 </body>

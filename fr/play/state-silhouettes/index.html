@@ -33,6 +33,7 @@
   <link rel="alternate" hreflang="x-default" href="https://statedoku.com/play/state-silhouettes/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
   <link rel="stylesheet" href="/css/style.css?v=37">
+  <link rel="stylesheet" href="/css/play.css?v=1">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Silhouettes d'États">
   <meta property="og:description" content="Devine l'État à partir de sa silhouette.">
@@ -148,12 +149,11 @@
   "image": "https://statedoku.com/og/og-play-state-silhouettes-fr.jpg"
 }</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Comment joue-t-on à Silhouettes d'États ?","acceptedAnswer":{"@type":"Answer","text":"Devine l'État à partir de sa silhouette. Scores enregistrés localement ; série conservée d'un jour à l'autre."}},{"@type":"Question","name":"Le jeu est-il gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui, 100% gratuit, sans inscription, sans pub."}},{"@type":"Question","name":"Fonctionne-t-il sur mobile ?","acceptedAnswer":{"@type":"Answer","text":"Oui, entièrement adapté téléphone, tablette et bureau."}}]}</script>
-<main>
+<main class="sdp-page">
   <section class="hub-hero">
     <span class="hub-chip">SILHOUETTES</span>
     <h1>Silhouettes d'États</h1>
     <p class="sub">Devine l'État à partir de sa silhouette.</p>
-    <div class="gc-share-wrap"><span>Profs : partage ce jeu avec ta classe.</span><a class="gc-share" href="https://classroom.google.com/share?url=https%3A%2F%2Fstatedoku.com%2Ffr%2Fplay%2Fstate-silhouettes%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l2.5 3H14l-2-2.4L10 20H7.5L10 17H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4zm3 2h6v1.6H7V8zm0 3h10v1.6H7V11z"/></svg>Partager sur Google Classroom</a></div>
   </section>
 
   <div class="game-wrap">
@@ -167,25 +167,23 @@
       <div class="qlbl">Quel est cet État ?</div>
     </div>
 
+    <div class="controls">
+      <button class="gbtn gold" id="g-start">Commencer</button>
+    </div>
     <div class="silhouette-wrap" id="g-silh"></div>
 
     <div class="feedback" id="g-feedback">&nbsp;</div>
     <div class="ab-choices" id="g-choices"></div>
 
-    <div class="controls">
-      <button class="gbtn gold" id="g-start">Commencer</button>
-    </div>
     <div class="result-card" id="g-result" style="display:none"></div>
+    <div class="gc-share-wrap"><span>Profs : partage ce jeu avec ta classe.</span><a class="gc-share" href="https://classroom.google.com/share?url=https%3A%2F%2Fstatedoku.com%2Ffr%2Fplay%2Fstate-silhouettes%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l2.5 3H14l-2-2.4L10 20H7.5L10 17H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4zm3 2h6v1.6H7V8zm0 3h10v1.6H7V11z"/></svg>Partager sur Google Classroom</a></div>
   </div>
 
   <script>(function(){var PATHS={};
 function __bootGame(){
     
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function stars(s,t){const p=s/t;return p>=0.9?3:p>=0.6?2:p>=0.3?1:0;}
-function persistResult(slug,score,total,st){try{const k='sds_play_'+slug;const today=new Date().toISOString().slice(0,10);const prev=JSON.parse(localStorage.getItem(k)||'{}');const y=new Date(Date.now()-86400000).toISOString().slice(0,10);const streak=(prev.lastPlayed===today)?(prev.streak||0):(prev.lastPlayed===y)?((prev.streak||0)+1):1;localStorage.setItem(k,JSON.stringify({lastPlayed:today,streak:streak,best:Math.max(prev.best||0,score)}));if(window.gtag)window.gtag('event','play_complete',{game:slug,score:score,total:total,stars:st});}catch(e){}}
-async function shareResult(txt){try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){}try{await navigator.clipboard.writeText(txt);alert("Copié");}catch(e){alert(txt);}}
-function renderResult(rootEl,score,total,T_,slug,sharePrefix){if(rootEl._done)return;rootEl._done=true;document.querySelectorAll('.ab-choice,.order-controls button,#g-input,#g-submit,#g-skip').forEach(function(el){el.disabled=true;});const st=stars(score,total);const filled='★'.repeat(st);const off='☆'.repeat(3-st);rootEl.style.display='block';rootEl.innerHTML='<h2>'+(score>=total*.3?T_.wellDone:T_.gameOver)+'</h2>'+'<div style="font-size:1.05rem;margin-bottom:6px"><strong>'+score+'/'+total+'</strong> ('+Math.round(score/total*100)+'%)</div>'+'<div class="stars"><span>'+filled+'</span><span class="off">'+off+'</span></div>'+'<div style="margin-top:10px"><button class="gbtn gold" onclick="window.location.reload()">'+T_.tryAgain+'</button> <button class="gbtn" id="_share">'+T_.share+'</button></div>';document.getElementById('_share').addEventListener('click',()=>shareResult(sharePrefix+' '+score+'/'+total+' '+('⭐'.repeat(st)+'⬜'.repeat(3-st))+' statedoku.com'+window.location.pathname));persistResult(slug,score,total,st);}
+function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:rootEl,score:score,total:total,T:T_,slug:slug,prefix:sharePrefix};if(extra)for(var k in extra)o[k]=extra[k];if(window.SDPlay){window.SDPlay.finish(o);return;}if(rootEl._done)return;rootEl._done=true;rootEl.style.display='block';rootEl.innerHTML='<h2>'+(score>=total*.3?T_.wellDone:T_.gameOver)+'</h2><div style="font-size:1.05rem;margin-bottom:6px"><strong>'+score+'/'+total+'</strong></div>'+'<div style="margin-top:10px"><button class="gbtn gold" onclick="window.location.reload()">'+T_.tryAgain+'</button></div>';}
 
     
     const NAMES = {"AL":"Alabama","AK":"Alaska","AZ":"Arizona","AR":"Arkansas","CA":"Californie","CO":"Colorado","CT":"Connecticut","DE":"Delaware","FL":"Floride","GA":"Géorgie","HI":"Hawaï","ID":"Idaho","IL":"Illinois","IN":"Indiana","IA":"Iowa","KS":"Kansas","KY":"Kentucky","LA":"Louisiane","ME":"Maine","MD":"Maryland","MA":"Massachusetts","MI":"Michigan","MN":"Minnesota","MS":"Mississippi","MO":"Missouri","MT":"Montana","NE":"Nebraska","NV":"Nevada","NH":"Nouveau-Hampshire","NJ":"New Jersey","NM":"Nouveau-Mexique","NY":"New York","NC":"Caroline du Nord","ND":"Dakota du Nord","OH":"Ohio","OK":"Oklahoma","OR":"Oregon","PA":"Pennsylvanie","RI":"Rhode Island","SC":"Caroline du Sud","SD":"Dakota du Sud","TN":"Tennessee","TX":"Texas","UT":"Utah","VT":"Vermont","VA":"Virginie","WA":"Washington","WV":"Virginie-Occidentale","WI":"Wisconsin","WY":"Wyoming"};
@@ -237,15 +235,16 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix){if(rootEl._done)re
         btn.classList.add('wrong');
         if(correctBtn)correctBtn.classList.add('correct');
         lives--;
+        if(window.SDPlay)SDPlay.miss({qHtml:$('g-silh').innerHTML,a:(NAMES[correctId]||correctId),yours:btn.textContent});
         $('g-feedback').textContent='❌ → '+NAMES[correctId];
         $('g-feedback').className='feedback no';
         $('g-lives').textContent='❤️'.repeat(Math.max(0,lives))+'\u{1F90D}'.repeat(3-lives);
-        if(lives<=0){setTimeout(finish,800);return;}
+        if(lives<=0){setTimeout(finish,1400);return;}
       }
       $('g-score').textContent=score;
-      setTimeout(nextRound,800);
+      setTimeout(nextRound,btn.classList.contains('wrong')?1700:700);
     }
-    function finish(){renderResult($('g-result'),score,TOTAL,T_,"state-silhouettes",SHARE_PREFIX);}
+    function finish(){renderResult($('g-result'),score,TOTAL,T_,"state-silhouettes",SHARE_PREFIX,{won:lives>0});}
     $('g-start').addEventListener('click',()=>{
       queue=pickQueue(); round=0; score=0; lives=3;
       $('g-lives').textContent='❤️❤️❤️';
@@ -253,6 +252,8 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix){if(rootEl._done)re
       nextRound();
     });
   }
+var __sb=document.getElementById('g-start');if(__sb)__sb.disabled=true;
+document.getElementById('g-silh').innerHTML='<p class="sdp-loading">Chargement de la carte...</p>';
 fetch('/data/us-map.svg?v=1').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
  .then(function(t){
    var doc=new DOMParser().parseFromString(t,'image/svg+xml');
@@ -260,11 +261,12 @@ fetch('/data/us-map.svg?v=1').then(function(r){if(!r.ok)throw new Error(r.status
      PATHS[p.getAttribute('data-usps')]=p.getAttribute('d');
    });
    if(Object.keys(PATHS).length<50)throw new Error('map incomplete');
+   document.getElementById('g-silh').innerHTML='';if(__sb)__sb.disabled=false;
    __bootGame();
  })
  .catch(function(){
    var m=document.querySelector('#g-silh')||document.body;
-   m.innerHTML='<p style="padding:20px;text-align:center">Map failed to load. Please refresh.</p>';
+   m.innerHTML='<p style="padding:20px;text-align:center">La carte n\'a pas pu se charger. Recharge la page.</p>';
  });})();</script>
 
   <!-- faq-rendered -->
@@ -364,6 +366,7 @@ fetch('/data/us-map.svg?v=1').then(function(r){if(!r.ok)throw new Error(r.status
   });
 })();
 </script>
+<script src="/js/play-kit.js?v=1" defer></script>
 <script src="/js/play-a11y.js?v=2" defer></script>
 <script src="/js/feedback.js?v=1" defer></script>
 </body>

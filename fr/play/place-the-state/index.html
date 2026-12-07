@@ -33,6 +33,7 @@
   <link rel="alternate" hreflang="x-default" href="https://statedoku.com/play/place-the-state/">
  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
  <link rel="stylesheet" href="/css/style.css?v=37">
+  <link rel="stylesheet" href="/css/play.css?v=1">
  <meta property="og:type" content="website">
  <meta property="og:title" content="Placer l’État">
  <meta property="og:description" content="Clique sur l’État américain quand on te le demande. 10 manches, 3 vies. Quiz gratuit.">
@@ -134,12 +135,11 @@
   "image": "https://statedoku.com/og/og-play-place-the-state-fr.jpg"
 }</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "C’est gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, 100% gratuit, sans inscription, sans pub."}}, {"@type": "Question", "name": "Ma série est-elle sauvegardée ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, ta série est sauvegardée localement dans ton navigateur."}}, {"@type": "Question", "name": "Et les petits États comme Rhode Island ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur téléphone, un toucher qui tombe dans l'eau tout près de Rhode Island, du Delaware, du Connecticut ou d'un autre des plus petits États du Nord-Est compte pour cet État. Sur ordinateur, le clic doit tomber à l'intérieur du contour ; zoome dans ton navigateur si un État reste trop petit."}}]}</script>
-<main>
+<main class="sdp-page">
  <section class="hub-hero">
  <span class="hub-chip">MAP CHALLENGE</span>
  <h1>Placer l’État</h1>
  <p class="sub">Clique sur l’État américain quand on te le demande. 10 manches, 3 vies. Quiz gratuit.</p>
-    <div class="gc-share-wrap"><span>Profs : partage ce jeu avec ta classe.</span><a class="gc-share" href="https://classroom.google.com/share?url=https%3A%2F%2Fstatedoku.com%2Ffr%2Fplay%2Fplace-the-state%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l2.5 3H14l-2-2.4L10 20H7.5L10 17H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4zm3 2h6v1.6H7V8zm0 3h10v1.6H7V11z"/></svg>Partager sur Google Classroom</a></div>
  </section>
 
  <div class="pts-wrap">
@@ -147,6 +147,7 @@
  <button class="pts-diff" data-diff="easy">Facile · 5 États bien connus</button>
  <button class="pts-diff active" data-diff="normal">Normal · 10 États aléatoires</button>
  <button class="pts-diff" data-diff="hard">Difficile · 15 États, pièges inclus</button>
+ <button class="pts-diff" data-diff="all">Les 50 · 5 vies</button>
  </div>
 
  <div class="pts-panel">
@@ -160,18 +161,19 @@
  <div class="pt-name" id="pts-target-name">, </div>
  </div>
 
+ <div class="pts-controls">
+ <button class="pts-btn gold" id="pts-start">Commencer</button>
+ <button class="pts-btn" id="pts-restart" style="display:none">Rejouer</button>
+ </div>
  <div class="pts-feedback" id="pts-feedback">&nbsp;</div>
 
  <div class="pts-map-wrap" id="pts-map-wrap">
 
  </div>
 
- <div class="pts-controls">
- <button class="pts-btn gold" id="pts-start">Commencer</button>
- <button class="pts-btn" id="pts-restart" style="display:none">Rejouer</button>
- </div>
 
  <div class="pts-result" id="pts-result" style="display:none"></div>
+    <div class="gc-share-wrap"><span>Profs : partage ce jeu avec ta classe.</span><a class="gc-share" href="https://classroom.google.com/share?url=https%3A%2F%2Fstatedoku.com%2Ffr%2Fplay%2Fplace-the-state%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l2.5 3H14l-2-2.4L10 20H7.5L10 17H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4zm3 2h6v1.6H7V8zm0 3h10v1.6H7V11z"/></svg>Partager sur Google Classroom</a></div>
 
  <h2>Comment jouer</h2>
  <p>Un nom d’État apparaît dans la zone dorée. Clique sur cet État sur la carte des États-Unis. Trois vies, dix manches. Score affiché en X/10 et de 0 à 3 étoiles.</p>
@@ -206,14 +208,15 @@
 
     <h2>Manches, vies et étoiles</h2>
     <!-- PLACEHOLDER_LEARN_MID -->
-    <p>Trois niveaux changent la longueur de la partie et le tirage des États :</p>
+    <p>Quatre niveaux changent la longueur de la partie et le tirage des États :</p>
     <ul>
-      <li><strong>Facile</strong>, 5 manches, tirées parmi des États très identifiables : Californie, Texas, Floride, New York, Alaska.</li>
+      <li><strong>Facile</strong>, 5 manches, tirées parmi dix États très identifiables : Californie, Texas, Floride, New York, Alaska, Hawaï, Washington, Maine, Michigan et Louisiane.</li>
       <li><strong>Normal</strong>, 10 manches, tirées au hasard dans les 50 États.</li>
       <li><strong>Difficile</strong>, 15 manches, surreprésentant les quinze États pièges listés plus bas.</li>
-      <li>3 vies dans tous les modes. Un mauvais clic retire une vie, colore ta cible en rouge et met en surbrillance le bon État.</li>
+      <li><strong>Les 50</strong>, 50 manches, tous les États une fois chacun, avec 5 vies.</li>
+      <li>3 vies dans les trois premiers niveaux. Un mauvais clic retire une vie, colore ta cible en rouge et met en surbrillance le bon État.</li>
       <li>Score final sur le nombre de manches, avec 1 étoile dès 30 % de réussite, 2 étoiles à 60 % et 3 étoiles à 90 %.</li>
-      <li>Le niveau se choisit avant de lancer la partie ; le meilleur score reste dans le navigateur.</li>
+      <li>Le niveau se choisit avant de lancer la partie ; le meilleur score de chaque niveau reste dans le navigateur, et la carte de résultat liste les États manqués avec celui que tu as cliqué à la place.</li>
     </ul>
 
     <h2>Les quinze États du mode Difficile</h2>
@@ -260,7 +263,9 @@
 function __bootGame(){
   const STATES = [{"id":"AL","name":"Alabama"},{"id":"AK","name":"Alaska"},{"id":"AZ","name":"Arizona"},{"id":"AR","name":"Arkansas"},{"id":"CA","name":"Californie"},{"id":"CO","name":"Colorado"},{"id":"CT","name":"Connecticut"},{"id":"DE","name":"Delaware"},{"id":"FL","name":"Floride"},{"id":"GA","name":"Géorgie"},{"id":"HI","name":"Hawaï"},{"id":"ID","name":"Idaho"},{"id":"IL","name":"Illinois"},{"id":"IN","name":"Indiana"},{"id":"IA","name":"Iowa"},{"id":"KS","name":"Kansas"},{"id":"KY","name":"Kentucky"},{"id":"LA","name":"Louisiane"},{"id":"ME","name":"Maine"},{"id":"MD","name":"Maryland"},{"id":"MA","name":"Massachusetts"},{"id":"MI","name":"Michigan"},{"id":"MN","name":"Minnesota"},{"id":"MS","name":"Mississippi"},{"id":"MO","name":"Missouri"},{"id":"MT","name":"Montana"},{"id":"NE","name":"Nebraska"},{"id":"NV","name":"Nevada"},{"id":"NH","name":"Nouveau-Hampshire"},{"id":"NJ","name":"New Jersey"},{"id":"NM","name":"Nouveau-Mexique"},{"id":"NY","name":"New York"},{"id":"NC","name":"Caroline du Nord"},{"id":"ND","name":"Dakota du Nord"},{"id":"OH","name":"Ohio"},{"id":"OK","name":"Oklahoma"},{"id":"OR","name":"Oregon"},{"id":"PA","name":"Pennsylvanie"},{"id":"RI","name":"Rhode Island"},{"id":"SC","name":"Caroline du Sud"},{"id":"SD","name":"Dakota du Sud"},{"id":"TN","name":"Tennessee"},{"id":"TX","name":"Texas"},{"id":"UT","name":"Utah"},{"id":"VT","name":"Vermont"},{"id":"VA","name":"Virginie"},{"id":"WA","name":"Washington"},{"id":"WV","name":"Virginie-Occidentale"},{"id":"WI","name":"Wisconsin"},{"id":"WY","name":"Wyoming"}];
   const T = {"play":"Jouer","start":"Commencer","round":"Manche","score":"Score","lives":"Vies","findState":"Trouve cet État :","wellDone":"Bravo !","gameOver":"Terminé","tryAgain":"Rejouer","share":"Partager","backToHub":"← Tous les jeux","stars1":"1 étoile","stars2":"2 étoiles","stars3":"3 étoiles","perfect":"Parfait !","difficulty":"Difficulté","easy":"Facile","normal":"Normal","hard":"Difficile","easyDesc":"5 États bien connus","normalDesc":"10 États aléatoires","hardDesc":"15 États, pièges inclus"};
-  const DIFF = { easy: 5, normal: 10, hard: 15 };
+  const DIFF = { easy: 5, normal: 10, hard: 15, all: 50 };
+  const LIVES = { easy: 3, normal: 3, hard: 3, all: 5 };
+  let maxLives = 3;
   let diff = 'normal';
   let queue = [];
   let round = 0;
@@ -279,6 +284,8 @@ function __bootGame(){
 
   function setDifficulty(d) {
     diff = d;
+    if (window.SDPlay) SDPlay.showBest(d, DIFF[d]);
+    if ($('pts-start').style.display !== 'none') ready();
     document.querySelectorAll('.pts-diff').forEach(b => {
       b.classList.toggle('active', b.dataset.diff === d);
     });
@@ -294,7 +301,7 @@ function __bootGame(){
     return a;
   }
   function pickQueue(d) {
-    const easyList = ['CA','TX','FL','NY','AK'];
+    const easyList = ['CA','TX','FL','NY','AK','HI','WA','ME','MI','LA'];
     const hardList = ['IA','MO','KS','NE','SD','ND','MS','AL','WV','NH','VT','CT','RI','DE','NM'];
     let pool = STATES.map(s => s.id);
     // Easy is the five well-known states the page names; Hard is the
@@ -306,7 +313,7 @@ function __bootGame(){
   }
 
   function renderLives() {
-    $('pts-lives').textContent = '❤️'.repeat(Math.max(0,lives)) + '🤍'.repeat(Math.max(0,3-lives));
+    $('pts-lives').textContent = '❤️'.repeat(Math.max(0,lives)) + '🤍'.repeat(Math.max(0,maxLives-lives));
   }
   function nextRound() {
     answered = false;
@@ -323,7 +330,8 @@ function __bootGame(){
   function handleClick(p) {
     if (answered || over) return;
     const targetId = $('pts-target').dataset.target;
-    if (!targetId) return;   // map clicked before Start
+    // A tap on the map before Start starts the game; it is not an answer.
+    if (!targetId) { if ($('pts-start').style.display !== 'none' && !$('pts-start').disabled) $('pts-start').click(); return; }
     const usps = p.getAttribute('data-usps') || (p.id || '').replace(/^us-/, '');
     if (!usps) return;
     answered = true;
@@ -335,69 +343,37 @@ function __bootGame(){
     } else {
       p.classList.add('wrong');
       lives--;
+      if (window.SDPlay) SDPlay.miss({q: (STATES.find(x => x.id === targetId) || {}).name, yours: (STATES.find(x => x.id === usps) || {}).name || usps, clicked: true});
       const correctP = pathByUSPS[targetId];
       if (correctP) correctP.classList.add('target-reveal');
       const s = STATES.find(x => x.id === targetId);
       $('pts-feedback').textContent = '❌ → ' + s.name;
       $('pts-feedback').className = 'pts-feedback no';
       renderLives();
-      if (lives <= 0) { setTimeout(finish, 900); return; }
+      if (lives <= 0) { setTimeout(finish, 1500); return; }
     }
     $('pts-score').textContent = score;
     setTimeout(() => {
       // Clear visual marks before next round
       paths.forEach(x => x.classList.remove('correct','wrong','target-reveal'));
       nextRound();
-    }, 900);
+    }, usps === targetId ? 800 : 1700);
   }
   paths.forEach(p => p.addEventListener('click', () => handleClick(p)));
 
-  function stars(s, t) {
-    const pct = s / t;
-    if (pct >= 0.9) return 3;
-    if (pct >= 0.6) return 2;
-    if (pct >= 0.3) return 1;
-    return 0;
-  }
-  function shareText() {
-    const st = stars(score, total);
-    const filled = '⭐'.repeat(st) + '⬜'.repeat(3 - st);
-    return '🗺️ Placer l’État ' + score + '/' + total + ' ' + filled + ' statedoku.com/fr/play/place-the-state/';
-  }
   function finish() {
     if (over) return;
     over = true;
-    $('pts-result').style.display = 'block';
-    const st = stars(score, total);
-    const filled = '★'.repeat(st);
-    const off = '☆'.repeat(3 - st);
-    $('pts-result').innerHTML = '<h2>' + (lives > 0 ? T.wellDone : T.gameOver) + '</h2>' +
-      '<div class="score-line"><strong>' + score + '/' + total + '</strong> (' + Math.round(score/total*100) + '%)</div>' +
-      '<div class="stars"><span>' + filled + '</span><span class="off">' + off + '</span></div>' +
-      '<div style="margin-top:10px"><button class="pts-btn gold" onclick="window.location.reload()">' + T.tryAgain + '</button> ' +
-      '<button class="pts-btn" id="pts-share-btn">' + T.share + '</button></div>';
-    document.getElementById('pts-share-btn').addEventListener('click', async () => {
-      const txt = shareText();
-      try {
-        if (navigator.share) { await navigator.share({ text: txt }); return; }
-      } catch(e){}
-      try { await navigator.clipboard.writeText(txt); alert('Copié'); } catch(e){ alert(txt); }
-    });
-
-    // Track + persist streak
-    try {
-      const key = 'sds_play_place-the-state';
-      const today = new Date().toISOString().slice(0,10);
-      const prev = JSON.parse(localStorage.getItem(key) || '{}');
-      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0,10);
-      const streak = (prev.lastPlayed === today) ? (prev.streak||0) :
-                     (prev.lastPlayed === yesterday) ? (prev.streak||0) + 1 : 1;
-      localStorage.setItem(key, JSON.stringify({
-        lastPlayed: today, streak: streak,
-        best: Math.max(prev.best || 0, score),
-      }));
-      if (window.gtag) window.gtag('event','play_complete',{game:'place-the-state',score:score,total:total,stars:st});
-    } catch(e){}
+    $('pts-target').dataset.target = '';
+    if (!window.SDPlay) { $('pts-result').style.display = 'block'; $('pts-result').textContent = score + '/' + total; return; }
+    SDPlay.finish({root: $('pts-result'), score: score, total: total, T: T, slug: 'place-the-state', prefix: '🗺️', mode: diff, won: lives > 0});
+  }
+  // Before Start the gold box says what the chosen level holds.
+  function ready() {
+    $('pts-target').querySelector('.pt-label').textContent = "Appuie sur Commencer, ou touche la carte";
+    $('pts-target-name').textContent = "{n} États, {l} vies".replace('{n}', DIFF[diff]).replace('{l}', LIVES[diff]);
+    $('pts-round').textContent = '1/' + DIFF[diff];
+    maxLives = lives = LIVES[diff]; renderLives();
   }
 
   $('pts-start').addEventListener('click', () => {
@@ -405,7 +381,9 @@ function __bootGame(){
     total = queue.length;
     round = 0;
     score = 0;
-    lives = 3;
+    over = false;
+    maxLives = lives = LIVES[diff];
+    $('pts-target').querySelector('.pt-label').textContent = T.findState;
     renderLives();
     $('pts-score').textContent = '0';
     $('pts-result').style.display = 'none';
@@ -414,13 +392,15 @@ function __bootGame(){
     nextRound();
   });
 
-  // Default visible text
-  $('pts-target-name').textContent = T.findState.replace(/:$/, '');
+  ready();
 }
 var __wrap=document.getElementById('pts-map-wrap');
 if(!__wrap){__bootGame();return;}
+// Start waits for the map: pressed before it landed, it did nothing.
+var __sb=document.querySelector('#g-start,#pts-start');if(__sb)__sb.disabled=true;
+__wrap.innerHTML='<p class="sdp-loading">Chargement de la carte...</p>';
 fetch('/data/us-map.svg?v=1').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
- .then(function(svg){__wrap.innerHTML=svg;__bootGame();})
+ .then(function(svg){__wrap.innerHTML=svg;if(__sb)__sb.disabled=false;__bootGame();})
  .catch(function(){__wrap.innerHTML='<p style="padding:20px;text-align:center">La carte n\'a pas pu se charger. Recharge la page.</p>';});
 })();</script>
 <script src="/js/ads.js?v=1"></script>
@@ -457,6 +437,7 @@ fetch('/data/us-map.svg?v=1').then(function(r){if(!r.ok)throw new Error(r.status
   });
 })();
 </script>
+<script src="/js/play-kit.js?v=1" defer></script>
 <script src="/js/play-a11y.js?v=2" defer></script>
 <script src="/js/feedback.js?v=1" defer></script>
 </body>
