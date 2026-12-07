@@ -104,9 +104,12 @@ const Admin = (() => {
   // Init 
   function init() {
     // Migrate legacy ?dev=1 flag → require re-auth
-    if (localStorage.getItem('statedoku_dev')) {
-      localStorage.removeItem('statedoku_dev');
-    }
+    // Storage can be blocked (cookies refused): nothing to migrate then.
+    try {
+      if (localStorage.getItem('statedoku_dev')) {
+        localStorage.removeItem('statedoku_dev');
+      }
+    } catch (e) {}
     if (location.hash === '#admin') {
       _showPasswordModal();
     }

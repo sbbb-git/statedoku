@@ -8,6 +8,10 @@ const CONFIG = {
   // The search index (data/search-<lang>.json) follows DATA_VERSION.
   SEARCH_VERSION: '1',
 
+  // Version of js/progress.js ("Your progress"), loaded when the panel is
+  // first opened, from the site menu or from the daily game's stats.
+  PROGRESS_VERSION: '1',
+
   // Global feature flags
   ADS_ENABLED: false,                // false → no ads rendered. Toggle to true once AdSense approves + slot IDs are pasted into placeholders. See /ADS-ACTIVATION.md
   ADSENSE_PUBLISHER_ID: 'ca-pub-1481624152917622',  // real publisher ID (June 2026). Site verification snippet is in <head> of the 3 homepages.
@@ -271,6 +275,28 @@ window.cfTrack = function cfTrack(name, props) {
 };
 
 //
+// "Your progress": a panel built from what the browser already keeps (the
+// daily streak, the grids solved, the best score in each game). Its code is
+// js/progress.js, fetched on the first opening, as the search is. The site
+// menu below and the stats of the daily game both call this.
+//
+window.openProgress = (() => {
+  let loading = null;
+  return function openProgress() {
+    if (window.SDProgress) { window.SDProgress.open(); return; }
+    if (!loading) {
+      loading = new Promise((ok, ko) => {
+        const s = document.createElement('script');
+        s.src = '/js/progress.js?v=' + CONFIG.PROGRESS_VERSION;
+        s.onload = ok; s.onerror = () => { loading = null; s.remove(); ko(); };
+        document.head.appendChild(s);
+      });
+    }
+    loading.then(() => window.SDProgress.open(), () => {});
+  };
+})();
+
+//
 // Site chrome for every page but the game screens (7 December 2026). The
 // header held the logo and one link back, on 661 pages, with no search, no
 // way to another section and, on the articles and state pages, no way to the
@@ -300,13 +326,13 @@ const Site = (() => {
   const isGame = /^\/((fr|es)\/)?play\/./.test(P);
   const isReading = /^\/((fr|es)\/)?(learn|states|regions|cities|facts|quiz|faq|press|api)\//.test(P);
   const T = {
-    en: { skip: 'Skip to content', search: 'Search', menu: 'Menu', toc: 'On this page', scroll: 'Table, scrolls sideways',
+    en: { skip: 'Skip to content', search: 'Search', menu: 'Menu', toc: 'On this page', scroll: 'Table, scrolls sideways', progress: 'Your progress',
           langs: 'Languages', nav: [['/', "Today's puzzle"], ['/play/', 'Games'], ['/states/', 'States'], ['/learn/', 'Learn']],
           more: [['/regions/', 'Regions'], ['/archive/', 'Puzzle archive'], ['/faq/', 'FAQ']] },
-    fr: { skip: 'Aller au contenu', search: 'Rechercher', menu: 'Menu', toc: 'Sur cette page', scroll: 'Tableau, défile sur le côté',
+    fr: { skip: 'Aller au contenu', search: 'Rechercher', menu: 'Menu', toc: 'Sur cette page', scroll: 'Tableau, défile sur le côté', progress: 'Ta progression',
           langs: 'Langues', nav: [['/fr/', 'Puzzle du jour'], ['/fr/play/', 'Jeux'], ['/fr/learn/', 'Apprendre']],
           more: [['/states/', 'Les 50 États (en anglais)'], ['/fr/archive/', 'Archives'], ['/fr/faq/', 'FAQ']] },
-    es: { skip: 'Saltar al contenido', search: 'Buscar', menu: 'Menú', toc: 'En esta página', scroll: 'Tabla, se desplaza hacia un lado',
+    es: { skip: 'Saltar al contenido', search: 'Buscar', menu: 'Menú', toc: 'En esta página', scroll: 'Tabla, se desplaza hacia un lado', progress: 'Tu progreso',
           langs: 'Idiomas', nav: [['/es/', 'Puzzle de hoy'], ['/es/play/', 'Juegos'], ['/es/states/', 'Estados'], ['/es/learn/', 'Aprender']],
           more: [['/es/archive/', 'Archivo'], ['/es/faq/', 'FAQ']] },
   }[L];
@@ -326,7 +352,10 @@ const Site = (() => {
     'header .lang-btn{padding:12px 6px}' +
     '.sd-nav,.sd-langs{display:none;align-items:center}' +
     '.sd-nav a{color:#0F2147;text-decoration:none;font:700 .88rem/1 Inter,system-ui,sans-serif;padding:12px 10px;border-radius:8px;white-space:nowrap}' +
-    '.sd-nav a:hover{background:#F1F5F9}' +
+    '.sd-nav a:hover,.sd-nav button:hover,.sd-panel button:hover{background:#F1F5F9}' +
+    '.sd-nav button{border:0;background:transparent;cursor:pointer;color:#0F2147;font:700 .88rem/1 Inter,system-ui,sans-serif;padding:12px 10px;border-radius:8px;white-space:nowrap}' +
+    '.sd-panel button{display:block;width:100%;border:0;background:transparent;cursor:pointer;text-align:left;padding:13px 14px;border-radius:8px;color:#0F2147;font:700 .95rem/1.2 Inter,system-ui,sans-serif}' +
+    '.sd-nav button:focus-visible,.sd-panel button:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}' +
     '.sd-nav a[aria-current]{box-shadow:inset 0 -3px 0 #DC2626;border-radius:0}' +
     '.sd-langs{margin-left:6px;padding-left:8px;border-left:1px solid #DCE2EA}' +
     '.sd-langs a{color:#525252;text-decoration:none;font:600 .74rem/1 Inter,system-ui,sans-serif;letter-spacing:.08em;padding:12px 6px}' +
@@ -442,6 +471,10 @@ const Site = (() => {
       if (here(href)) a.setAttribute('aria-current', 'page');
       row.appendChild(a);
     });
+    // "Your progress" opens a dialog, so it is a button, after the links.
+    const pgRow = el('button', { type: 'button', class: 'sd-progress-btn', 'aria-haspopup': 'dialog' }, T.progress);
+    pgRow.addEventListener('click', () => window.openProgress());
+    row.appendChild(pgRow);
     nav.appendChild(row);
 
     const sb = el('button', { type: 'button', class: 'sd-btn sd-search-btn', 'aria-label': T.search, title: T.search, 'aria-haspopup': 'dialog' });
@@ -470,6 +503,10 @@ const Site = (() => {
       panel.appendChild(a);
     };
     T.nav.concat(T.more).forEach(([href, label]) => add(href, label));
+    const pgMenu = el('button', { type: 'button', class: 'sd-progress-btn', 'aria-haspopup': 'dialog' }, T.progress);
+    // Focus goes to the menu button first: the dialog hands it back there when it closes.
+    pgMenu.addEventListener('click', () => { setOpen(false); mb.focus(); window.openProgress(); });
+    panel.appendChild(pgMenu);
     if (alts.length) {
       panel.appendChild(el('hr'));
       const pl = el('div', { class: 'sd-p-langs', role: 'group', 'aria-label': T.langs });
@@ -489,7 +526,7 @@ const Site = (() => {
     mb.addEventListener('click', () => {
       const on = !panel.classList.contains('open');
       setOpen(on);
-      if (on) { const first = panel.querySelector('a'); if (first) first.focus(); }
+      if (on) { const first = panel.querySelector('a, button'); if (first) first.focus(); }
     });
     document.addEventListener('click', e => {
       if (panel.classList.contains('open') && !panel.contains(e.target) && !mb.contains(e.target)) setOpen(false);

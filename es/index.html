@@ -267,5 +267,21 @@
 <script src="../js/puzzle.js?v=22" defer></script>
 <script src="../js/game.js?v=31" defer></script>
 <script src="/js/feedback.js?v=1" defer></script>
+<script>
+/* The game's own scripts did not arrive (a connection that dropped): say so,
+   with a way to try again, instead of leaving the grey placeholder. game.js
+   does the same when it is the data that is missing. */
+window.addEventListener('load', function () {
+  var l = document.getElementById('loading'), there = false;
+  try { there = typeof Game !== 'undefined'; } catch (e) {}
+  if (there || !l) return;
+  l.className = 'load-failed';
+  l.setAttribute('role', 'alert');
+  var p = document.createElement('p'); p.textContent = "La cuadrícula no se pudo cargar. Revisa tu conexión.";
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'load-retry'; b.textContent = "Reintentar";
+  b.addEventListener('click', function () { location.reload(); });
+  l.textContent = ''; l.appendChild(p); l.appendChild(b);
+});
+</script>
 </body>
 </html>
