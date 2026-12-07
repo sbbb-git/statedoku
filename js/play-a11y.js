@@ -293,6 +293,14 @@
       var el = document.getElementById(id);
       if (el) el.setAttribute('aria-live', 'polite');
     });
+    // The next question was never announced: after an answer a screen reader
+    // heard the verdict, then the first button of a question it had not been
+    // told. The card that holds the question is read whole when it changes.
+    var q = document.querySelector('#g-prompt, #ab-code, #pts-target-name');
+    if (q && q.parentNode) {
+      q.parentNode.setAttribute('aria-live', 'polite');
+      q.parentNode.setAttribute('aria-atomic', 'true');
+    }
     scan();
     new MutationObserver(function () { scan(); })
       .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
