@@ -152,13 +152,18 @@ const pk = await get(BASE + '/api/picks');
 if (pk.status !== 200 || (await pk.text()).trim() !== 'ok') fail(`/api/picks health answered ${pk.status}`);
 const pkBad = await get(BASE + '/api/picks?date=2020-01-01');
 if (pkBad.status !== 400) fail(`/api/picks answered ${pkBad.status} to a date before the first counted grid`);
+// HEAD on the sitemap and the public API answers like GET (7 December 2026: it was a 404).
+for (const u of ['/sitemap.xml', '/api/states']) {
+  const hd = await get(BASE + u, { method: 'HEAD', headers: { 'user-agent': UA } });
+  if (hd.status !== 200) fail(`HEAD ${u} answered ${hd.status}`);
+}
 // Site search (7 December 2026): the three indexes the search box fetches.
 for (const l of ['en', 'fr', 'es']) {
   const si = await get(BASE + `/data/search-${l}.json`);
   if (si.status !== 200) fail(`/data/search-${l}.json answered ${si.status}`);
   else { try { const j = await si.json(); if (!j || !(Array.isArray(j) ? j.length : (j.pages || j.items || Object.keys(j)).length)) fail(`/data/search-${l}.json is empty`); } catch { fail(`/data/search-${l}.json is not JSON`); } }
 }
-console.log(`endpoints: 13 checked (/api/events, manifest, states.json, IndexNow key, /api/feedback twice, /api/apply twice, /api/picks twice, three search indexes); careers form ${apReady ? 'ready' : 'not ready (no RESEND_API_KEY on the Pages project, or no opening): the pages show the email address'}`);
+console.log(`endpoints: 15 checked (/api/events, manifest, states.json, IndexNow key, /api/feedback twice, /api/apply twice, /api/picks twice, three search indexes, HEAD on the sitemap and /api/states); careers form ${apReady ? 'ready' : 'not ready (no RESEND_API_KEY on the Pages project, or no opening): the pages show the email address'}`);
 
 if (failures) { console.log(`${failures} failure(s)`); process.exit(1); }
 console.log('production check passed');
