@@ -32,8 +32,8 @@
   <link rel="alternate" hreflang="fr-fr" href="https://statedoku.com/fr/play/state-silhouettes/">
   <link rel="alternate" hreflang="x-default" href="https://statedoku.com/play/state-silhouettes/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
-  <link rel="stylesheet" href="/css/style.css?v=38">
-  <link rel="stylesheet" href="/css/play.css?v=1">
+  <link rel="stylesheet" href="/css/style.css?v=39">
+  <link rel="stylesheet" href="/css/play.css?v=2">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Silhouettes d'États">
   <meta property="og:description" content="Devine l'État à partir de sa silhouette.">
@@ -190,16 +190,17 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
     const SHARE_PREFIX = "🔳";
     const T_ = {"round":"Manche","score":"Score","lives":"Vies","start":"Commencer","tryAgain":"Rejouer","share":"Partager","wellDone":"Bravo !","gameOver":"Terminé","easy":"Facile","normal":"Normal","hard":"Difficile","submit":"Valider","skip":"Passer","categories":"Catégories","solved":"Résolu","mistakes":"Erreurs","pick4":"Choisis 4 États qui partagent une catégorie","placeholder":"Tape un nom d’État…"};
     const TOTAL = 10;
-    let queue=[],round=0,score=0,lives=3,answered=false;
+    // total: 10 in a game; in a retry round (rt) the states missed, and no lives.
+    let queue=[],round=0,score=0,lives=3,answered=false,total=TOTAL,rt=false;
     const $ = id => document.getElementById(id);
 
     function pickQueue(){return shuffle(Object.keys(PATHS)).slice(0,TOTAL);}
     function nextRound(){
       answered=false;
-      if(round>=TOTAL||queue.length===0)return finish();
+      if(round>=total||queue.length===0)return finish();
       round++;
       const id = queue.shift();
-      $('g-round').textContent = round+'/'+TOTAL;
+      $('g-round').textContent = round+'/'+total;
       // Render isolated silhouette by computing bounding box from path
       const d = PATHS[id];
       // Just use viewBox of original; the state is positioned correctly in it
@@ -234,8 +235,8 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
       } else {
         btn.classList.add('wrong');
         if(correctBtn)correctBtn.classList.add('correct');
-        lives--;
-        if(window.SDPlay)SDPlay.miss({qHtml:$('g-silh').innerHTML,a:(NAMES[correctId]||correctId),yours:btn.textContent});
+        if(!rt)lives--;
+        if(window.SDPlay)SDPlay.miss({k:correctId,qHtml:$('g-silh').innerHTML,a:(NAMES[correctId]||correctId),yours:btn.textContent});
         $('g-feedback').textContent='❌ → '+NAMES[correctId];
         $('g-feedback').className='feedback no';
         $('g-lives').textContent='❤️'.repeat(Math.max(0,lives))+'\u{1F90D}'.repeat(3-lives);
@@ -244,13 +245,16 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
       $('g-score').textContent=score;
       setTimeout(nextRound,btn.classList.contains('wrong')?1700:700);
     }
-    function finish(){renderResult($('g-result'),score,TOTAL,T_,"state-silhouettes",SHARE_PREFIX,{won:lives>0});}
-    $('g-start').addEventListener('click',()=>{
-      queue=pickQueue(); round=0; score=0; lives=3;
+    function finish(){renderResult($('g-result'),score,total,T_,"state-silhouettes",SHARE_PREFIX,{won:rt||lives>0,retry:begin});}
+    // keys: a retry round, made of the states missed.
+    function begin(keys){
+      rt=!!keys;
+      queue=rt?shuffle(keys.filter(k=>PATHS[k])):pickQueue(); total=queue.length; round=0; score=0; lives=3;
       $('g-lives').textContent='❤️❤️❤️';
       $('g-score').textContent='0'; $('g-result').style.display='none'; $('g-start').style.display='none';
       nextRound();
-    });
+    }
+    $('g-start').addEventListener('click',()=>begin());
   }
 var __sb=document.getElementById('g-start');if(__sb)__sb.disabled=true;
 document.getElementById('g-silh').innerHTML='<p class="sdp-loading">Chargement de la carte...</p>';
@@ -310,6 +314,7 @@ fetch('/data/us-map.svg?v=1').then(function(r){if(!r.ok)throw new Error(r.status
 
 <p>Le jeu tire 10 États parmi les 50 et affiche le contour en aplat bleu marine. Le cadrage est recalculé pour chaque forme afin qu'elle remplisse le cadre, donc <strong>la taille apparente ne dit rien de la superficie réelle</strong>, seules comptent les proportions et les découpes. Quatre noms sont proposés, une erreur coûte une vie et affiche le bon État, la partie s'arrête à la troisième. Trois étoiles à partir de 9 bonnes réponses sur 10, deux à partir de 6, une à partir de 3.</p>
 
+<p class="sdp-retry-note">Si une partie se termine avec des erreurs, la carte de résultat propose de corriger uniquement les réponses manquées : une manche courte, sans vies, à répéter tant que des erreurs restent. Une correction ne change jamais le record.</p>
 <h2>Les paires qui se ressemblent vraiment</h2>
 <ul>
 <li><strong>Colorado et Wyoming</strong>. Les deux seuls contours entièrement rectangulaires. Sans échelle, compare le rapport largeur sur hauteur, celui du Colorado est nettement plus allongé.</li>
@@ -346,7 +351,7 @@ fetch('/data/us-map.svg?v=1').then(function(r){if(!r.ok)throw new Error(r.status
   }, true);
 })();
 </script>
-<script src="/config.js?v=18"></script>
+<script src="/config.js?v=19"></script>
 <template id="next-game-tpl"><div class="next-game" style="margin:16px 0 0;padding-top:14px;border-top:1px solid #E5E7EB;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;"><a href="/fr/play/border-states/" data-next="border-states" style="display:inline-block;background:#F59E0B;color:#0F2147;padding:10px 18px;border-radius:999px;font-weight:800;text-decoration:none;">Jeu suivant : Quiz États frontaliers</a><a href="/fr/" style="display:inline-block;border:2px solid #0F2147;color:#0F2147;padding:8px 16px;border-radius:999px;font-weight:700;text-decoration:none;">Le puzzle Statedoku du jour</a><a href="/fr/play/" style="color:#0F2147;font-weight:700;">Les 21 jeux</a></div></template>
 <script>
 // End of a game: offer the next game and the daily puzzle inside the result
@@ -366,8 +371,8 @@ fetch('/data/us-map.svg?v=1').then(function(r){if(!r.ok)throw new Error(r.status
   });
 })();
 </script>
-<script src="/js/play-kit.js?v=1" defer></script>
-<script src="/js/play-a11y.js?v=2" defer></script>
+<script src="/js/play-kit.js?v=2" defer></script>
+<script src="/js/play-a11y.js?v=3" defer></script>
 <script src="/js/feedback.js?v=1" defer></script>
 </body>
 </html>

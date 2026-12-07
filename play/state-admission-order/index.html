@@ -32,8 +32,8 @@
   <link rel="alternate" hreflang="fr-fr" href="https://statedoku.com/fr/play/state-admission-order/">
   <link rel="alternate" hreflang="x-default" href="https://statedoku.com/play/state-admission-order/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
-  <link rel="stylesheet" href="/css/style.css?v=38">
-  <link rel="stylesheet" href="/css/play.css?v=1">
+  <link rel="stylesheet" href="/css/style.css?v=39">
+  <link rel="stylesheet" href="/css/play.css?v=2">
   <meta property="og:type" content="website">
   <meta property="og:title" content="State Admission Order">
   <meta property="og:description" content="Order 8 states by their year of admission to the Union.">
@@ -189,7 +189,8 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
     const SHARE_PREFIX = "⏳";
     const T_ = {"round":"Round","score":"Score","lives":"Lives","start":"Start","tryAgain":"Play again","share":"Share result","wellDone":"Well done!","gameOver":"Game over","easy":"Easy","normal":"Normal","hard":"Hard","submit":"Submit","skip":"Skip","categories":"Categories","solved":"Solved","mistakes":"Mistakes","pick4":"Pick 4 states that share a category","placeholder":"Type a state name…"};
     const N = 8;
-    let order=[];
+    // n: 8 states in a game; in a retry round the states that sat at the wrong rank.
+    let order=[], n=N;
     const $ = id => document.getElementById(id);
 
     function pickList(){
@@ -217,24 +218,28 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
       const correctOrder = sample.slice().sort((a,b)=>a.value-b.value).map(s=>s.id);
       let score = 0;
       const yearOf={};sample.forEach(x=>{yearOf[x.id]=x.value;});
-      order.forEach((id,i)=>{if(yearOf[correctOrder[i]]===yearOf[id])score++;});
+      order.forEach((id,i)=>{if(yearOf[correctOrder[i]]===yearOf[id])score++;else if(window.SDPlay)SDPlay.miss({k:id});});
       $('g-submit').disabled=true;document.querySelectorAll('.order-controls button').forEach(b=>{b.disabled=true;});
       // Each row shows its year and whether it sits at the right rank.
       Array.from(document.querySelectorAll('#g-list .order-item')).forEach((row,i)=>{const id=order[i];row.classList.add(yearOf[correctOrder[i]]===yearOf[id]?'ok':'no');const y=document.createElement('span');y.className='order-year';y.textContent=yearOf[id];row.insertBefore(y,row.querySelector('.order-controls'));});
       const rows=correctOrder.map(id=>({t:NAMES[id],note:String(yearOf[id]),inline:true}));
-      $('g-feedback').textContent = score===N ? '✅ '+T_.wellDone : '❌ '+score+'/'+N;
-      $('g-feedback').className = score===N?'feedback ok':'feedback no';
-      $('g-score').textContent=score+'/'+N;
+      $('g-feedback').textContent = score===n ? '✅ '+T_.wellDone : '❌ '+score+'/'+n;
+      $('g-feedback').className = score===n?'feedback ok':'feedback no';
+      $('g-score').textContent=score+'/'+n;
       setTimeout(()=>{
-        renderResult($('g-result'),score,N,T_,"state-admission-order",SHARE_PREFIX,{rows:rows,rowsTitle:'order',won:score>=N*.3});
+        renderResult($('g-result'),score,n,T_,"state-admission-order",SHARE_PREFIX,{rows:rows,rowsTitle:'order',won:score>=n*.3,retry:begin});
       }, 800);
     }
-    $('g-start').addEventListener('click',()=>{
-      pickList();
+    // keys: a retry round, the states that sat at the wrong rank, to order among themselves.
+    function begin(keys){
+      if(keys){order=shuffle(keys.filter(k=>NAMES[k]));}else pickList();
+      n=order.length;
       $('g-submit').disabled=false;$('g-score').textContent='0';
       $('g-result').style.display='none'; $('g-start').style.display='none'; $('g-submit').style.display='inline-block';
+      $('g-feedback').innerHTML='&nbsp;'; $('g-feedback').className='feedback';
       render();
-    });
+    }
+    $('g-start').addEventListener('click',()=>begin());
     $('g-submit').addEventListener('click',submit);
   })();
   </script>
@@ -265,8 +270,8 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
     <li>That makes it unforgiving: a sequence that is correct but shifted by one place scores zero on every displaced row.</li>
     <li>Eight out of eight earns three stars, five earns two, three earns one.</li>
     <li>Best score and daily streak are kept in your browser.</li>
+    <li class="sdp-retry-note">If some states end at the wrong rank, the result card offers to retry only those, to put in order among themselves, until every one is right. A retry never changes your best score.</li>
   </ul>
-
   <h2>Ties are broken alphabetically</h2>
   <p>Twenty three of the fifty states share their admission year with at least one other state, so a random draw of eight will often hand you two from the same year. When that happens the board expects them in alphabetical order, and getting it backwards costs two slots rather than one.</p>
   <ul>
@@ -343,7 +348,7 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
   }, true);
 })();
 </script>
-<script src="/config.js?v=18"></script>
+<script src="/config.js?v=19"></script>
 <template id="next-game-tpl"><div class="next-game" style="margin:16px 0 0;padding-top:14px;border-top:1px solid #E5E7EB;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;"><a href="/play/time-zones/" data-next="time-zones" style="display:inline-block;background:#F59E0B;color:#0F2147;padding:10px 18px;border-radius:999px;font-weight:800;text-decoration:none;">Next: Time Zones Quiz</a><a href="/" style="display:inline-block;border:2px solid #0F2147;color:#0F2147;padding:8px 16px;border-radius:999px;font-weight:700;text-decoration:none;">Today's Statedoku puzzle</a><a href="/play/" style="color:#0F2147;font-weight:700;">All 21 games</a></div></template>
 <script>
 // End of a game: offer the next game and the daily puzzle inside the result
@@ -363,8 +368,8 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
   });
 })();
 </script>
-<script src="/js/play-kit.js?v=1" defer></script>
-<script src="/js/play-a11y.js?v=2" defer></script>
+<script src="/js/play-kit.js?v=2" defer></script>
+<script src="/js/play-a11y.js?v=3" defer></script>
 <script src="/js/feedback.js?v=1" defer></script>
 </body>
 </html>

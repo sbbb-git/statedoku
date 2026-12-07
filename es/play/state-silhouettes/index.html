@@ -32,8 +32,8 @@
   <link rel="alternate" hreflang="fr-fr" href="https://statedoku.com/fr/play/state-silhouettes/">
   <link rel="alternate" hreflang="x-default" href="https://statedoku.com/play/state-silhouettes/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
-  <link rel="stylesheet" href="/css/style.css?v=38">
-  <link rel="stylesheet" href="/css/play.css?v=1">
+  <link rel="stylesheet" href="/css/style.css?v=39">
+  <link rel="stylesheet" href="/css/play.css?v=2">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Siluetas de Estados">
   <meta property="og:description" content="Adivina el estado por su silueta.">
@@ -190,16 +190,17 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
     const SHARE_PREFIX = "🔳";
     const T_ = {"round":"Ronda","score":"Puntuación","lives":"Vidas","start":"Empezar","tryAgain":"Volver a jugar","share":"Compartir","wellDone":"¡Bien!","gameOver":"Juego terminado","easy":"Fácil","normal":"Normal","hard":"Difícil","submit":"Enviar","skip":"Pasar","categories":"Categorías","solved":"Resuelto","mistakes":"Errores","pick4":"Elige 4 estados que compartan una categoría","placeholder":"Escribe un nombre de estado…"};
     const TOTAL = 10;
-    let queue=[],round=0,score=0,lives=3,answered=false;
+    // total: 10 in a game; in a retry round (rt) the states missed, and no lives.
+    let queue=[],round=0,score=0,lives=3,answered=false,total=TOTAL,rt=false;
     const $ = id => document.getElementById(id);
 
     function pickQueue(){return shuffle(Object.keys(PATHS)).slice(0,TOTAL);}
     function nextRound(){
       answered=false;
-      if(round>=TOTAL||queue.length===0)return finish();
+      if(round>=total||queue.length===0)return finish();
       round++;
       const id = queue.shift();
-      $('g-round').textContent = round+'/'+TOTAL;
+      $('g-round').textContent = round+'/'+total;
       // Render isolated silhouette by computing bounding box from path
       const d = PATHS[id];
       // Just use viewBox of original; the state is positioned correctly in it
@@ -234,8 +235,8 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
       } else {
         btn.classList.add('wrong');
         if(correctBtn)correctBtn.classList.add('correct');
-        lives--;
-        if(window.SDPlay)SDPlay.miss({qHtml:$('g-silh').innerHTML,a:(NAMES[correctId]||correctId),yours:btn.textContent});
+        if(!rt)lives--;
+        if(window.SDPlay)SDPlay.miss({k:correctId,qHtml:$('g-silh').innerHTML,a:(NAMES[correctId]||correctId),yours:btn.textContent});
         $('g-feedback').textContent='❌ → '+NAMES[correctId];
         $('g-feedback').className='feedback no';
         $('g-lives').textContent='❤️'.repeat(Math.max(0,lives))+'\u{1F90D}'.repeat(3-lives);
@@ -244,13 +245,16 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
       $('g-score').textContent=score;
       setTimeout(nextRound,btn.classList.contains('wrong')?1700:700);
     }
-    function finish(){renderResult($('g-result'),score,TOTAL,T_,"state-silhouettes",SHARE_PREFIX,{won:lives>0});}
-    $('g-start').addEventListener('click',()=>{
-      queue=pickQueue(); round=0; score=0; lives=3;
+    function finish(){renderResult($('g-result'),score,total,T_,"state-silhouettes",SHARE_PREFIX,{won:rt||lives>0,retry:begin});}
+    // keys: a retry round, made of the states missed.
+    function begin(keys){
+      rt=!!keys;
+      queue=rt?shuffle(keys.filter(k=>PATHS[k])):pickQueue(); total=queue.length; round=0; score=0; lives=3;
       $('g-lives').textContent='❤️❤️❤️';
       $('g-score').textContent='0'; $('g-result').style.display='none'; $('g-start').style.display='none';
       nextRound();
-    });
+    }
+    $('g-start').addEventListener('click',()=>begin());
   }
 var __sb=document.getElementById('g-start');if(__sb)__sb.disabled=true;
 document.getElementById('g-silh').innerHTML='<p class="sdp-loading">Cargando el mapa...</p>';
@@ -299,8 +303,8 @@ fetch('/data/us-map.svg?v=1').then(function(r){if(!r.ok)throw new Error(r.status
       <li>Tres vidas. La partida acaba a las 10 rondas o al perder la tercera vida.</li>
       <li>Estrellas: 9 aciertos de 10 dan 3 estrellas, 6 dan 2 y 3 dan 1.</li>
       <li>Mejor marca y racha diaria quedan guardadas en el navegador.</li>
+      <li class="sdp-retry-note">Si una partida termina con errores, la tarjeta de resultado ofrece corregir solo lo que se falló: una ronda corta, sin vidas, que se repite mientras queden errores. Una corrección nunca cambia el récord.</li>
     </ul>
-
     <h2>Los pares que se parecen</h2>
     <p>Como el juego elimina la escala, los estados rectangulares del interior son los que hunden la puntuación. Estas siete parejas explican casi todos los fallos:</p>
     <div class="sctx-tw">
@@ -375,7 +379,7 @@ fetch('/data/us-map.svg?v=1').then(function(r){if(!r.ok)throw new Error(r.status
   }, true);
 })();
 </script>
-<script src="/config.js?v=18"></script>
+<script src="/config.js?v=19"></script>
 <template id="next-game-tpl"><div class="next-game" style="margin:16px 0 0;padding-top:14px;border-top:1px solid #E5E7EB;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;"><a href="/es/play/border-states/" data-next="border-states" style="display:inline-block;background:#F59E0B;color:#0F2147;padding:10px 18px;border-radius:999px;font-weight:800;text-decoration:none;">Siguiente: Quiz Estados Fronterizos</a><a href="/es/" style="display:inline-block;border:2px solid #0F2147;color:#0F2147;padding:8px 16px;border-radius:999px;font-weight:700;text-decoration:none;">El puzzle Statedoku de hoy</a><a href="/es/play/" style="color:#0F2147;font-weight:700;">Los 21 juegos</a></div></template>
 <script>
 // End of a game: offer the next game and the daily puzzle inside the result
@@ -395,8 +399,8 @@ fetch('/data/us-map.svg?v=1').then(function(r){if(!r.ok)throw new Error(r.status
   });
 })();
 </script>
-<script src="/js/play-kit.js?v=1" defer></script>
-<script src="/js/play-a11y.js?v=2" defer></script>
+<script src="/js/play-kit.js?v=2" defer></script>
+<script src="/js/play-a11y.js?v=3" defer></script>
 <script src="/js/feedback.js?v=1" defer></script>
 </body>
 </html>

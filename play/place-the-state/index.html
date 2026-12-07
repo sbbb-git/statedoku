@@ -32,8 +32,8 @@
   <link rel="alternate" hreflang="fr-fr" href="https://statedoku.com/fr/play/place-the-state/">
   <link rel="alternate" hreflang="x-default" href="https://statedoku.com/play/place-the-state/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
-  <link rel="stylesheet" href="/css/style.css?v=38">
-  <link rel="stylesheet" href="/css/play.css?v=1">
+  <link rel="stylesheet" href="/css/style.css?v=39">
+  <link rel="stylesheet" href="/css/play.css?v=2">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Place the State">
   <meta property="og:description" content="Click the right state on the US map when prompted. 10 rounds, 3 lives. Free quiz.">
@@ -199,6 +199,7 @@
   <!-- PLACEHOLDER_LEARN_MID -->
   <p>Pick a difficulty first. Easy runs five well known states, Normal draws 10 at random, and Hard runs 15 and pulls from a list of shapes that look alike. A fourth button, All 50, runs every state once with five lives instead of three. Press Start, or simply tap the map, and a state name appears in the navy box. Click that state on the map. A correct click scores a point and turns green. A wrong click turns red, costs one of three lives, and the state you were meant to hit flashes amber so the miss teaches you something. The result card lists every state you missed with the one you clicked instead, and keeps your best score for each level. The run ends at zero lives or when the round counter reaches your chosen total. Stars are awarded at 90, 60 and 30 percent, so 9 of 10 earns three stars. On a phone, a tap in the water just off a small Northeast state counts for that state, so Rhode Island and Delaware stay clickable, and your best score and daily streak live in your browser.</p>
 
+  <p class="sdp-retry-note">If a game ends with mistakes, the result card offers to retry only what you missed: a short round with no lives, repeated until every answer is right. A retry never changes your best score.</p>
   <h2>Anchors first, then the lookalikes</h2>
   <p>Before hunting, fix three anchors: Texas and Florida in the south, the Great Lakes in the north, and the pair of plain rectangles in the west. Wyoming and Colorado are the only two states drawn as plain four-sided rectangles, with no river or coast on any edge (Utah's borders are straight survey lines too, but it has a notch), and once you find them the rest of the interior west falls into place around them. The Four Corners point where Utah, Colorado, Arizona and New Mexico meet is the only spot in the country where four states touch.</p>
   <p>Hard mode is built almost entirely from confusable pairs. The table below is the tell for each one.</p>
@@ -259,6 +260,7 @@ function __bootGame(){
   let score = 0;
   let lives = 3;
   let answered = false;
+  let rt = false;   // a retry round: the states missed, and no lives
   const $ = id => document.getElementById(id);
   const svgRoot = document.querySelector('#pts-map-wrap svg');
   const paths = svgRoot ? Array.from(svgRoot.querySelectorAll('path.state, [data-usps]')) : [];
@@ -328,8 +330,8 @@ function __bootGame(){
       $('pts-feedback').className = 'pts-feedback ok';
     } else {
       p.classList.add('wrong');
-      lives--;
-      if (window.SDPlay) SDPlay.miss({q: (STATES.find(x => x.id === targetId) || {}).name, yours: (STATES.find(x => x.id === usps) || {}).name || usps, clicked: true});
+      if (!rt) lives--;
+      if (window.SDPlay) SDPlay.miss({k: targetId, q: (STATES.find(x => x.id === targetId) || {}).name, yours: (STATES.find(x => x.id === usps) || {}).name || usps, clicked: true});
       const correctP = pathByUSPS[targetId];
       if (correctP) correctP.classList.add('target-reveal');
       const s = STATES.find(x => x.id === targetId);
@@ -352,7 +354,7 @@ function __bootGame(){
     over = true;
     $('pts-target').dataset.target = '';
     if (!window.SDPlay) { $('pts-result').style.display = 'block'; $('pts-result').textContent = score + '/' + total; return; }
-    SDPlay.finish({root: $('pts-result'), score: score, total: total, T: T, slug: 'place-the-state', prefix: '🗺️', mode: diff, won: lives > 0});
+    SDPlay.finish({root: $('pts-result'), score: score, total: total, T: T, slug: 'place-the-state', prefix: '🗺️', mode: diff, won: rt || lives > 0, retry: begin});
   }
   // Before Start the gold box says what the chosen level holds.
   function ready() {
@@ -362,8 +364,10 @@ function __bootGame(){
     maxLives = lives = LIVES[diff]; renderLives();
   }
 
-  $('pts-start').addEventListener('click', () => {
-    queue = pickQueue(diff);
+  // keys: a retry round, made of the states missed.
+  function begin(keys) {
+    rt = !!keys;
+    queue = rt ? shuffle(keys.filter(k => pathByUSPS[k])) : pickQueue(diff);
     total = queue.length;
     round = 0;
     score = 0;
@@ -376,7 +380,8 @@ function __bootGame(){
     $('pts-start').style.display = 'none';
     paths.forEach(x => x.classList.remove('correct','wrong','target-reveal'));
     nextRound();
-  });
+  }
+  $('pts-start').addEventListener('click', () => begin());
 
   ready();
 }
@@ -403,7 +408,7 @@ fetch('/data/us-map.svg?v=1').then(function(r){if(!r.ok)throw new Error(r.status
   }, true);
 })();
 </script>
-<script src="/config.js?v=18"></script>
+<script src="/config.js?v=19"></script>
 <template id="next-game-tpl"><div class="next-game" style="margin:16px 0 0;padding-top:14px;border-top:1px solid #E5E7EB;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;"><a href="/play/state-silhouettes/" data-next="state-silhouettes" style="display:inline-block;background:#F59E0B;color:#0F2147;padding:10px 18px;border-radius:999px;font-weight:800;text-decoration:none;">Next: State Silhouettes</a><a href="/" style="display:inline-block;border:2px solid #0F2147;color:#0F2147;padding:8px 16px;border-radius:999px;font-weight:700;text-decoration:none;">Today's Statedoku puzzle</a><a href="/play/" style="color:#0F2147;font-weight:700;">All 21 games</a></div></template>
 <script>
 // End of a game: offer the next game and the daily puzzle inside the result
@@ -423,8 +428,8 @@ fetch('/data/us-map.svg?v=1').then(function(r){if(!r.ok)throw new Error(r.status
   });
 })();
 </script>
-<script src="/js/play-kit.js?v=1" defer></script>
-<script src="/js/play-a11y.js?v=2" defer></script>
+<script src="/js/play-kit.js?v=2" defer></script>
+<script src="/js/play-a11y.js?v=3" defer></script>
 <script src="/js/feedback.js?v=1" defer></script>
 </body>
 </html>

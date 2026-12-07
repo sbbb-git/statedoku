@@ -28,7 +28,7 @@
   <link rel="alternate" hreflang="fr" href="https://statedoku.com/fr/privacy/">
   <link rel="alternate" hreflang="x-default" href="https://statedoku.com/privacy/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
-  <link rel="stylesheet" href="/css/style.css?v=38">
+  <link rel="stylesheet" href="/css/style.css?v=39">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Privacy Policy, Statedoku">
   <meta property="og:description" content="Statedoku privacy policy: what data is collected, cookies used (GA4, AdSense, Clarity), third-party services, your GDPR + CCPA rights.">
@@ -95,6 +95,7 @@
 
     <h3>1.4 Anonymous game statistics</h3>
     <p>When a daily puzzle is shown, gets its first move, is won or lost, or when its hint is used, the page sends a short record to our own server so we can count how the game is played. It holds the kind of event and its time, the puzzle date, the time taken and the number of mistakes, the language, the country (two letters, provided by Cloudflare; the IP address itself is not stored), the broad kind of site the visit came from (for example a search engine, an AI assistant, a social network, a shared link or a classroom) and, when a game ends, a streak band (0, 1, 2 to 3, 4 to 7, 8 to 30, or 31 days or more, or "archive" for a past grid). These records carry no identifier, no IP address and no cookie, so they cannot be traced back to you.</p>
+    <p>When one of the <code>/play/</code> mini-games is started, finished or retried after mistakes, the page sends the same kind of short record to our own server: the kind of event and its time, the name of the game and its level, the score at the end of a game or the number of answers retried, the language, the country and the broad kind of site the visit came from, with no identifier, no IP address and no cookie.</p>
     <p>When a grid dated 27 October 2026 or later ends, the page also sends, once per grid, the states you placed correctly in it, so that the game can show every player how often each state was chosen. Our server adds one to a counter for each of those states and stores nothing else about that request: no identifier, no IP address, no country, no language and no time. The IP address is read only to limit abuse; it is kept in the server's working memory and never written.</p>
 
     <h3>1.5 Ratings and comments</h3>
@@ -177,8 +178,8 @@
   <p>Statedoku &copy; 2026 &nbsp;·&nbsp; <a href="https://www.reddit.com/r/Statedoku/" rel="noopener" target="_blank">Reddit</a> &nbsp;·&nbsp; <a href="https://x.com/statedoku" rel="me noopener" target="_blank">X</a> &nbsp;·&nbsp; <a href="https://www.tiktok.com/@statedoku" rel="me noopener" target="_blank">TikTok</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/@Statedoku" rel="me noopener" target="_blank">YouTube</a> &nbsp;·&nbsp; <a href="/privacy/">Privacy</a> &nbsp;·&nbsp; <a href="/terms/">Terms</a> &nbsp;·&nbsp; <a href="/legal/">Legal notice</a></p>
 </footer>
 
-<script src="/config.js?v=18"></script>
-<script src="/js/admin.js?v=5"></script>
+<script src="/config.js?v=19"></script>
+<script src="/js/admin.js?v=6"></script>
 <script src="/js/ads.js?v=1"></script>
 </body>
 </html>

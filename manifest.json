@@ -6,12 +6,11 @@
   "scope": "/",
   "display": "standalone",
   "display_override": [
-    "window-controls-overlay",
     "standalone",
     "minimal-ui"
   ],
-  "background_color": "#FAFAF9",
-  "theme_color": "#FFFFFF",
+  "background_color": "#F6F7F9",
+  "theme_color": "#F6F7F9",
   "orientation": "portrait",
   "lang": "en-US",
   "dir": "ltr",

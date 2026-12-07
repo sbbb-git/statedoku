@@ -152,13 +152,26 @@ const pk = await get(BASE + '/api/picks');
 if (pk.status !== 200 || (await pk.text()).trim() !== 'ok') fail(`/api/picks health answered ${pk.status}`);
 const pkBad = await get(BASE + '/api/picks?date=2020-01-01');
 if (pkBad.status !== 400) fail(`/api/picks answered ${pkBad.status} to a date before the first counted grid`);
+// HEAD on the sitemap and the public API answers like GET (7 December 2026: it was a 404).
+for (const u of ['/sitemap.xml', '/api/states']) {
+  const hd = await get(BASE + u, { method: 'HEAD', headers: { 'user-agent': UA } });
+  if (hd.status !== 200) fail(`HEAD ${u} answered ${hd.status}`);
+}
+// The mini-games' count (7 December 2026): a game that does not exist is refused
+// by name and a body that is not JSON is refused unread; no row is written.
+{
+  const evGame = await get(BASE + '/api/events', { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/json' }, body: '{"event_type":"play_start","game":"verify-production"}' });
+  if (evGame.status !== 400 || (await evGame.text()).trim() !== 'Invalid game') fail(`/api/events answered ${evGame.status} to a game that does not exist`);
+  const evText = await get(BASE + '/api/events', { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'text/plain' }, body: '{"event_type":"play_start","game":"time-zones"}' });
+  if (evText.status !== 415) fail(`/api/events accepted a text/plain body (status ${evText.status})`);
+}
 // Site search (7 December 2026): the three indexes the search box fetches.
 for (const l of ['en', 'fr', 'es']) {
   const si = await get(BASE + `/data/search-${l}.json`);
   if (si.status !== 200) fail(`/data/search-${l}.json answered ${si.status}`);
   else { try { const j = await si.json(); if (!j || !(Array.isArray(j) ? j.length : (j.pages || j.items || Object.keys(j)).length)) fail(`/data/search-${l}.json is empty`); } catch { fail(`/data/search-${l}.json is not JSON`); } }
 }
-console.log(`endpoints: 13 checked (/api/events, manifest, states.json, IndexNow key, /api/feedback twice, /api/apply twice, /api/picks twice, three search indexes); careers form ${apReady ? 'ready' : 'not ready (no RESEND_API_KEY on the Pages project, or no opening): the pages show the email address'}`);
+console.log(`endpoints: 17 checked (/api/events, manifest, states.json, IndexNow key, /api/feedback twice, /api/apply twice, /api/picks twice, three search indexes, HEAD on the sitemap and /api/states, /api/events twice for the games); careers form ${apReady ? 'ready' : 'not ready (no RESEND_API_KEY on the Pages project, or no opening): the pages show the email address'}`);
 
 if (failures) { console.log(`${failures} failure(s)`); process.exit(1); }
 console.log('production check passed');

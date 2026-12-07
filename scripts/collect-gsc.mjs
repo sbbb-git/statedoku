@@ -115,6 +115,23 @@ async function main() {
       });
       per[cut.name] = r.rows || [];
     }
+    // The sitemaps Google holds for the property (7 December 2026): when each was
+    // last read, how many errors and warnings, how many URLs it found. On
+    // 5 December 77 sitemap URLs were still "unknown to Google" and nothing in the
+    // readings said whether the sitemap itself had been read. A failure here
+    // never costs the performance cuts.
+    try {
+      const sm = await api(token, `/sites/${encodeURIComponent(site)}/sitemaps`);
+      per.sitemaps = (sm.sitemap || []).map((x) => ({
+        path: x.path, lastSubmitted: x.lastSubmitted, lastDownloaded: x.lastDownloaded,
+        isPending: x.isPending, isSitemapsIndex: x.isSitemapsIndex,
+        errors: Number(x.errors || 0), warnings: Number(x.warnings || 0),
+        contents: (x.contents || []).map((c) => ({ type: c.type, submitted: Number(c.submitted || 0) })),
+      }));
+    } catch (e) {
+      per.sitemaps = [];
+      console.warn(`[gsc] sitemaps not read: ${String(e.message).slice(0, 120)}`);
+    }
     snapshot.data[site] = per;
     console.log(`[gsc] ${site}: ` + Object.entries(per).map(([k, v]) => `${k}=${v.length}`).join(' '));
   }

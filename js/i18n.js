@@ -1,24 +1,36 @@
 const I18n = (() => {
   let _lang = CONFIG.DEFAULT_LANG;
   let _translations = {};
+  let _loaded = false;
 
   async function init(lang) {
     const base = location.pathname.includes('/fr/') || location.pathname.includes('/es/')
       ? '../data/translations.json' : 'data/translations.json';
-    const res = await fetch(`${base}?v=${CONFIG.DATA_VERSION}`);
-    _translations = await res.json();
-    // Lang priority: 1) explicit URL path (/fr/, /es/) → 2) user-chosen via switcher (localStorage) → 3) default (English).
-    // No browser-locale auto-detection: English is the global default.
-    const saved = localStorage.getItem(CONFIG.STORAGE_KEY + '_lang');
-    _lang = lang || saved || CONFIG.DEFAULT_LANG;
+    // The address decides the language: /fr/ is French, /es/ Spanish, / is
+    // English. The language last chosen in the switcher used to win on /,
+    // which drew the game's own strings in French or Spanish on a page whose
+    // rules, buttons and links are written in English. A player who chose
+    // another language and arrives on / from outside is sent to that
+    // homepage by the first lines of index.html instead.
+    _lang = lang || CONFIG.DEFAULT_LANG;
+    if (!_loaded) {
+      const res = await fetch(`${base}?v=${CONFIG.DATA_VERSION}`);
+      if (!res.ok) throw new Error('translations ' + res.status);
+      const data = await res.json();
+      if (!data || typeof data !== 'object' || !data.en) throw new Error('translations');
+      _translations = data;
+      _loaded = true;
+    }
     _apply();
   }
 
   function setLang(lang) {
     if (!CONFIG.SUPPORTED_LANGS.includes(lang)) return;
-    _lang = lang;
-    localStorage.setItem(CONFIG.STORAGE_KEY + '_lang', lang);
-    _apply();
+    // The choice is kept, nothing is redrawn: each language is its own page
+    // and the switcher's links lead there. Redrawing first turned this page
+    // into the other language whenever the link opened in a new tab. A full
+    // or blocked storage must not stop the click.
+    try { localStorage.setItem(CONFIG.STORAGE_KEY + '_lang', lang); } catch (e) {}
   }
 
   function getLang() { return _lang; }

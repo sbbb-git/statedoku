@@ -28,7 +28,7 @@
   <link rel="alternate" hreflang="fr" href="https://statedoku.com/fr/privacy/">
   <link rel="alternate" hreflang="x-default" href="https://statedoku.com/privacy/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
-  <link rel="stylesheet" href="/css/style.css?v=38">
+  <link rel="stylesheet" href="/css/style.css?v=39">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Politique de confidentialité, Statedoku">
   <meta property="og:description" content="Politique de confidentialité Statedoku : données collectées, cookies utilisés (GA4, AdSense, Clarity), services tiers, vos droits RGPD + CCPA.">
@@ -95,6 +95,7 @@
 
     <h3>1.4 Statistiques de jeu anonymes</h3>
     <p>Quand un puzzle du jour s'affiche, reçoit son premier coup, est gagné ou perdu, ou quand son coup de pouce (bouton Indice) est utilisé, la page envoie un court enregistrement à notre propre serveur pour compter comment le jeu est joué. Il contient le type d'événement et son heure, la date du puzzle, le temps et le nombre d'erreurs, la langue, le pays (deux lettres, fourni par Cloudflare ; l'adresse IP elle-même n'est pas conservée), le type de site d'où vient la visite (par exemple un moteur de recherche, un assistant d'IA, un réseau social, un lien partagé ou une classe) et, en fin de partie, une tranche de série (0, 1, 2 à 3, 4 à 7, 8 à 30, ou 31 jours et plus, ou « archive » pour une grille passée). Ces enregistrements ne portent ni identifiant, ni adresse IP, ni cookie : ils ne permettent pas de remonter jusqu'à vous.</p>
+    <p>Quand un mini-jeu de <code>/play/</code> est commencé, terminé ou repris pour corriger des erreurs, la page envoie à notre propre serveur le même type d'enregistrement court : le type d'événement et son heure, le nom du jeu et son niveau, le score en fin de partie ou le nombre de réponses reprises, la langue, le pays et le type de site d'où vient la visite, sans identifiant, ni adresse IP, ni cookie.</p>
     <p>Quand une grille datée du 27 octobre 2026 ou plus tard se termine, la page envoie aussi, une seule fois par grille, les États que vous y avez placés correctement, afin que le jeu puisse montrer à chaque joueur la fréquence de chaque État. Notre serveur augmente d'une unité le compteur de chacun de ces États et n'enregistre rien d'autre de cette requête : ni identifiant, ni adresse IP, ni pays, ni langue, ni heure. L'adresse IP n'est lue que pour limiter les abus ; elle reste dans la mémoire de travail du serveur et n'est jamais enregistrée.</p>
 
     <h3>1.5 Notes et commentaires</h3>
@@ -176,8 +177,8 @@
   <p>Statedoku &copy; 2026 &nbsp;·&nbsp; <a href="https://www.reddit.com/r/Statedoku/" rel="noopener" target="_blank">Reddit</a> &nbsp;·&nbsp; <a href="https://x.com/statedoku" rel="me noopener" target="_blank">X</a> &nbsp;·&nbsp; <a href="https://www.tiktok.com/@statedoku" rel="me noopener" target="_blank">TikTok</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/@Statedoku" rel="me noopener" target="_blank">YouTube</a> &nbsp;·&nbsp; <a href="/fr/privacy/">Confidentialité</a> &nbsp;·&nbsp; <a href="/fr/terms/">Conditions</a> &nbsp;·&nbsp; <a href="/fr/mentions-legales/">Mentions légales</a></p>
 </footer>
 
-<script src="/config.js?v=18"></script>
-<script src="/js/admin.js?v=5"></script>
+<script src="/config.js?v=19"></script>
+<script src="/js/admin.js?v=6"></script>
 <script src="/js/ads.js?v=1"></script>
 </body>
 </html>

@@ -32,8 +32,8 @@
   <link rel="alternate" hreflang="fr-fr" href="https://statedoku.com/fr/play/border-states/">
   <link rel="alternate" hreflang="x-default" href="https://statedoku.com/play/border-states/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
-  <link rel="stylesheet" href="/css/style.css?v=38">
-  <link rel="stylesheet" href="/css/play.css?v=1">
+  <link rel="stylesheet" href="/css/style.css?v=39">
+  <link rel="stylesheet" href="/css/play.css?v=2">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Border States Quiz">
   <meta property="og:description" content="Click all states bordering Canada or Mexico on the US map.">
@@ -194,9 +194,15 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
     const MAX_MISTAKES = 5;
     let found = 0, mistakes = 0;
     const targetSet = new Set(TARGETS);
+    // need: the states to find in this round. All the targets in a game; in a
+    // retry round (rt) only the ones missed, the others already shown green.
+    let need = targetSet, total = TOTAL, rt = false;
     const $ = id => document.getElementById(id);
     const svg = document.querySelector('#pts-map-wrap svg');
     const paths = svg ? Array.from(svg.querySelectorAll('path.state, [data-usps]')) : [];
+    // Here a state's name is not the answer: play-a11y.js names the states for
+    // screen readers and adds a list of the fifty to play from.
+    if(svg)svg.__sdNames=NAMES;
 
     // Once a game is won or lost the map stops counting clicks: before this,
     // each later click scored another mistake and ended the game again.
@@ -209,19 +215,19 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
       if(!usps || p.classList.contains('correct') || p.classList.contains('wrong'))return;
       if(targetSet.has(usps)){
         p.classList.add('correct'); found++;
-        $('g-solved').textContent = found+'/'+TOTAL;
-        $('g-feedback').textContent = '✅ '+(NAMES[usps]||usps);
+        $('g-solved').textContent = found+'/'+total;
+        $('g-feedback').textContent = '✅ '+(NAMES[usps]||usps)+' · '+T_.solved+' '+found+'/'+total;
         $('g-feedback').className='feedback ok';
-        if(found>=TOTAL){__over=true;setTimeout(finish,400);return;}
+        if(found>=total){__over=true;setTimeout(finish,400);return;}
       } else {
         p.classList.add('wrong'); mistakes++;
         $('g-mistakes').textContent = mistakes+'/'+MAX_MISTAKES;
-        $('g-feedback').textContent='❌ '+(NAMES[usps]||usps);
+        $('g-feedback').textContent='❌ '+(NAMES[usps]||usps)+' · '+T_.mistakes+' '+mistakes+'/'+MAX_MISTAKES;
         $('g-feedback').className='feedback no';
         if(mistakes>=MAX_MISTAKES){
           __over=true;
           // Reveal missing targets
-          paths.forEach(x=>{const k=x.getAttribute('data-usps')||x.id.replace(/^us-/,'');if(targetSet.has(k)&&!x.classList.contains('correct'))x.classList.add('target-reveal');});
+          paths.forEach(x=>{const k=x.getAttribute('data-usps')||x.id.replace(/^us-/,'');if(need.has(k)&&!x.classList.contains('correct'))x.classList.add('target-reveal');});
           setTimeout(finish,1200);return;
         }
       }
@@ -230,18 +236,23 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
 
     function finish(){
       if(window.SDPlay)paths.forEach(x=>{const k=x.getAttribute('data-usps')||(x.id||'').replace(/^us-/,'');
-        if(targetSet.has(k)&&!x.classList.contains('correct'))SDPlay.miss({group:'missed',a:NAMES[k]||k});
+        if(need.has(k)&&!x.classList.contains('correct'))SDPlay.miss({group:'missed',k:k,a:NAMES[k]||k});
         else if(x.classList.contains('wrong'))SDPlay.miss({group:'extra',a:NAMES[k]||k});});
-      renderResult($('g-result'),found,TOTAL,T_,"border-states",SHARE_PREFIX,{won:found>=TOTAL});
+      renderResult($('g-result'),found,total,T_,"border-states",SHARE_PREFIX,{won:found>=total,retry:begin});
     }
-    $('g-start').addEventListener('click',()=>{
+    // keys: a retry round, the states of the list that were not found.
+    function begin(keys){
+      rt=!!keys; need=rt?new Set(keys.filter(k=>targetSet.has(k))):targetSet; total=need.size;
       found=0; mistakes=0; __over=false;
-      $('g-solved').textContent='0/'+TOTAL;
+      $('g-solved').textContent='0/'+total;
       $('g-mistakes').textContent='0/'+MAX_MISTAKES;
       $('g-result').style.display='none'; $('g-start').style.display='none';
-      paths.forEach(x=>x.classList.remove('correct','wrong','target-reveal'));
+      paths.forEach(x=>{x.classList.remove('correct','wrong','target-reveal');
+        const k=x.getAttribute('data-usps')||(x.id||'').replace(/^us-/,'');
+        if(rt&&targetSet.has(k)&&!need.has(k))x.classList.add('correct');});
       $('g-feedback').innerHTML='&nbsp;';
-    });
+    }
+    $('g-start').addEventListener('click',()=>begin());
   }
 var __wrap=document.getElementById('pts-map-wrap');
 if(!__wrap){__bootGame();return;}
@@ -272,6 +283,7 @@ fetch('/data/us-map.svg?v=1').then(function(r){if(!r.ok)throw new Error(r.status
   <!-- PLACEHOLDER_LEARN_MID -->
   <p>Press Start, then click states straight on the map. A correct state fills green and the Solved counter climbs toward 17. A wrong state fills red and adds one to the mistake counter, which allows five. Hit five mistakes and the run stops, and every target you had not yet found is revealed in amber so you can study the gaps. There is no clock and no penalty for thinking. Your final tally scores as stars at 90, 60 and 30 percent of 17, and both your best result and your daily streak are kept in your browser.</p>
 
+  <p class="sdp-retry-note">If a game ends with states missing, the result card offers to retry only those: the states you found stay green, the missing ones are left to find, and five mistakes are allowed again. A retry never changes your best score.</p>
   <h2>Sweep the border, do not hunt at random</h2>
   <p>Work west to east along the 49th parallel first: Washington, Idaho, Montana, North Dakota, Minnesota. Then take the Great Lakes run of Michigan, Ohio, Pennsylvania and New York, then New England with Vermont, New Hampshire and Maine, then Alaska in the inset. That is all 13.</p>
   <ul>
@@ -363,7 +375,7 @@ fetch('/data/us-map.svg?v=1').then(function(r){if(!r.ok)throw new Error(r.status
   }, true);
 })();
 </script>
-<script src="/config.js?v=18"></script>
+<script src="/config.js?v=19"></script>
 <template id="next-game-tpl"><div class="next-game" style="margin:16px 0 0;padding-top:14px;border-top:1px solid #E5E7EB;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;"><a href="/play/thirteen-colonies/" data-next="thirteen-colonies" style="display:inline-block;background:#F59E0B;color:#0F2147;padding:10px 18px;border-radius:999px;font-weight:800;text-decoration:none;">Next: 13 Original Colonies</a><a href="/" style="display:inline-block;border:2px solid #0F2147;color:#0F2147;padding:8px 16px;border-radius:999px;font-weight:700;text-decoration:none;">Today's Statedoku puzzle</a><a href="/play/" style="color:#0F2147;font-weight:700;">All 21 games</a></div></template>
 <script>
 // End of a game: offer the next game and the daily puzzle inside the result
@@ -383,8 +395,8 @@ fetch('/data/us-map.svg?v=1').then(function(r){if(!r.ok)throw new Error(r.status
   });
 })();
 </script>
-<script src="/js/play-kit.js?v=1" defer></script>
-<script src="/js/play-a11y.js?v=2" defer></script>
+<script src="/js/play-kit.js?v=2" defer></script>
+<script src="/js/play-a11y.js?v=3" defer></script>
 <script src="/js/feedback.js?v=1" defer></script>
 </body>
 </html>

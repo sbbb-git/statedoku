@@ -81,3 +81,11 @@ function jsonErr(status, message) {
     status, headers: { 'content-type': 'application/json' },
   });
 }
+
+// HEAD answers like GET without the body (7 December 2026): with only
+// onRequestGet a HEAD fell through to the static files and answered 404, which
+// is how link checkers, uptime monitors and some crawlers test a URL first.
+export async function onRequestHead(context) {
+  const r = await onRequestGet(context);
+  return new Response(null, { status: r.status, headers: r.headers });
+}

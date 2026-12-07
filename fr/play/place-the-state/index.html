@@ -32,8 +32,8 @@
   <link rel="alternate" hreflang="fr-fr" href="https://statedoku.com/fr/play/place-the-state/">
   <link rel="alternate" hreflang="x-default" href="https://statedoku.com/play/place-the-state/">
  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
- <link rel="stylesheet" href="/css/style.css?v=38">
-  <link rel="stylesheet" href="/css/play.css?v=1">
+ <link rel="stylesheet" href="/css/style.css?v=39">
+  <link rel="stylesheet" href="/css/play.css?v=2">
  <meta property="og:type" content="website">
  <meta property="og:title" content="Placer l’État">
  <meta property="og:description" content="Clique sur l’État américain quand on te le demande. 10 manches, 3 vies. Quiz gratuit.">
@@ -178,6 +178,7 @@
  <h2>Comment jouer</h2>
  <p>Un nom d’État apparaît dans la zone dorée. Clique sur cet État sur la carte des États-Unis. Trois vies, dix manches. Score affiché en X/10 et de 0 à 3 étoiles.</p>
 
+ <p class="sdp-retry-note">Si une partie se termine avec des erreurs, la carte de résultat propose de corriger uniquement les réponses manquées : une manche courte, sans vies, à répéter tant que des erreurs restent. Une correction ne change jamais le record.</p>
  <h2>Questions fréquentes</h2>
  <details><summary><strong>C’est gratuit ?</strong></summary><p>Oui, 100% gratuit, sans inscription, sans pub.</p></details>
  <details><summary><strong>Ma série est-elle sauvegardée ?</strong></summary><p>Oui, ta série est sauvegardée localement dans ton navigateur.</p></details>
@@ -273,6 +274,7 @@ function __bootGame(){
   let score = 0;
   let lives = 3;
   let answered = false;
+  let rt = false;   // a retry round: the states missed, and no lives
   const $ = id => document.getElementById(id);
   const svgRoot = document.querySelector('#pts-map-wrap svg');
   const paths = svgRoot ? Array.from(svgRoot.querySelectorAll('path.state, [data-usps]')) : [];
@@ -342,8 +344,8 @@ function __bootGame(){
       $('pts-feedback').className = 'pts-feedback ok';
     } else {
       p.classList.add('wrong');
-      lives--;
-      if (window.SDPlay) SDPlay.miss({q: (STATES.find(x => x.id === targetId) || {}).name, yours: (STATES.find(x => x.id === usps) || {}).name || usps, clicked: true});
+      if (!rt) lives--;
+      if (window.SDPlay) SDPlay.miss({k: targetId, q: (STATES.find(x => x.id === targetId) || {}).name, yours: (STATES.find(x => x.id === usps) || {}).name || usps, clicked: true});
       const correctP = pathByUSPS[targetId];
       if (correctP) correctP.classList.add('target-reveal');
       const s = STATES.find(x => x.id === targetId);
@@ -366,7 +368,7 @@ function __bootGame(){
     over = true;
     $('pts-target').dataset.target = '';
     if (!window.SDPlay) { $('pts-result').style.display = 'block'; $('pts-result').textContent = score + '/' + total; return; }
-    SDPlay.finish({root: $('pts-result'), score: score, total: total, T: T, slug: 'place-the-state', prefix: '🗺️', mode: diff, won: lives > 0});
+    SDPlay.finish({root: $('pts-result'), score: score, total: total, T: T, slug: 'place-the-state', prefix: '🗺️', mode: diff, won: rt || lives > 0, retry: begin});
   }
   // Before Start the gold box says what the chosen level holds.
   function ready() {
@@ -376,8 +378,10 @@ function __bootGame(){
     maxLives = lives = LIVES[diff]; renderLives();
   }
 
-  $('pts-start').addEventListener('click', () => {
-    queue = pickQueue(diff);
+  // keys: a retry round, made of the states missed.
+  function begin(keys) {
+    rt = !!keys;
+    queue = rt ? shuffle(keys.filter(k => pathByUSPS[k])) : pickQueue(diff);
     total = queue.length;
     round = 0;
     score = 0;
@@ -390,7 +394,8 @@ function __bootGame(){
     $('pts-start').style.display = 'none';
     paths.forEach(x => x.classList.remove('correct','wrong','target-reveal'));
     nextRound();
-  });
+  }
+  $('pts-start').addEventListener('click', () => begin());
 
   ready();
 }
@@ -417,7 +422,7 @@ fetch('/data/us-map.svg?v=1').then(function(r){if(!r.ok)throw new Error(r.status
   }, true);
 })();
 </script>
-<script src="/config.js?v=18"></script>
+<script src="/config.js?v=19"></script>
 <template id="next-game-tpl"><div class="next-game" style="margin:16px 0 0;padding-top:14px;border-top:1px solid #E5E7EB;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;"><a href="/fr/play/state-silhouettes/" data-next="state-silhouettes" style="display:inline-block;background:#F59E0B;color:#0F2147;padding:10px 18px;border-radius:999px;font-weight:800;text-decoration:none;">Jeu suivant : Silhouettes d'États</a><a href="/fr/" style="display:inline-block;border:2px solid #0F2147;color:#0F2147;padding:8px 16px;border-radius:999px;font-weight:700;text-decoration:none;">Le puzzle Statedoku du jour</a><a href="/fr/play/" style="color:#0F2147;font-weight:700;">Les 21 jeux</a></div></template>
 <script>
 // End of a game: offer the next game and the daily puzzle inside the result
@@ -437,8 +442,8 @@ fetch('/data/us-map.svg?v=1').then(function(r){if(!r.ok)throw new Error(r.status
   });
 })();
 </script>
-<script src="/js/play-kit.js?v=1" defer></script>
-<script src="/js/play-a11y.js?v=2" defer></script>
+<script src="/js/play-kit.js?v=2" defer></script>
+<script src="/js/play-a11y.js?v=3" defer></script>
 <script src="/js/feedback.js?v=1" defer></script>
 </body>
 </html>

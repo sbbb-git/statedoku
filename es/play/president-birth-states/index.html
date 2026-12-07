@@ -32,8 +32,8 @@
   <link rel="alternate" hreflang="fr-fr" href="https://statedoku.com/fr/play/president-birth-states/">
   <link rel="alternate" hreflang="x-default" href="https://statedoku.com/play/president-birth-states/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
-  <link rel="stylesheet" href="/css/style.css?v=38">
-  <link rel="stylesheet" href="/css/play.css?v=1">
+  <link rel="stylesheet" href="/css/style.css?v=39">
+  <link rel="stylesheet" href="/css/play.css?v=2">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Presidentes por Estado natal">
   <meta property="og:description" content="Asocia cada presidente con su estado natal.">
@@ -189,17 +189,18 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
     const SHARE_PREFIX = "🏛️";
     const T_ = {"round":"Ronda","score":"Puntuación","lives":"Vidas","start":"Empezar","tryAgain":"Volver a jugar","share":"Compartir","wellDone":"¡Bien!","gameOver":"Juego terminado","easy":"Fácil","normal":"Normal","hard":"Difícil","submit":"Enviar","skip":"Pasar","categories":"Categorías","solved":"Resuelto","mistakes":"Errores","pick4":"Elige 4 estados que compartan una categoría","placeholder":"Escribe un nombre de estado…"};
     const TOTAL = 15;
-    let queue=[],round=0,score=0,lives=3,answered=false;
+    // total: 15 in a game; in a retry round (rt) the questions missed, and no lives.
+    let queue=[],round=0,score=0,lives=3,answered=false,total=TOTAL,rt=false,cur=null;
     const $ = id => document.getElementById(id);
 
     function pickQueue(){return shuffle(ITEMS).slice(0,TOTAL);}
 
     function nextRound(){
       answered=false;
-      if(round>=TOTAL||queue.length===0)return finish();
+      if(round>=total||queue.length===0)return finish();
       round++;
-      const it = queue.shift();
-      $('g-round').textContent = round+'/'+TOTAL;
+      const it = cur = queue.shift();
+      $('g-round').textContent = round+'/'+total;
       $('g-prompt').innerHTML = it.prompt;
       // Build 4 choices: correct + 3 random distractors
       const correct = it.answer;
@@ -226,8 +227,8 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
       } else {
         btn.classList.add('wrong');
         if(correctBtn)correctBtn.classList.add('correct');
-        lives--;
-        if(window.SDPlay)SDPlay.miss({q:$('g-prompt').textContent,a:(NAMES[correctId]||correctId),yours:btn.textContent});
+        if(!rt)lives--;
+        if(window.SDPlay)SDPlay.miss({k:ITEMS.indexOf(cur),q:$('g-prompt').textContent,a:(NAMES[correctId]||correctId),yours:btn.textContent});
         $('g-feedback').textContent='❌ → '+(NAMES[correctId]||correctId);
         $('g-feedback').className='feedback no';
         $('g-lives').textContent='❤️'.repeat(Math.max(0,lives))+'\u{1F90D}'.repeat(3-lives);
@@ -236,13 +237,16 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
       $('g-score').textContent=score;
       setTimeout(nextRound,btn.classList.contains('wrong')?1700:700);
     }
-    function finish(){renderResult($('g-result'),score,TOTAL,T_,"president-birth-states",SHARE_PREFIX,{won:lives>0});}
-    $('g-start').addEventListener('click',()=>{
-      queue=pickQueue(); round=0; score=0; lives=3;
+    function finish(){renderResult($('g-result'),score,total,T_,"president-birth-states",SHARE_PREFIX,{won:rt||lives>0,retry:begin});}
+    // keys: a retry round, made of the questions missed (their index in ITEMS).
+    function begin(keys){
+      rt=!!keys;
+      queue=rt?shuffle(keys.map(k=>ITEMS[k]).filter(Boolean)):pickQueue(); total=queue.length; round=0; score=0; lives=3;
       $('g-lives').textContent='❤️❤️❤️';
       $('g-score').textContent='0'; $('g-result').style.display='none'; $('g-start').style.display='none';
       nextRound();
-    });
+    }
+    $('g-start').addEventListener('click',()=>begin());
   })();
   </script>
 
@@ -255,8 +259,8 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
 <li>Tienes tres vidas. Un fallo resta una y deja marcada en verde la respuesta buena antes de la siguiente ronda.</li>
 <li>Quince rondas por partida, o menos si pierdes las tres vidas. Tres estrellas desde el 90 % de aciertos, dos desde el 60 % y una desde el 30 %.</li>
 <li>El resultado se guarda en el navegador y alimenta tu racha diaria.</li>
+<li class="sdp-retry-note">Si una partida termina con errores, la tarjeta de resultado ofrece corregir solo lo que se falló: una ronda corta, sin vidas, que se repite mientras queden errores. Una corrección nunca cambia el récord.</li>
 </ul>
-
 <h2>Estrategia: dos estados concentran el reparto</h2>
 <p><strong>Virginia y Ohio primero.</strong> Virginia ha dado ocho presidentes y Ohio siete. Si el nombre te suena del siglo XIX y no lo ubicas, esas dos son las apuestas con mejor probabilidad de las cuatro que tengas delante.</p>
 <p><strong>La dinast&iacute;a de Virginia.</strong> Cuatro de los cinco primeros presidentes nacieron all&iacute;: Washington, Jefferson, Madison y Monroe. La excepci&oacute;n es John Adams, de Massachusetts. M&aacute;s tarde Virginia sum&oacute; a William Henry Harrison, Tyler, Taylor y Wilson.</p>
@@ -333,7 +337,7 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
   }, true);
 })();
 </script>
-<script src="/config.js?v=18"></script>
+<script src="/config.js?v=19"></script>
 <template id="next-game-tpl"><div class="next-game" style="margin:16px 0 0;padding-top:14px;border-top:1px solid #E5E7EB;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;"><a href="/es/play/state-admission-order/" data-next="state-admission-order" style="display:inline-block;background:#F59E0B;color:#0F2147;padding:10px 18px;border-radius:999px;font-weight:800;text-decoration:none;">Siguiente: Orden de admisión a la Unión</a><a href="/es/" style="display:inline-block;border:2px solid #0F2147;color:#0F2147;padding:8px 16px;border-radius:999px;font-weight:700;text-decoration:none;">El puzzle Statedoku de hoy</a><a href="/es/play/" style="color:#0F2147;font-weight:700;">Los 21 juegos</a></div></template>
 <script>
 // End of a game: offer the next game and the daily puzzle inside the result
@@ -353,8 +357,8 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
   });
 })();
 </script>
-<script src="/js/play-kit.js?v=1" defer></script>
-<script src="/js/play-a11y.js?v=2" defer></script>
+<script src="/js/play-kit.js?v=2" defer></script>
+<script src="/js/play-a11y.js?v=3" defer></script>
 <script src="/js/feedback.js?v=1" defer></script>
 </body>
 </html>

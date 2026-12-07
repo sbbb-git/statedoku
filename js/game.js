@@ -12,6 +12,70 @@ function _dateParam() {
   return d;
 }
 
+// localStorage can refuse to answer (cookies blocked, some private windows) or
+// refuse to write (full). Until 7 December 2026 either one left the page on
+// its loading placeholder for good. The game now keeps what it could not
+// write in memory, so the visit can be played to the end; a full store first
+// drops the cached grids, which are rebuilt from the date.
+const Store = (() => {
+  const mem = Object.create(null);
+  function get(k) {
+    if (k in mem) return mem[k];
+    try { return localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function set(k, v) {
+    v = String(v);
+    try { localStorage.setItem(k, v); delete mem[k]; return true; } catch (e) {}
+    try {
+      const drop = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const n = localStorage.key(i);
+        if (n && n.indexOf(CONFIG.STORAGE_KEY + '_puzzle_') === 0) drop.push(n);
+      }
+      if (drop.length) {
+        drop.forEach(n => localStorage.removeItem(n));
+        localStorage.setItem(k, v); delete mem[k];
+        return true;
+      }
+    } catch (e) {}
+    mem[k] = v;
+    return false;
+  }
+  function del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} }
+  function keys() {
+    const out = new Set(Object.keys(mem));
+    try { for (let i = 0; i < localStorage.length; i++) { const n = localStorage.key(i); if (n) out.add(n); } } catch (e) {}
+    return [...out];
+  }
+  function json(k, fallback) {
+    try { const v = JSON.parse(get(k) || 'null'); return v == null ? fallback : v; } catch (e) { return fallback; }
+  }
+  return { get, set, del, keys, json };
+})();
+
+// The back button of an Android phone (and Escape) closes what is open, the
+// picker or a dialog, instead of leaving the game: CloseWatcher, Chrome 126+.
+// Nothing is pushed on the history, so no page view is ever counted for it.
+// One thing is open at a time, so one watcher is enough.
+const Back = (() => {
+  let cur = null;
+  function release() {
+    if (!cur) return;
+    const w = cur; cur = null;
+    try { w.destroy(); } catch (e) {}
+  }
+  function watch(close) {
+    release();
+    if (typeof CloseWatcher !== 'function') return;
+    try {
+      const w = new CloseWatcher();
+      w.onclose = () => { if (cur === w) cur = null; try { close(); } catch (e) {} };
+      cur = w;
+    } catch (e) {}
+  }
+  return { watch, release };
+})();
+
 const Game = (() => {
 
   // Nine cells, no givens, fifty candidate states. At three this was the
@@ -56,9 +120,22 @@ const Game = (() => {
   // What other players placed in each cell (/api/picks), once the game is over.
   let _picks = null;
   let _picksAsked = false;
+  let _picksWaiting = false;
+  let _noSync = false;      // dev panel "Solve": a state that is not saved
   let _completed = null;   // the answers shown in the empty cells after a loss
   const MIN_PLAYERS = 5;   // below this a percentage says nothing
   const FIRST_GRID = '2026-06-01';
+  // True when the grid was the grid of the day when the page opened. A grid
+  // begun at 23:58 and won at 00:02 is still that day's grid: it counts for
+  // the streak of its own date (until 7 December 2026 it was filed as an
+  // archive grid and the streak was lost).
+  let _daily = false;
+  let _loadDay = null;      // the player's date when the page opened
+  let _dayTimer = null;
+  let _started = false;     // init ran to the end once: listeners are in place
+
+  const _progressKey = () => CONFIG.STORAGE_KEY + '_progress_' + _dateStr;
+  const _home = () => ({ fr: '/fr/', es: '/es/' }[I18n.getLang()] || '/');
 
   // US flag SVG, official proportions (19:10), 13 stripes, 50 stars in 9 rows (6,5,6,5,6,5,6,5,6)
   function _buildFlagSVG() {
@@ -101,15 +178,19 @@ const Game = (() => {
 
   // Init 
   async function init(dateStr) {
-    _dateStr = dateStr || Puzzle.getTodayStr();
+    _loadDay = Puzzle.getTodayStr();
+    _dateStr = dateStr || _loadDay;
+    _daily   = _dateStr === _loadDay;
+    // A failure here (no network, a file that did not arrive) is thrown to
+    // the caller, which says so and offers to try again. The placeholder
+    // used to stay for good, and the one message written into it was
+    // invisible: its text is transparent.
     _states  = await Puzzle.loadStates();
+    if (!Array.isArray(_states) || !_states.length) throw new Error('states');
     _states.forEach(s => { _stateMap[s.id] = s; });
 
     _puzzle = await Puzzle.getPuzzle(_dateStr);
-    if (!_puzzle) {
-      document.getElementById('loading').textContent = 'Puzzle unavailable, please refresh.';
-      return;
-    }
+    if (!_puzzle) throw new Error('puzzle');
 
     _loadProgress();
     _reasonOk = _checkReasons();
@@ -121,8 +202,21 @@ const Game = (() => {
     document.addEventListener('visibilitychange', () => {
       _clockRun(!document.hidden);
       if (document.hidden) _saveClock();
+      else { _syncFromStorage(); _checkDay(); }
     });
     window.addEventListener('pagehide', _saveClock);
+    // The same grid open in two tabs: each follows what the other saves.
+    window.addEventListener('storage', e => {
+      if (e.key === _progressKey()) _syncFromStorage();
+      else if (e.key === CONFIG.STORAGE_KEY + '_stats') {
+        const m = document.getElementById('stats-modal');
+        if (m && m.classList.contains('open')) _renderStats();
+      }
+    });
+    window.addEventListener('pageshow', e => { if (e.persisted) { _syncFromStorage(); _checkDay(); } });
+    window.addEventListener('focus', _checkDay);
+    _dayTimer = setInterval(_checkDay, 20000);
+    _started = true;
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', _fitPanelToKeyboard);
       window.visualViewport.addEventListener('scroll', _fitPanelToKeyboard);
@@ -139,6 +233,11 @@ const Game = (() => {
 
     // First-time onboarding tooltip (dismisses on first cell tap or after 8s)
     _maybeShowFirstTimeTooltip();
+
+    // The "Stats" shortcut of the installed app (manifest.json) opens here.
+    try {
+      if (new URLSearchParams(location.search).get('stats') === '1' && !document.querySelector('.modal.open')) showStats();
+    } catch (e) {}
   }
 
   // First visit: the rules open once, the way Metrodoku greets a new player,
@@ -148,6 +247,41 @@ const Game = (() => {
     try { if (localStorage.getItem(KEY)) return; localStorage.setItem(KEY, '1'); } catch (e) { return; }
     if (_solved || _gameOver) return;
     showHowToPlay();
+  }
+
+  // The day changes while the page is open (a tab kept overnight, a game
+  // played across midnight). An untouched grid of yesterday is replaced by
+  // today's; a grid being played stays, stops calling itself today's and
+  // offers the new one in a line under it; a finished one offers it in its
+  // result card.
+  function _checkDay() {
+    if (!_puzzle || !_daily) return;
+    const today = Puzzle.getTodayStr();
+    if (today === _loadDay) return;
+    const over = _solved || _gameOver;
+    if (!over && !_hasMoved()) {
+      // Not while a dialog or the picker is open: the next check will do it.
+      const panel = document.getElementById('search-panel');
+      if (document.querySelector('.modal.open, dialog[open]') || (panel && panel.classList.contains('open'))) return;
+      if (navigator.onLine === false) return;   // offline: keep the grid on screen
+      clearInterval(_dayTimer);
+      location.replace(_home());
+      return;
+    }
+    _loadDay = today;
+    _updateDateDisplay();
+    if (over) { _renderNext(_solved ? 'solved' : 'gameover'); return; }
+    if (document.getElementById('newday')) return;
+    const row = document.querySelector('.under-grid');
+    if (!row) return;
+    const p = document.createElement('p');
+    p.id = 'newday';
+    p.className = 'newday';
+    const a = document.createElement('a');
+    a.href = _home();
+    a.textContent = I18n.t('next_grid_ready');
+    p.appendChild(a);
+    row.insertAdjacentElement('afterend', p);
   }
 
   function _updateDateDisplay() {
@@ -167,7 +301,10 @@ const Game = (() => {
     const txt = d.toLocaleDateString(locale, opts);
     el.textContent = txt.charAt(0).toUpperCase() + txt.slice(1);
     const label = document.getElementById('day-label');
-    if (label) label.textContent = I18n.t(_dateStr === Puzzle.getTodayStr() ? 'todays_grid' : 'archive_grid');
+    // Yesterday's grid says so: it is what a grid played across midnight
+    // becomes, and the grid most often opened from the archive.
+    const today = Puzzle.getTodayStr();
+    if (label) label.textContent = I18n.t(_dateStr === today ? 'todays_grid' : _dateStr === _dayBefore(today) ? 'yesterdays_grid' : 'archive_grid');
   }
 
   function _hasMoved() { return _errors > 0 || !!_hint || _grid.flat().some(Boolean); }
@@ -209,13 +346,12 @@ const Game = (() => {
   function _saveClock() {
     if (_solved || _gameOver || !_hasMoved()) return;
     try {
-      const key = CONFIG.STORAGE_KEY + '_progress_' + _dateStr;
-      const d = JSON.parse(localStorage.getItem(key) || 'null');
+      const d = Store.json(_progressKey(), null);
       if (!d || d.solved || d.gameOver || (d.errors || 0) !== _errors || JSON.stringify(d.grid) !== JSON.stringify(_grid)) return;
       const mine = Math.round(_elapsedMs());
       if ((d.activeMs || 0) >= mine) return;
       d.activeMs = mine;
-      localStorage.setItem(key, JSON.stringify(d));
+      Store.set(_progressKey(), JSON.stringify(d));
     } catch (e) {}
   }
   function _elapsedSec() { return Math.floor(_elapsedMs() / 1000); }
@@ -577,7 +713,20 @@ const Game = (() => {
           e.preventDefault();
           _onCellClick(r, c);
           return;
-        default: return;
+        default:
+          // A letter typed on a cell opens the picker with that letter in
+          // it: on a keyboard, arrows to the cell and the name straight away.
+          if (e.key.length === 1 && /\p{L}/u.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            e.preventDefault();
+            _onCellClick(r, c);
+            const inp = document.getElementById('sp-input');
+            const panel = document.getElementById('search-panel');
+            if (inp && panel && panel.classList.contains('open')) {
+              inp.value = e.key;
+              inp.dispatchEvent(new Event('input'));
+            }
+          }
+          return;
       }
       e.preventDefault();
       const next = document.querySelector(`.cell[data-r="${nr}"][data-c="${nc}"]`);
@@ -586,6 +735,7 @@ const Game = (() => {
   }
 
   function _onCellClick(r, c) {
+    _syncFromStorage();   // another tab may have moved on
     if (_solved || _gameOver) return;
     if (_wrongFlash) {
       if (_errors >= MAX_ERRORS) return;   // the game ends when the flash does
@@ -755,6 +905,8 @@ const Game = (() => {
       const fresh = clearBtn.cloneNode(true);
       clearBtn.parentNode.replaceChild(fresh, clearBtn);
       fresh.addEventListener('click', () => {
+        _syncFromStorage();
+        if (_solved || _gameOver || !_selectedCell) return;
         _grid[r][c] = null;
         _closeSearch();
         _selectedCell = null;
@@ -783,6 +935,7 @@ const Game = (() => {
 
     _positionSearchPanel();
     panel.classList.add('open');
+    Back.watch(closePicker);
     _fitPanelToKeyboard();
     // Focus inside the tap itself: iOS only raises the keyboard for a focus
     // that happens during the gesture, and a timer is no longer part of it.
@@ -825,6 +978,7 @@ const Game = (() => {
   }
 
   function _useHint(r, c) {
+    _syncFromStorage();
     if (_hint || _solved || _gameOver) return;
     const id = _hintFor(r, c);
     if (!id) { _announce(I18n.t('hint_used')); return; }
@@ -897,7 +1051,7 @@ const Game = (() => {
       const vw = window.innerWidth || document.documentElement.clientWidth || 0;
       const right = vw - rect.right - gap - 12, left = rect.left - gap - 12;
       const w = Math.min(480, Math.max(right, left));
-      if (w >= 320) {
+      if (w >= 250) {   // a narrow column still beats covering the grid
         const top = Math.max(12, Math.min(rect.top, vh - panelH - 12));
         root.setProperty('--sp-top', top + 'px');
         root.setProperty('--sp-bottom', 'auto');
@@ -913,6 +1067,8 @@ const Game = (() => {
 
   function _closeSearch() {
     const panel = document.getElementById('search-panel');
+    if (!panel) return;
+    if (panel.classList.contains('open')) Back.release();
     panel.classList.remove('open');
     panel.style.removeProperty('bottom');
   }
@@ -966,7 +1122,8 @@ const Game = (() => {
   }
 
   function _selectState(stateId) {
-    if (!_selectedCell) return;
+    _syncFromStorage();
+    if (!_selectedCell || _solved || _gameOver) return;
     const { r, c } = _selectedCell;
 
     // puzzle_start fires when the grid renders, so it counts everyone who saw
@@ -1032,6 +1189,7 @@ const Game = (() => {
     // mistake is saved now, so a reload during the flash cannot undo it.
     const prev = _grid[r][c];
     _saveProgress();
+    const savedSig = _sig(_snapshot());
     _grid[r][c] = stateId;
     _closeSearch();
     _renderCells();
@@ -1058,13 +1216,14 @@ const Game = (() => {
       // A tap during the flash used to open the picker, then the timer below
       // cleared the selection under it and left a picker that picked nothing.
       // _onCellClick now ends the flash first.
-      const restore = () => {
+      const restore = noSave => {
         clearTimeout(timer);
         _wrongFlash = null;
         _grid[r][c] = prev;
         cell.classList.remove('shake');
-        _saveProgress(); // only persist after the wrong state is cleared
+        if (noSave !== true) _saveProgress(); // only persist after the wrong state is cleared
       };
+      restore.saved = savedSig;
       const timer = setTimeout(() => {
         restore();
         _selectedCell = null;
@@ -1102,6 +1261,7 @@ const Game = (() => {
   function _showGameOverBanner() {
     const el = document.getElementById('gameover-banner');
     if (el) el.style.display = 'flex';
+    const nd = document.getElementById('newday'); if (nd) nd.remove();
     const h = el && el.querySelector('h3');
     if (h) h.textContent = I18n.t(_gaveUp ? 'gave_up' : 'game_over');
     const sub = el && el.querySelector('.banner-sub');
@@ -1253,10 +1413,17 @@ const Game = (() => {
   // identifies it), or just reads the counts when they were already sent.
   async function _loadPicks() {
     if (_picksAsked || !_picksEligible() || typeof fetch !== 'function') return;
+    // Offline: nothing is marked as sent, and the request leaves when the
+    // connection is back (the picks of a grid finished without network were
+    // marked sent, never sent, and the card stayed without its shares).
+    if (navigator.onLine === false) {
+      if (!_picksWaiting) { _picksWaiting = true; window.addEventListener('online', () => { _picksWaiting = false; _loadPicks(); }, { once: true }); }
+      return;
+    }
     _picksAsked = true;
     const KEY = CONFIG.STORAGE_KEY + '_picks_sent';
     let sent = [];
-    try { sent = JSON.parse(localStorage.getItem(KEY) || '[]'); if (!Array.isArray(sent)) sent = []; } catch (e) { sent = []; }
+    sent = Store.json(KEY, []); if (!Array.isArray(sent)) sent = [];
     const mine = _grid.flat().map((s, i) => (s && _isValidForCell(Math.floor(i / 3), i % 3, s)) ? s : null);
     const isAdmin = typeof Admin !== 'undefined' && Admin.isAuthenticated();
     try {
@@ -1264,7 +1431,7 @@ const Game = (() => {
       if (!isAdmin && !sent.includes(_dateStr) && mine.some(Boolean)) {
         // Marked before the request leaves, so a lost answer is never counted twice.
         sent.push(_dateStr);
-        try { localStorage.setItem(KEY, JSON.stringify(sent.slice(-400))); } catch (e) {}
+        Store.set(KEY, JSON.stringify(sent.slice(-400)));
         res = await fetch('/api/picks', { method: 'POST', headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ date: _dateStr, picks: mine }) });
       } else {
@@ -1300,17 +1467,16 @@ const Game = (() => {
     }
     row.textContent = '';
     const lang = I18n.getLang();
-    const home = { fr: '/fr/', es: '/es/' }[lang] || '/';
+    const home = _home();
     const today = Puzzle.getTodayStr();
-    const done = ds => {
-      try { const p = JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY + '_progress_' + ds) || 'null'); return !!(p && (p.solved || p.gameOver)); } catch (e) { return false; }
-    };
+    const done = _isDone;
     const link = (href, text, cls) => {
       const a = document.createElement('a');
       a.href = href; a.className = 'next-btn' + (cls ? ' ' + cls : ''); a.textContent = text;
       return a;
     };
 
+    clearInterval(_nextTimer);
     if (_dateStr === today) {
       const p = document.createElement('p');
       p.className = 'next-count';
@@ -1321,9 +1487,12 @@ const Game = (() => {
       const tick = () => {
         const now = new Date();
         if (Puzzle.getTodayStr() !== today) {
+          // Midnight has passed with the card open: the countdown gives way
+          // to today's grid, offered first.
           clearInterval(_nextTimer);
-          p.textContent = '';
-          p.appendChild(link(home, I18n.t('next_grid_ready'), 'primary'));
+          _loadDay = Puzzle.getTodayStr();
+          _updateDateDisplay();
+          _renderNext(which);
           return;
         }
         const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
@@ -1331,14 +1500,16 @@ const Game = (() => {
         const pad = n => String(n).padStart(2, '0');
         b.textContent = `${pad(Math.floor(sec / 3600))}:${pad(Math.floor(sec / 60) % 60)}:${pad(sec % 60)}`;
       };
-      clearInterval(_nextTimer);
       tick();
       _nextTimer = setInterval(tick, 1000);
     }
 
     const links = document.createElement('div');
     links.className = 'next-links';
-    if (_dateStr !== today && !done(today)) links.appendChild(link(home, I18n.t('play_today'), 'primary'));
+    if (_dateStr !== today && !done(today)) {
+      // A grid of the day finished after midnight: the new one is out.
+      links.appendChild(link(home, I18n.t(_daily ? 'next_grid_ready' : 'play_today'), 'primary'));
+    }
     // The most recent grid before this one that is not finished, 60 days back at most.
     let d = _dateStr;
     for (let i = 0; i < 60; i++) {
@@ -1351,6 +1522,18 @@ const Game = (() => {
         links.appendChild(link(home + '?date=' + d, I18n.t('play_earlier').replace('{date}', label), links.firstChild ? '' : 'primary'));
         break;
       }
+    }
+    // Any grid of the archive not finished on this device, drawn again on
+    // every click, so there is always another grid to play.
+    if (_randomUnfinished()) {
+      const rnd = link(home + 'archive/', I18n.t('play_random'), 'random');
+      rnd.addEventListener('click', e => {
+        const pick = _randomUnfinished();
+        if (!pick) return;   // none left: the link goes to the archive
+        e.preventDefault();
+        location.href = home + '?date=' + pick;
+      });
+      links.appendChild(rnd);
     }
     links.appendChild(link(home + 'archive/', I18n.t('archive')));
     row.appendChild(links);
@@ -1389,6 +1572,7 @@ const Game = (() => {
   function _showSolvedBanner() {
     const el = document.getElementById('solved-banner');
     if (el) el.style.display = 'flex';
+    const nd = document.getElementById('newday'); if (nd) nd.remove();
     _renderResultEmojiGrid();
     _renderResultStats();
     _renderAnswers();
@@ -1399,33 +1583,15 @@ const Game = (() => {
     _fireConfetti();
     if (typeof Ads !== 'undefined' && Ads.refresh) Ads.refresh();
 
-    // Auto-open subscribe modal 2.5s after win (peak-intent moment).
-    // Skipped if user already subscribed/dismissed, or if any other modal is open.
-    // Records prompted-on-date so we never re-prompt the same user twice.
-    try {
-      const KEY_WIN_PROMPT = 'statedoku_win_modal_prompted_v1';
-      const dismissed = !!localStorage.getItem('statedoku_email_cta_dismissed');
-      const subscribed = !!localStorage.getItem('statedoku_email_subscribed');
-      const alreadyPrompted = !!localStorage.getItem(KEY_WIN_PROMPT);
-      if (!dismissed && !subscribed && !alreadyPrompted && typeof EmailReminder !== 'undefined') {
-        setTimeout(() => {
-          const anyModalOpen = document.querySelector('.modal.open');
-          if (!anyModalOpen) {
-            EmailReminder.openModal();
-            localStorage.setItem(KEY_WIN_PROMPT, new Date().toISOString().slice(0, 10));
-            if (typeof window !== 'undefined' && typeof window.cfTrack === 'function') {
-              try { window.cfTrack('win_modal_auto_opened', { lang: document.documentElement.lang || 'en' }); } catch(_){}
-            }
-          }
-        }, 2500);
-      }
-    } catch (_) { /* never block the win banner */ }
+    // Nothing opens by itself over the result (7 December 2026): the email
+    // dialog used to appear 2.5 s after a first win, on top of the card the
+    // player was reading. The card keeps its own button for the reminder.
   }
 
   // After-solve / after-gameover email CTA, prominent card below share row
   function _injectResultEmailCTA(which = 'solved') {
     if (typeof EmailReminder === 'undefined') return;
-    if (localStorage.getItem('statedoku_email_subscribed')) return;
+    if (Store.get('statedoku_email_subscribed')) return;
     const banner = document.getElementById(which + '-banner');
     if (!banner || banner.querySelector('.result-email-cta')) return;
     const cta = document.createElement('button');
@@ -1471,11 +1637,14 @@ const Game = (() => {
       fr: { time: 'temps', streak: 'série',  err: 'erreurs' },
       es: { time: 'tiempo',streak: 'racha',  err: 'errores' },
     }[lang] || { time: 'time', streak: 'streak', err: 'mistakes' };
+    // The streak belongs to the daily grid: an archive grid shows none
+    // (it used to show "0 streak" under a win).
+    const streak = _isToday() ? `
+      <span><b>${Math.max(1, _liveStreak(stats))}</b>${L.streak}</span>
+      <span class="rs-sep"></span>` : '';
     host.innerHTML = `
       <span><b>${_fmtTime(elapsed)}</b>${L.time}</span>
-      <span class="rs-sep"></span>
-      <span><b>${_isToday() ? (stats.streak || 1) : 0}</b>${L.streak}</span>
-      <span class="rs-sep"></span>
+      <span class="rs-sep"></span>${streak}
       <span><b>${_errors}/${MAX_ERRORS}</b>${L.err}</span>
     `;
   }
@@ -1527,10 +1696,7 @@ const Game = (() => {
 
     const body = getShareBody();
     const full = `${body}\n${_shareUrl(id)}`;
-    if (id === 'copy') {
-      try { await navigator.clipboard.writeText(full); _showToast(I18n.t('copied') || 'Copied!'); } catch(e) {}
-      return;
-    }
+    if (id === 'copy') { await _copyResult(full); return; }
     if (id === 'more') {
       // Try Web Share API with image first (more compelling preview on iOS/Android)
       try {
@@ -1686,7 +1852,7 @@ const Game = (() => {
     }[lang] || { won: 'Solved!', lost: 'Not this time', streak: 'streak', time: 'time', err: 'mistakes' };
     const elapsed = _solveTime || 0;
     const time = _fmtTime(elapsed);
-    const streak = _isToday() ? (stats.streak || 1) : 0;
+    const streak = _isToday() ? Math.max(1, _liveStreak(stats)) : 0;
     const errCount = _errors;
     const won = _solved;
 
@@ -1845,17 +2011,60 @@ const Game = (() => {
     const preview = document.getElementById('share-preview');
     if (preview) preview.textContent = getShareBody();
     sheet.classList.add('open');
+    Back.watch(_closeShareSheet);
   }
   function _closeShareSheet() {
     const sheet = document.getElementById('share-sheet');
-    if (sheet) sheet.classList.remove('open');
+    if (!sheet) return;
+    if (sheet.classList.contains('open')) Back.release();
+    sheet.classList.remove('open');
+  }
+
+  // Copies text. navigator.clipboard is missing on an insecure page and in
+  // some in-app browsers, and can refuse; the old selection-based copy is
+  // tried next. False when neither worked.
+  async function _copyText(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; }
+    } catch (e) {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
+  // Copy with a word either way. Until 7 December 2026 a refused copy did
+  // nothing at all: no text copied and no message.
+  async function _copyResult(full) {
+    if (await _copyText(full)) { _showToast(I18n.t('copied') || 'Copied!'); return true; }
+    _showCopyByHand(full);
+    return false;
+  }
+
+  // Nothing could copy: the result is shown, selected, to be copied by hand.
+  function _showCopyByHand(full) {
+    _openShareSheet();
+    const preview = document.getElementById('share-preview');
+    if (preview) {
+      preview.textContent = full;
+      try { const sel = getSelection(); sel.removeAllRanges(); const rg = document.createRange(); rg.selectNodeContents(preview); sel.addRange(rg); } catch (e) {}
+    }
+    _showToast(I18n.t('copy_failed'), 4000);
   }
 
   async function _doShare(id) {
     const body = getShareBody();
     if (id === 'copy') {
-      try { await navigator.clipboard.writeText(`${body}\n${_shareUrl('copy')}`); _showToast(I18n.t('copied') || 'Copied!'); } catch(e) {}
-      _closeShareSheet();
+      if (await _copyText(`${body}\n${_shareUrl('copy')}`)) { _showToast(I18n.t('copied') || 'Copied!'); _closeShareSheet(); }
+      else _showCopyByHand(`${body}\n${_shareUrl('copy')}`);
       return;
     }
     if (id === 'native') {
@@ -1884,17 +2093,61 @@ const Game = (() => {
   // Stats 
   // A coarse streak band sent with the end of a grid, so loyalty can be
   // followed without identifying anyone. Archive grids do not touch streaks.
-  function _isToday() { return _dateStr === Puzzle.getTodayStr(); }
+  function _isToday() { return _daily; }
 
   function _streakBand() {
     if (!_isToday()) return 'archive';
-    const n = _getStats().streak || 0;
+    const n = _liveStreak();
     return n <= 0 ? '0' : n === 1 ? '1' : n <= 3 ? '2-3' : n <= 7 ? '4-7' : n <= 30 ? '8-30' : '31+';
   }
 
   function _getStats() {
-    const raw = localStorage.getItem(CONFIG.STORAGE_KEY + '_stats');
-    return raw ? JSON.parse(raw) : { played:0, won:0, streak:0, maxStreak:0, bestTime:null, lastDate:null };
+    const s = Store.json(CONFIG.STORAGE_KEY + '_stats', null);
+    const out = { played:0, won:0, streak:0, maxStreak:0, bestTime:null, lastDate:null };
+    // A value that is not what the game wrote (edited by hand, half written)
+    // falls back field by field rather than stopping the end of a game.
+    if (s && typeof s === 'object') {
+      ['played', 'won', 'streak', 'maxStreak'].forEach(k => { if (Number.isFinite(s[k]) && s[k] >= 0) out[k] = Math.floor(s[k]); });
+      if (Number.isFinite(s.bestTime) && s.bestTime > 0) out.bestTime = s.bestTime;
+      if (typeof s.lastDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.lastDate)) out.lastDate = s.lastDate;
+      if (Array.isArray(s.counted)) out.counted = s.counted.filter(d => typeof d === 'string');
+    }
+    return out;
+  }
+  function _setStats(stats) { Store.set(CONFIG.STORAGE_KEY + '_stats', JSON.stringify(stats)); }
+
+  // The streak as it stands today: it is only alive if the last daily grid
+  // finished was today's or yesterday's. The stored number is not reset when
+  // days are skipped, so the stats showed a streak long gone.
+  function _liveStreak(stats) {
+    stats = stats || _getStats();
+    const today = Puzzle.getTodayStr();
+    return (stats.lastDate === today || stats.lastDate === _dayBefore(today)) ? (stats.streak || 0) : 0;
+  }
+
+  // A daily grid moves the streak when it is the latest daily grid this
+  // browser has finished. A grid of yesterday completed from a tab left open,
+  // after today's was already played, must not reset the streak to 1.
+  function _movesStreak(stats) {
+    return _daily && (!stats.lastDate || stats.lastDate < _dateStr);
+  }
+
+  function _isDone(ds) {
+    const p = Store.json(CONFIG.STORAGE_KEY + '_progress_' + ds, null);
+    return !!(p && (p.solved || p.gameOver));
+  }
+
+  // A grid from the archive (1 June 2026 to yesterday) that is not finished
+  // on this device, picked at random; null when every one of them is.
+  function _randomUnfinished() {
+    const today = Puzzle.getTodayStr();
+    const pool = [];
+    let d = _dayBefore(today);
+    for (let i = 0; i < 4000 && d >= FIRST_GRID; i++) {
+      if (d !== _dateStr && !_isDone(d)) pool.push(d);
+      d = _dayBefore(d);
+    }
+    return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
   }
 
   // The day before a YYYY-MM-DD date, computed in UTC so the time zone of
@@ -1919,11 +2172,11 @@ const Game = (() => {
     const stats = _getStats();
     if (!_countOnce(stats)) return;
     stats.played++;
-    if (_dateStr === Puzzle.getTodayStr()) {
+    if (_movesStreak(stats)) {
       stats.streak = 0;
       stats.lastDate = _dateStr;
     }
-    localStorage.setItem(CONFIG.STORAGE_KEY + '_stats', JSON.stringify(stats));
+    _setStats(stats);
     _renderStats(stats);
   }
 
@@ -1931,13 +2184,13 @@ const Game = (() => {
     const stats = _getStats();
     if (!_countOnce(stats)) return;
     stats.played++; stats.won++;
-    if (_dateStr === Puzzle.getTodayStr()) {
+    if (_movesStreak(stats)) {
       stats.streak  = stats.lastDate === _dayBefore(_dateStr) ? stats.streak + 1 : 1;
       stats.maxStreak = Math.max(stats.maxStreak, stats.streak);
       stats.lastDate  = _dateStr;
     }
-    if (!stats.bestTime || elapsed < stats.bestTime) stats.bestTime = elapsed;
-    localStorage.setItem(CONFIG.STORAGE_KEY + '_stats', JSON.stringify(stats));
+    if (elapsed > 0 && (!stats.bestTime || elapsed < stats.bestTime)) stats.bestTime = elapsed;
+    _setStats(stats);
     _renderStats(stats);
   }
 
@@ -1949,7 +2202,7 @@ const Game = (() => {
     // Streak with progressive fire emoji (longer streak = hotter fire)
     const streakEl = document.getElementById('stat-streak');
     if (streakEl) {
-      const n = s.streak || 0;
+      const n = _liveStreak(s);
       let prefix = '';
       let tier = '';
       if (n >= 30)      { prefix = '🔥 '; tier = 'streak-gold'; }
@@ -1982,15 +2235,13 @@ const Game = (() => {
 
     const prefix = CONFIG.STORAGE_KEY + '_progress_';
     const byDate = {};
-    try {
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (!k || !k.startsWith(prefix)) continue;
-        const ds = k.slice(prefix.length);
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(ds) || ds < FIRST_GRID) continue;
-        try { const p = JSON.parse(localStorage.getItem(k)); if (p && typeof p === 'object') byDate[ds] = p; } catch (e) {}
-      }
-    } catch (e) {}
+    Store.keys().forEach(k => {
+      if (!k.startsWith(prefix)) return;
+      const ds = k.slice(prefix.length);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(ds) || ds < FIRST_GRID) return;
+      const p = Store.json(k, null);
+      if (p && typeof p === 'object') byDate[ds] = p;
+    });
 
     const wins = [0, 0, 0, 0, 0];
     let lost = 0;
@@ -2045,61 +2296,145 @@ const Game = (() => {
       days.appendChild(a);
     });
     box.appendChild(days);
+    const links = el('div', 'sm-links');
     const arch = el('a', 'sm-archive', I18n.t('stats_all_days'));
     arch.href = home + 'archive/';
-    box.appendChild(arch);
+    links.appendChild(arch);
+    // The whole site's progress (the 21 games too) is a panel of its own,
+    // js/progress.js, loaded by config.js when it is first opened.
+    if (typeof window.openProgress === 'function') {
+      const pb = el('button', 'sm-progress', I18n.t('stats_progress'));
+      pb.type = 'button';
+      pb.addEventListener('click', () => {
+        document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open'));
+        window.openProgress();
+      });
+      links.appendChild(pb);
+    }
+    box.appendChild(links);
   }
 
   function _fmt(s) { return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; }
 
   // Persistence 
+  function _snapshot() {
+    return { grid:_grid, solved:_solved, gameOver:_gameOver, gaveUp:_gaveUp, startTime:_startTime, errors:_errors, solveTime:_solveTime, goldenFound:_goldenFound, hint:_hint, tried:_tried, activeMs:Math.round(_elapsedMs()) };
+  }
+
   function _saveProgress() {
-    localStorage.setItem(CONFIG.STORAGE_KEY+'_progress_'+_dateStr,
-      JSON.stringify({ grid:_grid, solved:_solved, gameOver:_gameOver, gaveUp:_gaveUp, startTime:_startTime, errors:_errors, solveTime:_solveTime, goldenFound:_goldenFound, hint:_hint, tried:_tried, activeMs:Math.round(_elapsedMs()) }));
+    // A grid already finished in another tab is never written over by this
+    // one: this tab takes the finished game instead.
+    if (!_solved && !_gameOver) {
+      const d = Store.json(_progressKey(), null);
+      if (d && (d.solved || d.gameOver)) { setTimeout(_syncFromStorage, 0); return false; }
+    }
+    Store.set(_progressKey(), JSON.stringify(_snapshot()));
+    return true;
+  }
+
+  // What makes two saved games the same game, whatever the time played.
+  const _sig = x => JSON.stringify([x.grid, !!x.solved, !!x.gameOver, x.errors || 0, x.hint || null, x.tried || {}]);
+
+  const _emptyGrid = () => [[null,null,null],[null,null,null],[null,null,null]];
+
+  // A saved game as the board can hold it. Anything that is not what the
+  // game writes (a grid of another shape, a state that does not exist, a
+  // state that does not fit its cell in a game still on) is dropped.
+  function _normalise(d) {
+    const n = {};
+    const g = _emptyGrid();
+    if (Array.isArray(d.grid)) {
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+        const v = Array.isArray(d.grid[r]) ? d.grid[r][c] : null;
+        if (typeof v === 'string' && _stateMap[v]) g[r][c] = v;
+      }
+    }
+    n.grid      = g;
+    n.solved    = !!d.solved;
+    n.gameOver  = !!d.gameOver && !n.solved;
+    n.startTime = Number.isFinite(d.startTime) ? d.startTime : (_startTime || Date.now());
+    n.errors    = Number.isInteger(d.errors) ? Math.max(0, Math.min(MAX_ERRORS, d.errors)) : 0;
+    n.gaveUp    = !!d.gaveUp;
+    n.solveTime = Number.isFinite(d.solveTime) ? d.solveTime : null;
+    n.goldenFound = !!d.goldenFound;
+    n.hint = d.hint && Number.isInteger(d.hint.r) && Number.isInteger(d.hint.c) ? d.hint : null;
+    n.activeMs = Number.isFinite(d.activeMs) && d.activeMs > 0 ? d.activeMs : 0;
+    n.tried = {};
+    if (d.tried && typeof d.tried === 'object' && !Array.isArray(d.tried)) {
+      Object.keys(d.tried).forEach(k => {
+        if (/^[0-2],[0-2]$/.test(k) && Array.isArray(d.tried[k])) n.tried[k] = d.tried[k].filter(id => typeof id === 'string' && _stateMap[id]);
+      });
+    }
+    // Defensive: detect corrupt progress (states visible but game not won/lost)
+    // This can happen after a dev panel "Solve" run, or a stale wrong-flash save.
+    // Any non-locked (i.e. not a correct placement) state in the grid is a leak.
+    if (!n.solved && !n.gameOver) {
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+        if (n.grid[r][c] && !_isValidForCell(r, c, n.grid[r][c])) n.grid[r][c] = null;
+      }
+    }
+    return n;
+  }
+
+  function _adopt(n) {
+    _grid = n.grid; _solved = n.solved; _gameOver = n.gameOver; _startTime = n.startTime;
+    _errors = n.errors; _gaveUp = n.gaveUp; _solveTime = n.solveTime; _goldenFound = n.goldenFound;
+    _hint = n.hint; _activeMs = n.activeMs; _tried = n.tried;
+    _completed = null;
   }
 
   function _loadProgress() {
-    const raw = localStorage.getItem(CONFIG.STORAGE_KEY+'_progress_'+_dateStr);
-    if (!raw) { _startTime = Date.now(); return; }
+    const d = Store.json(_progressKey(), null);
+    if (!d || typeof d !== 'object') { _startTime = Date.now(); return; }
     try {
-      const d = JSON.parse(raw);
-      _grid      = d.grid      || [[null,null,null],[null,null,null],[null,null,null]];
-      _solved    = d.solved    || false;
-      _gameOver  = d.gameOver  || false;
-      _startTime = d.startTime || Date.now();
-      _errors    = d.errors    || 0;
-      _gaveUp    = !!d.gaveUp;
-      _solveTime = d.solveTime || null;
-      _goldenFound = !!d.goldenFound;
-      _hint = d.hint && Number.isInteger(d.hint.r) && Number.isInteger(d.hint.c) ? d.hint : null;
-      _activeMs = Number.isFinite(d.activeMs) && d.activeMs > 0 ? d.activeMs : 0;
-      _tried = {};
-      if (d.tried && typeof d.tried === 'object') {
-        Object.keys(d.tried).forEach(k => {
-          if (/^[0-2],[0-2]$/.test(k) && Array.isArray(d.tried[k])) _tried[k] = d.tried[k].filter(id => typeof id === 'string' && _stateMap[id]);
-        });
-      }
-
-      // Defensive: detect corrupt progress (states visible but game not won/lost)
-      // This can happen after a dev panel "Solve" run, or a stale wrong-flash save.
-      // Any non-locked (i.e. not a correct placement) state in the grid is a leak.
-      if (!_solved && !_gameOver) {
-        let dirty = false;
-        for (let r = 0; r < 3; r++) {
-          for (let c = 0; c < 3; c++) {
-            const s = _grid[r][c];
-            if (s && !_isValidForCell(r, c, s)) {
-              _grid[r][c] = null;
-              dirty = true;
-            }
-          }
-        }
-        if (dirty) _saveProgress();
-      }
-
+      const n = _normalise(d);
+      _adopt(n);
+      // What was saved is not what the board holds: write the board back, so
+      // that this tab and any other agree on one game.
+      if (_sig(d) !== _sig(n)) _saveProgress();
       if (!_solved && !_gameOver && _errors >= MAX_ERRORS) setTimeout(() => _triggerGameOver(), 100);
       else if (_gameOver) setTimeout(() => _showGameOverBanner(), 100);
-    } catch(e) { _startTime = Date.now(); }
+    } catch(e) { _grid = _emptyGrid(); _solved = _gameOver = false; _errors = 0; _startTime = Date.now(); }
+  }
+
+  // The same grid open in two tabs (or a tab brought back from the
+  // background): take what the other one saved. Until 7 December 2026 each
+  // tab wrote its own copy over the other's, so a move made in one vanished
+  // on the next move in the other, and a tab left behind could write an
+  // unfinished grid over a solved one.
+  function _syncFromStorage() {
+    if (!_puzzle || !_started || _noSync) return;
+    const d = Store.json(_progressKey(), null);
+    if (!d || typeof d !== 'object') return;
+    let n;
+    try { n = _normalise(d); } catch (e) { return; }
+    // The refused state is on the board for the flash only: compare with
+    // the game as it was saved when the mistake was counted.
+    if (_sig(n) === (_wrongFlash ? _wrongFlash.saved : _sig(_snapshot()))) return;
+    if (_wrongFlash) _wrongFlash(true);
+    const wasOver = _solved || _gameOver;
+    const keepMs = _elapsedMs();
+    _clockRun(false);
+    _adopt(n);
+    _activeMs = Math.max(_activeMs, keepMs);
+    _closeSearch();
+    _selectedCell = null;
+    _renderCells();
+    _updateScore();
+    if (_solved || _gameOver) {
+      if (!wasOver) {
+        const nd = document.getElementById('newday'); if (nd) nd.remove();
+        if (_solved) _showSolvedBanner(); else _showGameOverBanner();
+      }
+    } else {
+      if (wasOver) {
+        // The saved game was reset elsewhere (dev panel): start over cleanly.
+        ['solved-banner', 'gameover-banner'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+      }
+      _clockRun(!document.hidden);
+      // Five mistakes saved by a tab that closed before ending the game.
+      if (_errors >= MAX_ERRORS) setTimeout(() => { if (!_solved && !_gameOver && _errors >= MAX_ERRORS) _triggerGameOver(); }, 1500);
+    }
   }
 
   // Reminder toggle (inside stats modal) 
@@ -2154,6 +2489,7 @@ const Game = (() => {
     if (!_puzzle) return;
     _grid = _puzzle.solution.map(r => r.slice());
     _solved = true; _gameOver = false; _errors = 0;
+    _noSync = true;
     // NOTE: do NOT call _saveProgress(), dev solves should not pollute the
     // player's localStorage. On reload, the grid will be blank again.
     _renderCells(); _updateScore();
@@ -2174,8 +2510,8 @@ const Game = (() => {
   // Golden State helpers 
   function _bumpStat(key, delta) {
     try {
-      const cur = parseInt(localStorage.getItem(CONFIG.STORAGE_KEY + '_' + key) || '0', 10);
-      localStorage.setItem(CONFIG.STORAGE_KEY + '_' + key, String(cur + delta));
+      const cur = parseInt(Store.get(CONFIG.STORAGE_KEY + '_' + key) || '0', 10);
+      Store.set(CONFIG.STORAGE_KEY + '_' + key, String(cur + delta));
     } catch {}
   }
 
@@ -2209,6 +2545,7 @@ const Game = (() => {
   }
 
   return { init, share, showStats, showHowToPlay, giveUp, rerender, closePicker, _toggleReminder,
+           isReady: () => _started,
            _dev: { getPuzzle:_devGetPuzzle, getGrid:_devGetGrid, solve:_devSolve, revealRow:_devRevealRow, resetCurrent:_devResetCurrent } };
 })();
 
@@ -2511,13 +2848,53 @@ const DevPanel = (() => {
 document.addEventListener('DOMContentLoaded', async () => {
   const path        = location.pathname;
   const langFromPath = path.includes('/fr/') ? 'fr' : path.includes('/es/') ? 'es' : null;
-  await I18n.init(langFromPath);
 
-  const dateStr = _dateParam() || Puzzle.getTodayStr();
-  await Game.init(dateStr);
-
-  // Dev panel, auto-mounts if ?dev=1 in URL, or if previously enabled
-  DevPanel.check();
+  // The translations and the state data come over the network. When one
+  // does not arrive, two more tries, then a plain message with a button,
+  // written here because the translations may be what is missing. The page
+  // used to stay on its grey placeholder with no word and no way out.
+  const FAIL = {
+    en: ['The grid could not load. Check your connection.', 'Try again'],
+    fr: ["La grille n'a pas pu se charger. Vérifie ta connexion.", 'Réessayer'],
+    es: ['La cuadrícula no se pudo cargar. Revisa tu conexión.', 'Reintentar'],
+  }[langFromPath || 'en'];
+  const loading = document.getElementById('loading');
+  let booting = false;
+  let missingScript = false;   // puzzle.js, i18n.js or config.js did not arrive: only a reload can fetch it
+  async function boot(manual) {
+    if (booting || Game.isReady()) return;
+    booting = true;
+    if (loading) { loading.classList.remove('load-failed'); loading.textContent = ''; }
+    const tries = manual ? 1 : 3;
+    for (let i = 0; i < tries; i++) {
+      try {
+        await I18n.init(langFromPath);
+        await Game.init(_dateParam() || Puzzle.getTodayStr());
+        booting = false;
+        return;
+      } catch (e) {
+        missingScript = e instanceof ReferenceError;
+        if (missingScript) break;
+        if (i < tries - 1) await new Promise(r => setTimeout(r, 800 * (i + 1)));
+      }
+    }
+    booting = false;
+    if (Game.isReady() || !loading) return;
+    loading.classList.add('load-failed');
+    loading.setAttribute('role', 'alert');
+    const p = document.createElement('p');
+    p.textContent = FAIL[0];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'load-retry';
+    btn.textContent = FAIL[1];
+    btn.addEventListener('click', () => { if (missingScript) location.reload(); else boot(true); });
+    loading.append(p, btn);
+  }
+  window.addEventListener('online', () => { if (!Game.isReady() && !missingScript) boot(true); });
+  // The buttons and dialogs below do not wait for the game: they are wired
+  // first, so the rules can be read and closed while the grid loads, and
+  // still work when it does not.
 
   // Close search panel on overlay click or Escape
   document.getElementById('sp-overlay')?.addEventListener('click', () => Game.closePicker());
@@ -2537,9 +2914,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       const open = m.classList.contains('open');
       if (open && !m._opener) {
         m._opener = document.activeElement;
+        Back.watch(() => m.classList.remove('open'));
         const target = m.querySelector('.modal-close') || m.querySelector('button, a[href], input');
         if (target) setTimeout(() => { try { target.focus(); } catch (e) {} }, 30);
       } else if (!open && m._opener) {
+        Back.release();
         const back = m._opener; m._opener = null;
         if (back && document.contains(back)) { try { back.focus({ preventScroll: true }); } catch (e) {} }
       }
@@ -2548,6 +2927,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // exists: give that dialog the focus too.
     if (m.classList.contains('open') && !m._opener) {
       m._opener = document.body;
+      Back.watch(() => m.classList.remove('open'));
       const t = m.querySelector('.modal-close') || m.querySelector('button, a[href], input');
       if (t) setTimeout(() => { try { t.focus(); } catch (e) {} }, 30);
     }
@@ -2562,14 +2942,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Lang switcher
   document.querySelectorAll('.lang-btn').forEach(btn =>
-    btn.addEventListener('click', () => { I18n.setLang(btn.dataset.lang); Game.rerender(); }));
+    btn.addEventListener('click', () => I18n.setLang(btn.dataset.lang)));
 
   // Buttons
   document.getElementById('btn-share')?.addEventListener('click', () => Game.share());
   document.getElementById('btn-giveup')?.addEventListener('click', () => Game.giveUp());
   document.getElementById('howto-play')?.addEventListener('click', () =>
     document.getElementById('howto-modal')?.classList.remove('open'));
-  document.getElementById('btn-stats')?.addEventListener('click', () => Game.showStats());
+  document.getElementById('btn-stats')?.addEventListener('click', () => { if (Game.isReady()) Game.showStats(); });
   document.getElementById('btn-howto')?.addEventListener('click', () => Game.showHowToPlay());
   document.getElementById('btn-share-banner')?.addEventListener('click', () => Game.share());
   document.getElementById('btn-share-gameover-banner')?.addEventListener('click', () => Game.share());
@@ -2577,4 +2957,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.querySelectorAll('.modal').forEach(m => m.classList.remove('open'));
     if (typeof EmailReminder !== 'undefined') EmailReminder.openModal();
   });
+
+  await boot(false);
+
+  // Dev panel, auto-mounts if ?dev=1 in URL, or if previously enabled
+  DevPanel.check();
 });

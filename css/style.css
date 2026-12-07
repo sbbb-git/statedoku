@@ -3070,3 +3070,79 @@ body:has(.modal.open) #consent { display: none; }
 .home .cell.correct::before, .home .cell-golden-star { display: none; }
 .home .result-email-cta { background: transparent; color: #1C232D; border: 2px solid #1C232D; border-radius: 2px; box-shadow: none; }
 .home .result-email-cta:hover { background: #EEF1F5; color: #1C232D; }
+/* Daily game, second pass (7 December 2026).
+
+   The grid could not load (no network, a file that did not arrive): the
+   placeholder gives way to one sentence and a button. Its text is transparent
+   and unclickable while it is a skeleton. */
+#loading.load-failed {
+  color: var(--text); user-select: auto; pointer-events: auto;
+  margin-top: 40px; text-align: center; font-style: normal; font-size: 0.95rem; line-height: 1.5;
+}
+#loading.load-failed::before { content: none; }
+.load-retry {
+  display: inline-block; margin-top: 12px; padding: 11px 18px; border: 0; border-radius: 2px; cursor: pointer;
+  background: var(--navy); color: #fff; font: 700 0.95rem/1 var(--font);
+}
+.load-retry:focus-visible, .newday a:focus-visible, .archive-random:focus-visible, .sm-progress:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+/* Midnight passed with a grid being played: one line under it offers the new one. */
+#game-wrap .newday { margin: 0; width: 100%; text-align: center; font-size: 0.85rem; }
+.newday a { font-weight: 700; color: var(--navy); }
+/* Archive: a random grid among those not finished. */
+.archive-random {
+  background: transparent; border: 1.5px solid var(--navy); border-radius: 2px; cursor: pointer;
+  padding: 6px 10px; margin-left: 4px; font: 700 0.85rem/1.2 var(--font); color: var(--navy);
+}
+.archive-random:hover { background: #EEF1F5; }
+/* Stats: the way to the progress panel, a plain text button next to the archive link. */
+.sm-links { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; margin: 10px 0 12px; }
+.sm-links .sm-archive { margin: 0; }
+.sm-progress {
+  background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline;
+  font: 600 0.8rem/1.3 var(--font); color: var(--navy);
+}
+/* The result, when it has to be copied by hand, wraps instead of running off. */
+.share-preview { user-select: text; -webkit-user-select: text; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* The picker, from 580px wide, is centred with a transform; the slide-up
+   animation set a transform of its own, so for its 220 ms the panel was
+   drawn half its width to the right, then jumped into place. It fades. */
+@media (min-width: 580px) {
+  #search-panel { animation-name: fadeIn; }
+  /* Placed beside or under the grid, it never runs past the bottom of the
+     window once its list has filled: it scrolls inside itself. */
+  #search-panel.open { max-height: calc(100dvh - var(--sp-top, 0px) - 8px); overflow-y: auto; }
+}
+/* The languages stay in the homepage header on a narrow phone: a rule for
+   every header hid them from 380px down (360px is a very common Android
+   width), and the homepage has no other way to its French and Spanish
+   versions. */
+@media (max-width: 380px) {
+  .home .lang-switcher { display: inline-flex; margin-left: 2px; }
+  .home .head-nav { gap: 2px; }
+  .home .head-icon { width: 32px; height: 32px; }
+}
+@media (max-width: 340px) {
+  .home .site-head { gap: 4px; }
+  .home .wordmark { font-size: 1.2rem; }
+  .home .lang-btn { padding: 6px 3px; letter-spacing: 0.02em; }
+}
+/* A phone held sideways, a short window, a desktop zoomed to 200%: the grid
+   takes its size from the height left, so the nine cells and their clues are
+   seen together (it used to keep the full width and be 576px tall on a
+   screen 390px high). */
+@media (orientation: landscape) and (max-height: 560px) {
+  .home .site-head { padding: 8px 16px 4px; }
+  .home main { padding-top: 2px; gap: 8px; }
+  .home #game-wrap { gap: 8px; }
+  .home .grid-wrapper { width: 100%; max-width: max(280px, min(576px, calc(100dvh - 130px))); margin: 0 auto; }
+  .home .grid-outer { gap: 6px; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  .home .col-label, .home .row-label { font-size: 0.6rem; padding: 4px 3px; gap: 2px; }
+  .home .cl-help { top: 2px; right: 3px; width: 13px; height: 13px; line-height: 13px; font-size: 0.55rem; }
+}
+/* A picker row in a narrow column (beside the grid on a short screen): the
+   name gives way and the note wraps instead of the row being cut. */
+.sp-sname { min-width: 0; overflow-wrap: anywhere; }
+.sp-item { flex-wrap: wrap; row-gap: 2px; }
+.sp-note { margin-left: auto; }
