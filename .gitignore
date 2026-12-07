@@ -40,3 +40,6 @@ marketing/
 # Audit output written next to the scripts that produce it
 scripts/*.json
 __pycache__/
+
+# Git worktrees of parallel agents (local copies of the whole site, never committed)
+.claude/worktrees/
