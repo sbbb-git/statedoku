@@ -602,6 +602,30 @@ an All 50 level; Capitals Match keeps its classic ten states and adds a
 random board. The game articles describe the mechanics in detail: any change
 to a game's rules must be checked against its own article.
 
+**Second pass, 7 December 2026.** Daily game: `Store` in game.js is the only
+way it touches localStorage (memory fallback, so private mode plays);
+`_checkDay` and `_syncFromStorage` handle midnight with the page open and two
+tabs (a grid finished after midnight still moves the streak); a load-failure
+message and retry replace an endless placeholder; the address decides the
+language and a short script at the top of `index.html` sends an outside
+arrival with a saved FR or ES choice to that homepage (keep `<meta charset>`
+first in that head); Back closes the picker and dialogs through CloseWatcher,
+never pushState; nothing opens by itself over a result (the email dialog no
+longer does); "A random grid" on the result card and in the archive. "Your
+progress" (`js/progress.js`, loaded on demand from the menu config.js draws
+and from the stats dialog, versioned by `CONFIG.PROGRESS_VERSION`) reads only
+the browser's storage and the search index's game list. `sw.js` keeps no
+cache on purpose. Games: "Retry the N you missed" on 18 games (not
+Connections, Capitals Match or Flags; 54 articles say so in `sdp-retry-note`),
+never touching best scores; the click-all map games are playable with a
+screen reader (named states and a list); the map is one tab stop with arrow
+keys. The games now send `play_start`, `play_complete` and `play_retry` to
+`/api/events` without a cookie (columns `game`, `mode`, `score`, `total`; the
+21 slugs in `GAMES` in events.js must match `play/`); `/api/stats` returns
+`play` per game, 7 days against 7. D1 game counts start on 7 December 2026:
+compare D1 with D1. `/api/events` refuses non-JSON (415) and allows 120 a
+minute per address. Tests: `scripts/test-events-api.mjs` in the deploy.
+
 ## Weight
 
 Do not inline the US map. `/data/us-map.svg` is 218 KB; inlined it cannot be
