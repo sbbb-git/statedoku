@@ -6,6 +6,9 @@ function _dateParam() {
   // A future grid is not shown before its day, except to the admin dev panel.
   const isAdmin = typeof Admin !== 'undefined' && Admin.isAuthenticated();
   if (d > Puzzle.getTodayStr() && !isAdmin) return null;
+  // Before the first grid (1 June 2026) every date held the same pre-launch
+  // preview, with a banner about a launch long past: show today's grid.
+  if (d < '2026-06-01' && !isAdmin) return null;
   return d;
 }
 
@@ -40,6 +43,22 @@ const Game = (() => {
   // rate of early November): {r, c, id} of the cell it filled, or null.
   let _hint = null;
   let _wrongFlash = null;   // ends the flash after a wrong pick, if one is running
+  // States already refused in a cell ("r,c" -> ids): the picker marks them so
+  // the same wrong answer is not paid for twice.
+  let _tried = {};
+  // Time spent with the page in view, not time since the grid was first
+  // opened: a grid begun in the morning and finished at night said 14 hours.
+  let _activeMs = 0;
+  let _activeFrom = null;
+  // True when Puzzle.matches agrees with the nine cells of this grid, so a
+  // wrong pick can be told which clue it misses (older grids may not agree).
+  let _reasonOk = false;
+  // What other players placed in each cell (/api/picks), once the game is over.
+  let _picks = null;
+  let _picksAsked = false;
+  let _completed = null;   // the answers shown in the empty cells after a loss
+  const MIN_PLAYERS = 5;   // below this a percentage says nothing
+  const FIRST_GRID = '2026-06-01';
 
   // US flag SVG, official proportions (19:10), 13 stripes, 50 stars in 9 rows (6,5,6,5,6,5,6,5,6)
   function _buildFlagSVG() {
@@ -93,10 +112,21 @@ const Game = (() => {
     }
 
     _loadProgress();
+    _reasonOk = _checkReasons();
     _render();
     _setupDelegation();
     _bindConstraintHelp();
     _startTime = _startTime || Date.now();
+    _clockRun(!document.hidden);
+    document.addEventListener('visibilitychange', () => {
+      _clockRun(!document.hidden);
+      if (document.hidden) _saveClock();
+    });
+    window.addEventListener('pagehide', _saveClock);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', _fitPanelToKeyboard);
+      window.visualViewport.addEventListener('scroll', _fitPanelToKeyboard);
+    }
     document.getElementById('loading').style.display = 'none';
     document.getElementById('game-wrap').style.display = 'flex';
     _updateDateDisplay();
@@ -140,9 +170,79 @@ const Game = (() => {
     if (label) label.textContent = I18n.t(_dateStr === Puzzle.getTodayStr() ? 'todays_grid' : 'archive_grid');
   }
 
+  function _hasMoved() { return _errors > 0 || !!_hint || _grid.flat().some(Boolean); }
+
+  // Before the first move the grid says what to do: a plus in each empty cell
+  // and one short line where Give up will be. Both go with the first pick.
+  // On 5 December 2026 a quarter of the players who saw the grid never made a
+  // move, and the only button under it offered to give up.
   function _syncGiveUp() {
+    const over = _solved || _gameOver;
+    const fresh = !over && !_hasMoved();
     const gu = document.getElementById('btn-giveup');
-    if (gu) gu.hidden = _solved || _gameOver;
+    if (gu) gu.hidden = over || fresh;
+    const wrap = document.getElementById('game-wrap');
+    if (wrap) { wrap.classList.toggle('fresh', fresh); wrap.classList.toggle('over', over); }
+    let cue = document.getElementById('start-cue');
+    if (fresh && !cue) {
+      const row = document.querySelector('.under-grid');
+      if (row) {
+        cue = document.createElement('p');
+        cue.id = 'start-cue';
+        cue.className = 'start-cue';
+        row.insertBefore(cue, row.firstChild);
+      }
+    }
+    if (cue) { cue.textContent = I18n.t('start_cue'); cue.hidden = !fresh; }
+  }
+
+  // The clock runs while the page is in view and the game is on.
+  function _clockRun(on) {
+    if (on && !_activeFrom && !_solved && !_gameOver) _activeFrom = Date.now();
+    else if (!on && _activeFrom) { _activeMs += Date.now() - _activeFrom; _activeFrom = null; }
+  }
+  function _elapsedMs() { return _activeMs + (_activeFrom ? Date.now() - _activeFrom : 0); }
+
+  // When the page is hidden or left, only the time played is written, and
+  // only if the saved game is still the one on screen: the same grid open in
+  // a second tab may have moved on, and must not be overwritten from here.
+  function _saveClock() {
+    if (_solved || _gameOver || !_hasMoved()) return;
+    try {
+      const key = CONFIG.STORAGE_KEY + '_progress_' + _dateStr;
+      const d = JSON.parse(localStorage.getItem(key) || 'null');
+      if (!d || d.solved || d.gameOver || (d.errors || 0) !== _errors || JSON.stringify(d.grid) !== JSON.stringify(_grid)) return;
+      const mine = Math.round(_elapsedMs());
+      if ((d.activeMs || 0) >= mine) return;
+      d.activeMs = mine;
+      localStorage.setItem(key, JSON.stringify(d));
+    } catch (e) {}
+  }
+  function _elapsedSec() { return Math.floor(_elapsedMs() / 1000); }
+
+  // Puzzle.matches must give exactly the nine cells of this grid before it is
+  // trusted to explain a wrong pick.
+  function _checkReasons() {
+    try {
+      if (!_puzzle.cells || _puzzle._preview) return false;
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+        const mine = _states.filter(s => Puzzle.matches(s, _puzzle.rows[r]) && Puzzle.matches(s, _puzzle.cols[c])).map(s => s.id).sort().join();
+        if (mine !== _puzzle.cells[r][c].slice().sort().join()) return false;
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  // Which of the two clues a refused state misses, as their labels.
+  function _missedClues(r, c, stateId) {
+    if (!_reasonOk) return [];
+    const s = _stateMap[stateId];
+    const out = [];
+    try {
+      if (!Puzzle.matches(s, _puzzle.rows[r])) out.push(I18n.constraint(_puzzle.rows[r]));
+      if (!Puzzle.matches(s, _puzzle.cols[c])) out.push(I18n.constraint(_puzzle.cols[c]));
+    } catch (e) { return []; }
+    return out;
   }
 
   // Giving up ends the game as a loss and shows every answer, as running out
@@ -408,8 +508,8 @@ const Game = (() => {
         cell.className = 'cell' + (sel ? ' selected' : '');
         cell.innerHTML = '';
         // a11y attributes (idempotent)
-        cell.setAttribute('role', 'button');
-        cell.setAttribute('tabindex', (_solved || _gameOver) ? '-1' : '0');
+        if (_solved || _gameOver) { cell.setAttribute('role', 'img'); cell.removeAttribute('tabindex'); }
+        else { cell.setAttribute('role', 'button'); cell.setAttribute('tabindex', '0'); }
         if (placed) {
           const state     = _stateMap[placed];
           const isCorrect = _isValidForCell(r, c, placed);
@@ -423,7 +523,7 @@ const Game = (() => {
             if (isGolden) cell.classList.add('golden');
             if (_hint && _hint.r === r && _hint.c === c && (!_hint.id || _hint.id === placed)) cell.classList.add('hinted');
             cell.setAttribute('aria-label',
-              `${state.names[lang]} (${rowLabels[r]} × ${colLabels[c]})${isGolden ? ', 🌟 Golden State' : ''}. ${I18n.t('cell_editable_hint') || 'Activate to change or clear.'}`);
+              `${state.names[lang]} (${rowLabels[r]} × ${colLabels[c]})${isGolden ? ', Golden State' : ''}${(_solved || _gameOver) ? '' : '. ' + (I18n.t('cell_editable_hint') || 'Activate to change or clear.')}`);
           } else {
             cell.setAttribute('aria-label', (I18n.t('cell_wrong_label') || '{state}, wrong').replace('{state}', state.names[lang]));
           }
@@ -432,6 +532,15 @@ const Game = (() => {
             <span class="cell-name">${state.names[lang]}</span>
             ${(_puzzle.goldenState && placed === _puzzle.goldenState && isCorrect) ? '<span class="cell-golden-star" aria-hidden="true">🌟</span>' : ''}
           `;
+        } else if (_gameOver && _completion()[r][c] && _stateMap[_completion()[r][c]]) {
+          // A lost grid shows an answer in each cell left empty, in grey, so
+          // the answers sit next to the clues they answer.
+          const state = _stateMap[_completion()[r][c]];
+          cell.classList.add('revealed');
+          cell.setAttribute('aria-label', `${state.names[lang]} (${rowLabels[r]} × ${colLabels[c]}), ${I18n.t('answer_shown')}`);
+          const ab = document.createElement('span'); ab.className = 'cell-abbr'; ab.textContent = state.id;
+          const nm = document.createElement('span'); nm.className = 'cell-name'; nm.textContent = state.names[lang];
+          cell.append(ab, nm);
         } else {
           cell.classList.add('empty');
           cell.setAttribute('aria-label', (I18n.t('cell_empty_label') || 'Empty cell, {row} × {col}. Press Enter to pick a state.')
@@ -538,64 +647,77 @@ const Game = (() => {
       const row = Math.floor(i/3), col = i%3;
       return s && !(row === r && col === c);
     }));
+    const triedIds = new Set(_tried[r + ',' + c] || []);
 
-    const MIN_QUERY_LEN = 3;
+    // Accents, hyphens, dots and repeated spaces fold away on both sides, so
+    // "Nouveau Mexique" finds Nouveau-Mexique and "West  Virginia" finds
+    // West Virginia. French and Spanish players often type the English name
+    // (New Hampshire, not Nouveau-Hampshire), so that matches too.
+    const fold = n => n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
+      .replace(/[-‐‑'’.]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const SMALL = new Set(['du', 'de', 'del', 'la', 'le', 'of']);
+
+    // The list is the fifty states, never the answers of the cell, so it can
+    // open on the first letter: names that start with what is typed, then
+    // names holding a word that does, then (three letters or more) names that
+    // contain it. Two letters also find a postal code. Until 7 December 2026
+    // nothing showed before the third letter, which is most of Utah or Iowa.
+    function rank(s, q, code) {
+      if (code && s.id === code) return 0;
+      let best = 9;
+      for (const n of [fold(s.names[lang]), fold(s.names.en)]) {
+        if (n.startsWith(q)) best = Math.min(best, 1);
+        else if (n.split(' ').some(w => !SMALL.has(w) && w.startsWith(q))) best = Math.min(best, 2);
+        else if (q.length >= 3 && n.includes(q)) best = Math.min(best, 3);
+      }
+      return best;
+    }
 
     function renderDropdown(query) {
       dropdown.innerHTML = '';
       activeIdx = -1;
       newInput.removeAttribute('aria-activedescendant');
-      const trimmed = query.trim();
-      newInput.setAttribute('aria-expanded', trimmed ? 'true' : 'false');
-      if (!trimmed) { dropdown.style.display = 'none'; return; }
+      const q = fold(query);
+      newInput.setAttribute('aria-expanded', q ? 'true' : 'false');
+      if (!q) { dropdown.style.display = 'none'; _fitPanelToKeyboard(); return; }
 
-      // Anti-spoiler: require at least MIN_QUERY_LEN chars before revealing
-      // states. NAME ONLY, state abbreviations are never matched, otherwise
-      // typing "CA" would instantly reveal California which kills the game.
-      if (trimmed.length < MIN_QUERY_LEN) {
-        const need = MIN_QUERY_LEN - trimmed.length;
-        dropdown.innerHTML = `<li class="sp-hint">${I18n.t('min_chars_hint').replace('{n}', need)}</li>`;
-        dropdown.style.display = 'block';
-        return;
-      }
-
-      // Accents, hyphens, dots and repeated spaces fold away on both sides, so
-      // "Nouveau Mexique" finds Nouveau-Mexique and "West  Virginia" finds
-      // West Virginia. French and Spanish players often type the English name
-      // (New Hampshire, not Nouveau-Hampshire), so that matches too.
-      const fold = n => n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
-        .replace(/[-‐‑'’.]+/g, ' ').replace(/\s+/g, ' ').trim();
-      const q = fold(trimmed);
-      const matches = _states.filter(s => {
-        return fold(s.names[lang]).includes(q) || fold(s.names.en).includes(q);
-      }).sort((a, b) => {
-        const na = fold(a.names[lang]);
-        const nb = fold(b.names[lang]);
-        const aStart = na.startsWith(q) ? 0 : 1;
-        const bStart = nb.startsWith(q) ? 0 : 1;
-        return aStart - bStart || na.localeCompare(nb);
-      }).slice(0, 8);
+      const code = /^[a-z]{2}$/i.test(query.trim()) ? query.trim().toUpperCase() : '';
+      const matches = _states.map(s => ({ s, k: rank(s, q, code) })).filter(x => x.k < 9)
+        .sort((a, b) => a.k - b.k || fold(a.s.names[lang]).localeCompare(fold(b.s.names[lang])))
+        .slice(0, 10).map(x => x.s);
 
       if (matches.length === 0) {
-        dropdown.innerHTML = `<li class="sp-no-result">${I18n.t('no_states_found')}</li>`;
+        const li = document.createElement('li');
+        li.className = 'sp-no-result';
+        li.textContent = I18n.t('no_states_found');
+        dropdown.appendChild(li);
         dropdown.style.display = 'block';
+        _fitPanelToKeyboard();
         return;
       }
 
       matches.forEach(state => {
         const used = usedIds.has(state.id);
+        const tried = !used && triedIds.has(state.id);
         const li = document.createElement('li');
-        li.className = 'sp-item' + (used ? ' sp-used' : '');
+        li.className = 'sp-item' + (used ? ' sp-used' : '') + (tried ? ' sp-used sp-tried' : '');
         li.id = 'sp-opt-' + state.id;
         li.setAttribute('role', 'option');
-        if (used) li.setAttribute('aria-disabled', 'true');
-        li.innerHTML = `<span class="sp-abbr">${state.id}</span><span class="sp-sname">${state.names[lang]}</span>`;
-        if (!used) {
+        if (used || tried) li.setAttribute('aria-disabled', 'true');
+        const ab = document.createElement('span'); ab.className = 'sp-abbr'; ab.textContent = state.id;
+        const nm = document.createElement('span'); nm.className = 'sp-sname'; nm.textContent = state.names[lang];
+        li.append(ab, nm);
+        if (used || tried) {
+          const note = document.createElement('span'); note.className = 'sp-note';
+          note.textContent = I18n.t(used ? 'already_used' : 'already_tried');
+          li.appendChild(note);
+        } else {
           li.addEventListener('mousedown', e => { e.preventDefault(); _selectState(state.id); });
         }
         dropdown.appendChild(li);
       });
       dropdown.style.display = 'block';
+      _fitPanelToKeyboard();
     }
 
     newInput.addEventListener('input', e => renderDropdown(e.target.value));
@@ -614,7 +736,10 @@ const Game = (() => {
         // West Virginia and cost a mistake.
         const items = dropdown.querySelectorAll('.sp-item');
         const first = activeIdx >= 0 ? items[activeIdx] : items[0];
-        if (first && first.classList.contains('sp-used')) _announce(I18n.t('already_used') || 'Already used');
+        if (first && first.classList.contains('sp-used')) {
+          const msg = I18n.t(first.classList.contains('sp-tried') ? 'already_tried' : 'already_used');
+          _announce(msg); _showToast(msg);
+        }
         else if (first) first.dispatchEvent(new MouseEvent('mousedown'));
       }
     });
@@ -658,7 +783,31 @@ const Game = (() => {
 
     _positionSearchPanel();
     panel.classList.add('open');
-    setTimeout(() => newInput.focus(), 80);
+    _fitPanelToKeyboard();
+    // Focus inside the tap itself: iOS only raises the keyboard for a focus
+    // that happens during the gesture, and a timer is no longer part of it.
+    try { newInput.focus({ preventScroll: true }); } catch (e) {}
+    setTimeout(() => { if (document.activeElement !== newInput && panel.classList.contains('open')) newInput.focus(); }, 80);
+  }
+
+  // On a phone the picker is a sheet fixed to the bottom of the layout
+  // viewport. Chrome (since 108) and Safari no longer shrink that viewport
+  // when the keyboard opens, so the sheet sat behind the keys and only the
+  // input was scrolled into view, its list hidden. Lift the sheet by what the
+  // keyboard covers and cap its height to what is left.
+  function _fitPanelToKeyboard() {
+    const panel = document.getElementById('search-panel');
+    const vv = window.visualViewport;
+    if (!panel || !vv) return;
+    if (!panel.classList.contains('open') || !window.matchMedia('(max-width: 579px)').matches) {
+      panel.style.removeProperty('bottom');
+      panel.style.removeProperty('--sp-maxh');
+      return;
+    }
+    const layoutH = document.documentElement.clientHeight || window.innerHeight || 0;
+    const covered = Math.max(0, Math.round(layoutH - vv.height - vv.offsetTop));
+    panel.style.bottom = covered + 'px';
+    panel.style.setProperty('--sp-maxh', Math.max(180, Math.round(vv.height - 8)) + 'px');
   }
 
   function _hintFor(r, c) {
@@ -763,7 +912,21 @@ const Game = (() => {
   }
 
   function _closeSearch() {
-    document.getElementById('search-panel').classList.remove('open');
+    const panel = document.getElementById('search-panel');
+    panel.classList.remove('open');
+    panel.style.removeProperty('bottom');
+  }
+
+  // A tap outside the picker, or Escape from outside it: close it and let go
+  // of the cell, which used to stay highlighted with nothing open.
+  function closePicker() {
+    const panel = document.getElementById('search-panel');
+    if (!panel || !panel.classList.contains('open')) return;
+    const sel = _selectedCell;
+    _closeSearch();
+    _selectedCell = null;
+    if (_puzzle) _renderCells();
+    if (sel) _focusCell(sel.r, sel.c);
   }
 
   // Keyboard players land back on the cell they were editing, not on <body>,
@@ -876,7 +1039,17 @@ const Game = (() => {
     if (alreadyUsed) {
       _announce(I18n.t('state_already_used') || `${stateId} is already on the board, pick a different state.`);
     } else {
-      _announce(I18n.t('wrong_state') || 'Wrong state, try again');
+      // Say which clue the state misses: a mistake that teaches something,
+      // and the same state is then marked in this cell's list.
+      const key = r + ',' + c;
+      if (!(_tried[key] || []).includes(stateId)) _tried[key] = (_tried[key] || []).concat(stateId);
+      const missed = _missedClues(r, c, stateId);
+      const st = _stateMap[stateId];
+      const msg = missed.length
+        ? I18n.t('wrong_because').replace('{state}', st ? st.names[I18n.getLang()] : stateId).replace('{clue}', missed.join(' / '))
+        : (I18n.t('wrong_state') || 'Wrong state, try again');
+      _announce(msg);
+      _showToast(msg, 3600);
     }
 
     const cell = document.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`);
@@ -913,6 +1086,7 @@ const Game = (() => {
 
 
   function _triggerGameOver() {
+    _clockRun(false);
     _gameOver = true;
     _renderCells();   // the cells drop their 'Enter to pick' state and tab stop
     _syncGiveUp();
@@ -930,26 +1104,256 @@ const Game = (() => {
     if (el) el.style.display = 'flex';
     const h = el && el.querySelector('h3');
     if (h) h.textContent = I18n.t(_gaveUp ? 'gave_up' : 'game_over');
-    const solEl = document.getElementById('gameover-solution');
-    if (solEl) {
-      solEl.innerHTML = '';
-      for (let r = 0; r < 3; r++) {
-        for (let c = 0; c < 3; c++) {
-          const sid = _puzzle.solution[r][c];
-          const validIds = (_puzzle.cells && _puzzle.cells[r] && _puzzle.cells[r][c]) || [sid];
-          const div = document.createElement('div');
-          div.className = 'gos-cell';
-          // List EVERY state that satisfied row + col, highlight the unique solution
-          const optsHtml = validIds.map(id =>
-            `<span class="gos-opt${id === sid ? ' gos-opt-pick' : ''}">${id}</span>`
-          ).join('');
-          div.innerHTML = `<div class="gos-opts">${optsHtml}</div>`;
-          solEl.appendChild(div);
+    const sub = el && el.querySelector('.banner-sub');
+    if (sub) sub.remove();   // the countdown says it better
+    _renderCells();          // the answers go into the empty cells
+    _renderAnswers();
+    _renderInlineShareRow('gameover');
+    _renderNext('gameover');
+    _injectResultEmailCTA('gameover');
+    _loadPicks();
+  }
+
+  // A full grid for the end of a lost game: what the player placed, and for
+  // each empty cell a state that fits it and is used nowhere else (the stored
+  // solution when it is free).
+  function _completion() {
+    if (_completed) return _completed;
+    const g = _grid.map((row, r) => row.map((s, c) => (s && _isValidForCell(r, c, s)) ? s : null));
+    const used = new Set(g.flat().filter(Boolean));
+    const order = (r, c) => {
+      const opts = (_puzzle.cells && _puzzle.cells[r] && _puzzle.cells[r][c]) || [];
+      const sol = _puzzle.solution[r][c];
+      return [sol, ...opts].filter((id, i, a) => a.indexOf(id) === i);
+    };
+    const bt = idx => {
+      if (idx === 9) return true;
+      const r = Math.floor(idx / 3), c = idx % 3;
+      if (g[r][c]) return bt(idx + 1);
+      for (const id of order(r, c)) {
+        if (used.has(id)) continue;
+        used.add(id); g[r][c] = id;
+        if (bt(idx + 1)) return true;
+        used.delete(id); g[r][c] = null;
+      }
+      return false;
+    };
+    if (!bt(0)) {
+      // What is placed cannot be completed: show the stored solution in the
+      // empty cells anyway, it answers their clues.
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) if (!g[r][c]) g[r][c] = _puzzle.solution[r][c];
+    }
+    _completed = g;
+    return g;
+  }
+
+  // Every state each cell accepted, shown when the game is over (won or
+  // lost), with the share of players who chose it once enough have finished.
+  function _renderAnswers() {
+    const which = _solved ? 'solved' : 'gameover';
+    const banner = document.getElementById(which + '-banner');
+    if (!banner || !_puzzle) return;
+    let host = banner.querySelector('.ans');
+    if (!host) {
+      host = document.createElement('div');
+      host.className = 'ans';
+      const old = document.getElementById('gameover-solution');
+      if (which === 'gameover' && old) old.replaceWith(host);
+      else banner.insertBefore(host, banner.querySelector('.share-row'));
+    }
+    host.textContent = '';
+    const lang = I18n.getLang();
+    const show = _picksUsable();
+    const head = document.createElement('p');
+    head.className = 'ans-head';
+    const hb = document.createElement('b');
+    hb.textContent = I18n.t('answers_head');
+    head.appendChild(hb);
+    if (show) head.appendChild(document.createTextNode(' ' + I18n.t('answers_share').replace('{n}', _picks.players)));
+    else if (_picks) head.appendChild(document.createTextNode(' ' + I18n.t('answers_wait').replace('{n}', MIN_PLAYERS)));
+    host.appendChild(head);
+
+    const grid = document.createElement('div');
+    grid.className = 'ans-grid';
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+      const opts = ((_puzzle.cells && _puzzle.cells[r] && _puzzle.cells[r][c]) || [_puzzle.solution[r][c]]).slice();
+      const mine = _grid[r][c] && _isValidForCell(r, c, _grid[r][c]) ? _grid[r][c] : null;
+      const pct = show ? _cellShares(r, c) : null;
+      opts.sort((x, y) => (pct ? (pct[y] || 0) - (pct[x] || 0) : (y === mine) - (x === mine)) || x.localeCompare(y));
+      const cell = document.createElement('div');
+      cell.className = 'ans-cell';
+      const said = [];
+      opts.forEach(id => {
+        const st = _stateMap[id];
+        const chip = document.createElement('span');
+        chip.className = 'ans-opt' + (id === mine ? ' mine' : '');
+        chip.title = st ? st.names[lang] : id;
+        const ab = document.createElement('b'); ab.textContent = id; chip.appendChild(ab);
+        let line = st ? st.names[lang] : id;
+        if (pct) {
+          const i = document.createElement('i'); i.textContent = (pct[id] || 0) + '%'; chip.appendChild(i);
+          line += ' ' + (pct[id] || 0) + '%';
         }
+        if (id === mine) line += ' (' + I18n.t('your_answer') + ')';
+        said.push(line);
+        cell.appendChild(chip);
+      });
+      cell.setAttribute('role', 'img');
+      cell.setAttribute('aria-label', `${I18n.constraint(_puzzle.rows[r])} × ${I18n.constraint(_puzzle.cols[c])}: ${said.join(', ')}`);
+      grid.appendChild(cell);
+    }
+    host.appendChild(grid);
+
+    const score = _rarityScore();
+    if (score != null) {
+      const p = document.createElement('p');
+      p.className = 'ans-score';
+      p.append(I18n.t('rarity_score') + ' ');
+      const b = document.createElement('b'); b.textContent = score; p.appendChild(b);
+      const sm = document.createElement('small'); sm.textContent = I18n.t('rarity_note'); p.appendChild(sm);
+      host.appendChild(p);
+    }
+  }
+
+  // The counts are worth showing once a few players have finished the grid.
+  function _picksUsable() {
+    return !!(_picks && _picks.players >= MIN_PLAYERS);
+  }
+
+  // For one cell: state -> share (0 to 100) of the players who filled it.
+  function _cellShares(r, c) {
+    const counts = (_picks && _picks.cells[r * 3 + c]) || {};
+    const opts = (_puzzle.cells && _puzzle.cells[r] && _puzzle.cells[r][c]) || [];
+    let total = 0;
+    opts.forEach(id => { total += counts[id] || 0; });
+    const out = {};
+    opts.forEach(id => { out[id] = total ? Math.round(100 * (counts[id] || 0) / total) : 0; });
+    return out;
+  }
+
+  // Sum, over the nine cells of a solved grid, of the share of players who
+  // chose the same state: 900 when everyone agrees, lower when answers are rare.
+  function _rarityScore() {
+    if (!_solved || !_picksUsable()) return null;
+    let sum = 0;
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+      const id = _grid[r][c];
+      if (!id) return null;
+      sum += _cellShares(r, c)[id] || 0;
+    }
+    return sum;
+  }
+
+  // Grids from 27 October 2026 only: before it most cells accepted one state.
+  function _picksEligible() {
+    return !!(_puzzle && !_puzzle._preview && _puzzle.cells && Puzzle._v3 && _dateStr >= Puzzle._v3.from);
+  }
+
+  // Sends this device's valid picks once per grid (counts only, nothing that
+  // identifies it), or just reads the counts when they were already sent.
+  async function _loadPicks() {
+    if (_picksAsked || !_picksEligible() || typeof fetch !== 'function') return;
+    _picksAsked = true;
+    const KEY = CONFIG.STORAGE_KEY + '_picks_sent';
+    let sent = [];
+    try { sent = JSON.parse(localStorage.getItem(KEY) || '[]'); if (!Array.isArray(sent)) sent = []; } catch (e) { sent = []; }
+    const mine = _grid.flat().map((s, i) => (s && _isValidForCell(Math.floor(i / 3), i % 3, s)) ? s : null);
+    const isAdmin = typeof Admin !== 'undefined' && Admin.isAuthenticated();
+    try {
+      let res;
+      if (!isAdmin && !sent.includes(_dateStr) && mine.some(Boolean)) {
+        // Marked before the request leaves, so a lost answer is never counted twice.
+        sent.push(_dateStr);
+        try { localStorage.setItem(KEY, JSON.stringify(sent.slice(-400))); } catch (e) {}
+        res = await fetch('/api/picks', { method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ date: _dateStr, picks: mine }) });
+      } else {
+        res = await fetch('/api/picks?date=' + encodeURIComponent(_dateStr));
+      }
+      if (!res || !res.ok) return;
+      const j = await res.json();
+      if (!j || !Array.isArray(j.cells) || j.cells.length !== 9 || !Number.isInteger(j.players)) return;
+      // Only whole counts of states this grid accepts are kept.
+      const cells = j.cells.map((o, i) => {
+        const out = {};
+        const opts = _puzzle.cells[Math.floor(i / 3)][i % 3];
+        if (o && typeof o === 'object') opts.forEach(id => { if (Number.isInteger(o[id]) && o[id] > 0) out[id] = o[id]; });
+        return out;
+      });
+      _picks = { players: Math.max(0, j.players), cells };
+      _renderAnswers();
+    } catch (e) { /* the answers stay, without shares */ }
+  }
+
+  // What to do next, under the result: the time left before the next grid,
+  // and a grid to play now. 91% of visits to the homepage ended there.
+  let _nextTimer = null;
+  function _renderNext(which) {
+    const banner = document.getElementById(which + '-banner');
+    if (!banner) return;
+    let row = banner.querySelector('.next-row');
+    if (!row) {
+      row = document.createElement('div');
+      row.className = 'next-row';
+      const after = banner.querySelector('.share-row');
+      if (after && after.nextSibling) banner.insertBefore(row, after.nextSibling); else banner.appendChild(row);
+    }
+    row.textContent = '';
+    const lang = I18n.getLang();
+    const home = { fr: '/fr/', es: '/es/' }[lang] || '/';
+    const today = Puzzle.getTodayStr();
+    const done = ds => {
+      try { const p = JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY + '_progress_' + ds) || 'null'); return !!(p && (p.solved || p.gameOver)); } catch (e) { return false; }
+    };
+    const link = (href, text, cls) => {
+      const a = document.createElement('a');
+      a.href = href; a.className = 'next-btn' + (cls ? ' ' + cls : ''); a.textContent = text;
+      return a;
+    };
+
+    if (_dateStr === today) {
+      const p = document.createElement('p');
+      p.className = 'next-count';
+      p.append(I18n.t('next_grid_in') + ' ');
+      const b = document.createElement('b');
+      p.appendChild(b);
+      row.appendChild(p);
+      const tick = () => {
+        const now = new Date();
+        if (Puzzle.getTodayStr() !== today) {
+          clearInterval(_nextTimer);
+          p.textContent = '';
+          p.appendChild(link(home, I18n.t('next_grid_ready'), 'primary'));
+          return;
+        }
+        const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+        const sec = Math.max(0, Math.round((end - now) / 1000));
+        const pad = n => String(n).padStart(2, '0');
+        b.textContent = `${pad(Math.floor(sec / 3600))}:${pad(Math.floor(sec / 60) % 60)}:${pad(sec % 60)}`;
+      };
+      clearInterval(_nextTimer);
+      tick();
+      _nextTimer = setInterval(tick, 1000);
+    }
+
+    const links = document.createElement('div');
+    links.className = 'next-links';
+    if (_dateStr !== today && !done(today)) links.appendChild(link(home, I18n.t('play_today'), 'primary'));
+    // The most recent grid before this one that is not finished, 60 days back at most.
+    let d = _dateStr;
+    for (let i = 0; i < 60; i++) {
+      d = _dayBefore(d);
+      if (d < FIRST_GRID) break;
+      if (!done(d)) {
+        const dt = new Date(d + 'T00:00:00');
+        const locale = lang === 'fr' ? 'fr-FR' : lang === 'es' ? 'es-ES' : 'en-US';
+        const label = dt.toLocaleDateString(locale, { weekday: 'long', month: 'long', day: 'numeric' });
+        links.appendChild(link(home + '?date=' + d, I18n.t('play_earlier').replace('{date}', label), links.firstChild ? '' : 'primary'));
+        break;
       }
     }
-    _renderInlineShareRow('gameover');
-    _injectResultEmailCTA('gameover');
+    links.appendChild(link(home + 'archive/', I18n.t('archive')));
+    row.appendChild(links);
   }
 
   // Win 
@@ -966,10 +1370,11 @@ const Game = (() => {
     if (uniq.size !== 9) return; // duplicate state somewhere
     const allValid = _grid.every((row, r) => row.every((s, c) => _isValidForCell(r, c, s)));
     if (!allValid) return;
+    const elapsed = _elapsedSec();
+    _clockRun(false);
     _solved = true;
     _syncGiveUp();
-    _announce(`${I18n.t('solved')} ${I18n.t('solved_msg')}`);
-    const elapsed = Math.floor((Date.now() - _startTime) / 1000);
+    _announce(`${I18n.t('solved')} ${I18n.t(_isToday() ? 'solved_msg' : 'solved_msg_archive')}`);
     _solveTime = elapsed;
     _saveProgress();
     _updateStats(elapsed);
@@ -986,8 +1391,11 @@ const Game = (() => {
     if (el) el.style.display = 'flex';
     _renderResultEmojiGrid();
     _renderResultStats();
+    _renderAnswers();
     _renderInlineShareRow('solved');
+    _renderNext('solved');
     _injectResultEmailCTA();
+    _loadPicks();
     _fireConfetti();
     if (typeof Ads !== 'undefined' && Ads.refresh) Ads.refresh();
 
@@ -1056,7 +1464,7 @@ const Game = (() => {
     const host = document.getElementById('result-stats-solved');
     if (!host) return;
     const stats = _getStats();
-    const elapsed = _solveTime != null ? _solveTime : Math.floor((Date.now() - _startTime) / 1000);
+    const elapsed = _solveTime != null ? _solveTime : _elapsedSec();
     const lang = I18n.getLang();
     const L = {
       en: { time: 'time',  streak: 'streak', err: 'mistakes' },
@@ -1206,21 +1614,32 @@ const Game = (() => {
     return u.toString();
   }
 
+  function _locale() { const l = I18n.getLang(); return l === 'fr' ? 'fr-FR' : l === 'es' ? 'es-ES' : 'en-US'; }
+
+  // "Dec 7", "7 déc.", "7 dic": the old 07/12 read as July 12 in the United
+  // States, where most players are.
+  function _shortDate() {
+    return new Date(_dateStr + 'T00:00:00').toLocaleDateString(_locale(), { month: 'short', day: 'numeric' });
+  }
+
   function getShareBody() {
-    const d = new Date(_dateStr + 'T00:00:00');
-    const ds = `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`;
     let grid = '';
+    let right = 0;
     for (let r = 0; r < 3; r++) {
       for (let c = 0; c < 3; c++) {
         const s = _grid[r][c];
-        grid += (s && _isValidForCell(r, c, s)) ? '🟩' : s ? '🟥' : '⬜';
+        const ok = s && _isValidForCell(r, c, s);
+        if (ok) right++;
+        grid += ok ? '🟩' : s ? '🟥' : '⬜';
       }
       grid += '\n';
     }
     const gold = (_goldenFound && _puzzle.goldenState) ? ' 🌟' : '';
-    const tally = _gameOver && !_solved ? ` ❌ ${_errors}/${MAX_ERRORS}` : '';
+    const tally = (_solved || _gameOver) && _errors ? ` ❌ ${_errors}/${MAX_ERRORS}` : '';
     const hint = _hint ? ' 💡' : '';
-    return `Statedoku 🗺️ ${ds}${gold}${hint}${tally}\n${grid.trim()}`;
+    const score = _rarityScore();
+    const rare = score != null ? `\n${I18n.t('rarity_score')} ${score}` : '';
+    return `Statedoku 🗺️ ${_shortDate()} · ${right}/9${tally}${hint}${gold}\n${grid.trim()}${rare}`;
   }
   // Backwards-compat: full share text (body + URL)
   function getShareText() { return `${getShareBody()}\n${_shareUrl('text')}`; }
@@ -1235,18 +1654,10 @@ const Game = (() => {
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext('2d');
 
-    // Background gradient (navy → darker navy)
-    const grad = ctx.createLinearGradient(0, 0, W, H);
-    grad.addColorStop(0, '#0F2147');
-    grad.addColorStop(1, '#081530');
-    ctx.fillStyle = grad;
+    // Flat navy with a gold bar on the left edge, as the site: no gradient.
+    ctx.fillStyle = '#0F2147';
     ctx.fillRect(0, 0, W, H);
-
-    // Gold accent bar (left edge)
-    const goldGrad = ctx.createLinearGradient(0, 0, 0, H);
-    goldGrad.addColorStop(0, '#F59E0B');
-    goldGrad.addColorStop(1, '#FCD34D');
-    ctx.fillStyle = goldGrad;
+    ctx.fillStyle = '#F59E0B';
     ctx.fillRect(0, 0, 10, H);
 
     // Brand row at top
@@ -1256,11 +1667,11 @@ const Game = (() => {
     ctx.fillText('Statedoku', 50, 50);
     ctx.font = '500 28px Inter, system-ui, sans-serif';
     ctx.fillStyle = '#94A3B8';
-    ctx.fillText('🇺🇸 Daily US states puzzle', 50, 100);
+    ctx.fillText(I18n.t('tagline'), 50, 100);
 
     // Date + golden chip
     const d = new Date(_dateStr + 'T00:00:00');
-    const dateStr = `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+    const dateStr = d.toLocaleDateString(_locale(), { year: 'numeric', month: 'long', day: 'numeric' });
     ctx.fillStyle = '#FFFFFF';
     ctx.font = '700 24px Inter, system-ui, sans-serif';
     ctx.fillText(dateStr, 50, 150);
@@ -1269,10 +1680,10 @@ const Game = (() => {
     const stats = _getStats();
     const lang = (typeof I18n !== 'undefined' && I18n.getLang && I18n.getLang()) || 'en';
     const IMG = {
-      en: { won: 'Solved!', lost: 'Game over', streak: 'streak', tried: 'Tried for' },
-      fr: { won: 'Réussi !', lost: 'Perdu', streak: 'série', tried: 'Essayé pendant' },
-      es: { won: '¡Resuelto!', lost: 'Fin del juego', streak: 'racha', tried: 'Intentado durante' },
-    }[lang] || { won: 'Solved!', lost: 'Game over', streak: 'streak', tried: 'Tried for' };
+      en: { won: 'Solved!', lost: 'Not this time', streak: 'streak', time: 'time', err: 'mistakes' },
+      fr: { won: 'Réussi !', lost: 'Pas cette fois', streak: 'série', time: 'temps', err: 'erreurs' },
+      es: { won: '¡Resuelto!', lost: 'Esta vez no', streak: 'racha', time: 'tiempo', err: 'errores' },
+    }[lang] || { won: 'Solved!', lost: 'Not this time', streak: 'streak', time: 'time', err: 'mistakes' };
     const elapsed = _solveTime || 0;
     const time = _fmtTime(elapsed);
     const streak = _isToday() ? (stats.streak || 1) : 0;
@@ -1285,11 +1696,13 @@ const Game = (() => {
 
     ctx.fillStyle = '#94A3B8';
     ctx.font = '600 22px Inter, system-ui, sans-serif';
-    if (won) {
-      ctx.fillText(`⏱ ${time}   ·   🔥 ${IMG.streak} ${streak}   ·   ❌ ${errCount}/${MAX_ERRORS}`, 50, 275);
-    } else {
-      ctx.fillText(`${IMG.tried} ${time}   ·   ❌ ${errCount}/${MAX_ERRORS}`, 50, 275);
-    }
+    const right = _grid.flat().filter((s, i) => s && _isValidForCell(Math.floor(i / 3), i % 3, s)).length;
+    const score = _rarityScore();
+    const bits = won
+      ? [`${IMG.time} ${time}`, `${IMG.err} ${errCount}/${MAX_ERRORS}`].concat(streak > 1 ? [`${IMG.streak} ${streak}`] : [])
+      : [`${right}/9`, `${IMG.err} ${errCount}/${MAX_ERRORS}`];
+    if (score != null) bits.push(`${I18n.t('rarity_score')} ${score}`);
+    ctx.fillText(bits.join('   ·   '), 50, 275);
 
     // Result grid 3×3 (centered horizontally)
     const cellSize = 140, cellGap = 16;
@@ -1368,12 +1781,12 @@ const Game = (() => {
     {
       id: 'reddit', label: 'Reddit', color: '#FF4500',
       icon: '<path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/>',
-      url: (body) => `https://reddit.com/submit?title=${encodeURIComponent("Today's Statedoku")}&url=${encodeURIComponent(_shareUrl('reddit'))}&text=${encodeURIComponent(body)}`,
+      url: (body) => `https://reddit.com/submit?title=${encodeURIComponent('Statedoku ' + _shortDate())}&url=${encodeURIComponent(_shareUrl('reddit'))}&text=${encodeURIComponent(body)}`,
     },
     {
       id: 'email', label: 'Email', color: '#525252',
       icon: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="22,6 12,13 2,6"/>',
-      url: (body) => `mailto:?subject=${encodeURIComponent("I just played today's Statedoku!")}&body=${encodeURIComponent(body + '\n\nPlay today: ' + _shareUrl('email'))}`,
+      url: (body) => `mailto:?subject=${encodeURIComponent('Statedoku ' + _shortDate())}&body=${encodeURIComponent(body + '\n\n' + _shareUrl('email'))}`,
     },
     {
       id: 'sms', label: 'SMS', color: '#34D399',
@@ -1398,7 +1811,7 @@ const Game = (() => {
       <div class="share-content">
         <div class="share-head">
           <h3>${I18n.t('share_result') || 'Share your result'}</h3>
-          <button class="share-close" type="button" aria-label="Close">✕</button>
+          <button class="share-close" type="button" aria-label="${I18n.t('close')}">✕</button>
         </div>
         <pre class="share-preview" id="share-preview"></pre>
         <div class="share-grid">
@@ -1411,7 +1824,7 @@ const Game = (() => {
           ${navigator.share ? `
             <button class="share-btn share-btn-native" data-share="native" type="button" style="--brand:#F59E0B">
               <span class="share-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span>
-              <span class="share-label">More…</span>
+              <span class="share-label">${I18n.t('share_more_label')}</span>
             </button>` : ''}
         </div>
       </div>
@@ -1459,12 +1872,13 @@ const Game = (() => {
 
   async function share() { _openShareSheet(); }
 
-  function _showToast(msg) {
+  function _showToast(msg, ms) {
     const t = document.getElementById('toast');
     if (!t) return;
     t.textContent = msg;
     t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2200);
+    clearTimeout(_showToast._t);
+    _showToast._t = setTimeout(() => t.classList.remove('show'), ms || 2200);
   }
 
   // Stats 
@@ -1546,6 +1960,94 @@ const Game = (() => {
       streakEl.className = 'stat-value ' + tier;
     }
     set('stat-best-time', s.bestTime ? _fmt(s.bestTime) : '-');
+    _renderStatsMore(s);
+  }
+
+  // Under the four numbers: the best streak, how many mistakes the won grids
+  // took, and the last fourteen days, each one a link to its grid. All of it
+  // is read from what this browser already keeps (one saved game per date).
+  function _renderStatsMore(s) {
+    const modal = document.getElementById('stats-modal');
+    const gridEl = modal && modal.querySelector('.stats-grid');
+    if (!gridEl) return;
+    let box = document.getElementById('stats-more');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'stats-more';
+      box.className = 'stats-more';
+      gridEl.insertAdjacentElement('afterend', box);
+    }
+    box.textContent = '';
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+    const prefix = CONFIG.STORAGE_KEY + '_progress_';
+    const byDate = {};
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k || !k.startsWith(prefix)) continue;
+        const ds = k.slice(prefix.length);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(ds) || ds < FIRST_GRID) continue;
+        try { const p = JSON.parse(localStorage.getItem(k)); if (p && typeof p === 'object') byDate[ds] = p; } catch (e) {}
+      }
+    } catch (e) {}
+
+    const wins = [0, 0, 0, 0, 0];
+    let lost = 0;
+    Object.keys(byDate).forEach(ds => {
+      const p = byDate[ds];
+      if (p.solved) wins[Math.max(0, Math.min(MAX_ERRORS - 1, p.errors || 0))]++;
+      else if (p.gameOver) lost++;
+    });
+
+    const best = el('p', 'sm-best');
+    best.append(I18n.t('stats_best_streak') + ' ');
+    best.appendChild(el('b', null, String(s.maxStreak || 0)));
+    box.appendChild(best);
+
+    if (wins.some(Boolean) || lost) {
+      box.appendChild(el('h4', 'sm-title', I18n.t('stats_dist_title')));
+      const max = Math.max(1, lost, ...wins);
+      const list = el('div', 'sm-bars');
+      list.setAttribute('role', 'list');
+      const bar = (label, n, cls) => {
+        const row = el('div', 'sm-bar' + (cls ? ' ' + cls : ''));
+        row.setAttribute('role', 'listitem');
+        row.appendChild(el('span', 'sm-k', label));
+        const track = el('span', 'sm-track');
+        const fill = el('span', 'sm-fill');
+        fill.style.width = Math.round(100 * n / max) + '%';
+        track.appendChild(fill);
+        row.appendChild(track);
+        row.appendChild(el('span', 'sm-n', String(n)));
+        list.appendChild(row);
+      };
+      wins.forEach((n, i) => bar(String(i), n));
+      bar(I18n.t('stats_lost'), lost, 'lost');
+      box.appendChild(list);
+    }
+
+    box.appendChild(el('h4', 'sm-title', I18n.t('stats_last_days')));
+    const days = el('div', 'sm-days');
+    const home = { fr: '/fr/', es: '/es/' }[I18n.getLang()] || '/';
+    const today = Puzzle.getTodayStr();
+    const dates = [];
+    let d = today;
+    for (let i = 0; i < 14 && d >= FIRST_GRID; i++) { dates.unshift(d); d = _dayBefore(d); }
+    dates.forEach(ds => {
+      const p = byDate[ds];
+      const st = !p ? 'empty' : p.solved ? 'solved' : p.gameOver ? 'lost' : 'progress';
+      const a = el('a', 'sm-day sm-' + st + (ds === today ? ' sm-today' : ''), String(Number(ds.slice(8))));
+      a.href = ds === today ? home : home + '?date=' + ds;
+      const long = new Date(ds + 'T00:00:00').toLocaleDateString(_locale(), { weekday: 'long', month: 'long', day: 'numeric' });
+      a.setAttribute('aria-label', `${long}, ${I18n.t('st_' + st)}`);
+      a.title = `${long}, ${I18n.t('st_' + st)}`;
+      days.appendChild(a);
+    });
+    box.appendChild(days);
+    const arch = el('a', 'sm-archive', I18n.t('stats_all_days'));
+    arch.href = home + 'archive/';
+    box.appendChild(arch);
   }
 
   function _fmt(s) { return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; }
@@ -1553,7 +2055,7 @@ const Game = (() => {
   // Persistence 
   function _saveProgress() {
     localStorage.setItem(CONFIG.STORAGE_KEY+'_progress_'+_dateStr,
-      JSON.stringify({ grid:_grid, solved:_solved, gameOver:_gameOver, gaveUp:_gaveUp, startTime:_startTime, errors:_errors, solveTime:_solveTime, goldenFound:_goldenFound, hint:_hint }));
+      JSON.stringify({ grid:_grid, solved:_solved, gameOver:_gameOver, gaveUp:_gaveUp, startTime:_startTime, errors:_errors, solveTime:_solveTime, goldenFound:_goldenFound, hint:_hint, tried:_tried, activeMs:Math.round(_elapsedMs()) }));
   }
 
   function _loadProgress() {
@@ -1570,6 +2072,13 @@ const Game = (() => {
       _solveTime = d.solveTime || null;
       _goldenFound = !!d.goldenFound;
       _hint = d.hint && Number.isInteger(d.hint.r) && Number.isInteger(d.hint.c) ? d.hint : null;
+      _activeMs = Number.isFinite(d.activeMs) && d.activeMs > 0 ? d.activeMs : 0;
+      _tried = {};
+      if (d.tried && typeof d.tried === 'object') {
+        Object.keys(d.tried).forEach(k => {
+          if (/^[0-2],[0-2]$/.test(k) && Array.isArray(d.tried[k])) _tried[k] = d.tried[k].filter(id => typeof id === 'string' && _stateMap[id]);
+        });
+      }
 
       // Defensive: detect corrupt progress (states visible but game not won/lost)
       // This can happen after a dev panel "Solve" run, or a stale wrong-flash save.
@@ -1675,6 +2184,9 @@ const Game = (() => {
     const name = state ? state.names[I18n.getLang()] : stateId;
     // Reuse the announcer for a11y
     _announce((I18n.t('golden_found') || 'Golden State found: {state}').replace('{state}', name));
+    // The homepages stay plain (25 October 2026): no gold card with a star,
+    // which also sat on the picker's input for four seconds.
+    if (document.body.classList.contains('home')) return;
     // Visual toast
     let toast = document.getElementById('golden-toast');
     if (!toast) {
@@ -1696,7 +2208,7 @@ const Game = (() => {
     if (navigator.vibrate) { try { navigator.vibrate([20, 30, 20]); } catch {} }
   }
 
-  return { init, share, showStats, showHowToPlay, giveUp, rerender, _toggleReminder,
+  return { init, share, showStats, showHowToPlay, giveUp, rerender, closePicker, _toggleReminder,
            _dev: { getPuzzle:_devGetPuzzle, getGrid:_devGetGrid, solve:_devSolve, revealRow:_devRevealRow, resetCurrent:_devResetCurrent } };
 })();
 
@@ -2008,10 +2520,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   DevPanel.check();
 
   // Close search panel on overlay click or Escape
-  document.getElementById('sp-overlay')?.addEventListener('click', () => {
-    document.getElementById('search-panel').classList.remove('open');
-    // don't deselect, let user click elsewhere
-  });
+  document.getElementById('sp-overlay')?.addEventListener('click', () => Game.closePicker());
 
   // Close modals
   document.querySelectorAll('.modal-close, .modal-overlay').forEach(el =>
@@ -2048,7 +2557,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const open = document.querySelectorAll('.modal.open');
     if (open.length) { open.forEach(m => m.classList.remove('open')); return; }
     const panel = document.getElementById('search-panel');
-    if (panel && panel.classList.contains('open') && !e.target.closest('#search-panel')) panel.classList.remove('open');
+    if (panel && panel.classList.contains('open') && !e.target.closest('#search-panel')) Game.closePicker();
   });
 
   // Lang switcher

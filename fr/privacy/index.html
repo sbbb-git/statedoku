@@ -57,7 +57,7 @@
   <article class="legal-page">
 
     <h1>Politique de confidentialité</h1>
-    <p class="legal-meta">Dernière mise à jour : 22 novembre 2026</p>
+    <p class="legal-meta">Dernière mise à jour : 7 décembre 2026</p>
 
     <p>Cette politique de confidentialité explique comment <strong>Statedoku</strong> (« nous », « le site ») traite vos informations lorsque vous visitez <a href="https://statedoku.com/">statedoku.com</a>. Statedoku est édité par Sacha Bitoun, développeur indépendant basé à Paris. Le site est un puzzle quotidien gratuit dans le navigateur pour apprendre la géographie des États-Unis, aucun compte n'est nécessaire pour jouer.</p>
 
@@ -73,8 +73,9 @@
       <li>De petits choix d'interface, par exemple si vous avez déjà vu les règles</li>
       <li>Votre choix sur les cookies (accepté ou refusé) et sa date, gardé six mois</li>
       <li>Un identifiant aléatoire pour chaque note que vous laissez, afin qu'un changement d'étoiles modifie la même note (voir 1.5)</li>
+      <li>Les dates des grilles dont les réponses ont déjà été comptées, pour qu'aucune ne soit comptée deux fois (voir 1.4), et les États déjà refusés dans une case de la grille en cours</li>
     </ul>
-    <p>Le localStorage reste sur votre appareil. Ce qui parvient à notre serveur est décrit en 1.4 et 1.5 : un résultat de partie anonyme avec une tranche de série, et l'identifiant aléatoire d'une note. Vous pouvez l'effacer à tout moment via les paramètres de votre navigateur en supprimant les données du site statedoku.com.</p>
+    <p>Le localStorage reste sur votre appareil. Ce qui parvient à notre serveur est décrit en 1.4 et 1.5 : un résultat de partie anonyme avec une tranche de série, les États placés dans une grille terminée, et l'identifiant aléatoire d'une note. Vous pouvez l'effacer à tout moment via les paramètres de votre navigateur en supprimant les données du site statedoku.com.</p>
 
     <h3>1.2 Cookies et technologies similaires (déposés par les tiers)</h3>
     <p>Google Analytics et Microsoft Clarity déposent des cookies : ils ne se chargent donc qu'après un clic sur <strong>Accepter</strong> dans le bandeau cookies. <strong>Refuser</strong> est proposé de la même façon, et le jeu fonctionne exactement pareil dans les deux cas. Votre choix est conservé six mois ; le lien <strong>Cookies</strong> en bas de chaque page permet de le modifier, et retirer votre consentement supprime leurs cookies. Les cookies, leur finalité et leur durée :</p>
@@ -94,6 +95,7 @@
 
     <h3>1.4 Statistiques de jeu anonymes</h3>
     <p>Quand un puzzle du jour s'affiche, reçoit son premier coup, est gagné ou perdu, ou quand son coup de pouce (bouton Indice) est utilisé, la page envoie un court enregistrement à notre propre serveur pour compter comment le jeu est joué. Il contient le type d'événement et son heure, la date du puzzle, le temps et le nombre d'erreurs, la langue, le pays (deux lettres, fourni par Cloudflare ; l'adresse IP elle-même n'est pas conservée), le type de site d'où vient la visite (par exemple un moteur de recherche, un assistant d'IA, un réseau social, un lien partagé ou une classe) et, en fin de partie, une tranche de série (0, 1, 2 à 3, 4 à 7, 8 à 30, ou 31 jours et plus, ou « archive » pour une grille passée). Ces enregistrements ne portent ni identifiant, ni adresse IP, ni cookie : ils ne permettent pas de remonter jusqu'à vous.</p>
+    <p>Quand une grille datée du 27 octobre 2026 ou d'après se termine, la page envoie aussi, une seule fois par grille, les États que vous y avez placés correctement, afin que le jeu puisse montrer à chaque joueur la part des joueurs qui a choisi chaque État. Notre serveur ajoute un à un compteur pour chacun de ces États et ne conserve rien d'autre de cette requête : ni identifiant, ni adresse IP, ni pays, ni langue, ni heure.</p>
 
     <h3>1.5 Notes et commentaires</h3>
     <p>À la fin d'une partie, vous pouvez lui donner de une à cinq étoiles et, si vous le souhaitez, un commentaire de 600 caractères au plus. Nous conservons les étoiles, le commentaire, la date, la page, la date du puzzle, la victoire ou la défaite, la langue et le pays (deux lettres, fourni par Cloudflare), avec l'identifiant aléatoire créé dans votre navigateur pour qu'un changement de note modifie la même entrée. Aucune adresse IP, adresse email ni nom n'est conservé, et le formulaire n'en demande aucun : merci de ne pas écrire d'information personnelle dans un commentaire. Les commentaires ne sont lus que par l'éditeur et ne sont pas publiés. Pour faire supprimer une note, écrivez à l'adresse de la section 9 en indiquant sa page et sa date.</p>
