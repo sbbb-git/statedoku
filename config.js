@@ -363,7 +363,13 @@ const Site = (() => {
     'linear-gradient(to right,rgba(15,33,71,.22),rgba(15,33,71,0)) 0 0/10px 100% no-repeat scroll,' +
     'linear-gradient(to left,rgba(15,33,71,.22),rgba(15,33,71,0)) 100% 0/10px 100% no-repeat scroll}' +
     'main table.sd-wide:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}' +
-    '@media print{.sd-skip,.sd-toc,.sd-panel,header .sd-btn,.sd-nav,.sd-langs{display:none!important}}';
+    'th .sd-sort{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit}' +
+    'th .sd-sort::after{content:"";flex:0 0 auto;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;opacity:.35}' +
+    'th[aria-sort] .sd-sort::after{opacity:1}' +
+    'th[aria-sort="ascending"] .sd-sort::after{border-top:0;border-bottom:5px solid currentColor}' +
+    'th .sd-sort:hover{text-decoration:underline}' +
+    'th .sd-sort:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}' +
+    '@media print{.sd-skip,.sd-toc,.sd-panel,header .sd-btn,.sd-nav,.sd-langs,th .sd-sort::after{display:none!important}}';
   document.head.appendChild(css);
   if (isReading) document.body.classList.add('sd-reading');
 
@@ -575,6 +581,57 @@ const Site = (() => {
     mark();
     addEventListener('resize', mark);
     addEventListener('load', mark);
+
+    // Reference tables sort on a click of a column heading: the capitals A to
+    // Z, the states by year of admission. Only where the order cannot come
+    // out wrong: a column of numbers, of English dates, or of plain names. A
+    // column mixing words and figures ("7 décembre 1787", "1 (1912)") gets no
+    // button. Tables with merged cells, or that already sort themselves, are
+    // left alone.
+    const num = t => {
+      const m = t.replace(/[\s\u00A0\u202F]/g, '').match(/^[#$\u20AC]?(-?\d[\d.,]*)(%|st|nd|rd|th|e|er|º|ª)?$/i);
+      if (!m) return NaN;
+      let v = m[1];
+      if (L === 'en') v = v.replace(/,/g, '');
+      else if (/,\d{1,2}$/.test(v)) v = v.replace(/\./g, '').replace(',', '.');
+      else v = v.replace(/[.,](?=\d{3}(\D|$))/g, '');
+      return /^-?\d+(\.\d+)?$/.test(v) ? parseFloat(v) : NaN;
+    };
+    const SORT = { en: 'Sort by ', fr: 'Trier par ', es: 'Ordenar por ' }[L];
+    main.querySelectorAll('table').forEach(t => {
+      const head = t.tHead && t.tHead.rows.length === 1 ? t.tHead.rows[0] : null;
+      const body = t.tBodies.length === 1 ? t.tBodies[0] : null;
+      if (!head || !body || body.rows.length < 10 || body.id || t.querySelector('[colspan],[rowspan],th[onclick],th[data-sort],th button,th[role]')) return;
+      if ([...head.cells].some(c => getComputedStyle(c).cursor === 'pointer')) return;
+      const rows = [...body.rows];
+      const n = head.cells.length;
+      if (rows.some(r => r.cells.length !== n)) return;
+      [...head.cells].forEach((th, i) => {
+        const label = th.textContent.trim();
+        if (!label) return;
+        const cells = rows.map(r => r.cells[i].textContent.trim());
+        let key = null;
+        const nums = cells.map(num);
+        if (nums.every(v => !isNaN(v))) key = k => nums[k];
+        else if (L === 'en' && cells.every(c => /^[A-Z][a-z]+ \d{1,2}, \d{4}$/.test(c))) { const d = cells.map(c => Date.parse(c)); if (d.every(v => !isNaN(v))) key = k => d[k]; }
+        else if (cells.every(c => c && !/\d/.test(c))) key = k => cells[k];
+        if (!key || new Set(cells).size < 2) return;
+        const btn = el('button', { type: 'button', class: 'sd-sort', 'aria-label': SORT + label });
+        while (th.firstChild) btn.appendChild(th.firstChild);
+        th.appendChild(btn);
+        btn.addEventListener('click', () => {
+          const dir = th.getAttribute('aria-sort') === 'ascending' ? -1 : 1;
+          [...head.cells].forEach(c => c.removeAttribute('aria-sort'));
+          th.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
+          const order = rows.map((r, k) => k).sort((x, y) => {
+            const a = key(x), b = key(y);
+            const c = typeof a === 'number' ? a - b : a.localeCompare(b, L, { sensitivity: 'base' });
+            return (c || x - y) * dir;
+          });
+          order.forEach(k => body.appendChild(rows[k]));
+        });
+      });
+    });
   }
 
   return { openSearch };
