@@ -3113,8 +3113,8 @@ body:has(.modal.open) #consent { display: none; }
   #search-panel.open { max-height: calc(100dvh - var(--sp-top, 0px) - 8px); overflow-y: auto; }
 }
 /* The languages stay in the homepage header on a narrow phone: a rule for
-   every header hid them from 380px down (most Android phones are 360px
-   wide), and the homepage has no other way to its French and Spanish
+   every header hid them from 380px down (360px is a very common Android
+   width), and the homepage has no other way to its French and Spanish
    versions. */
 @media (max-width: 380px) {
   .home .lang-switcher { display: inline-flex; margin-left: 2px; }
