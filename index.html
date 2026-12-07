@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <script>
+    /* A player who chose French or Spanish in the language switcher and comes back to this address
+       from outside the site (a bookmark, the installed app, a shared link) goes to that homepage,
+       before anything is counted. A link followed inside the site is left alone. */
+    try { var sdl = localStorage.getItem('statedoku_v1_lang');
+      if ((sdl === 'fr' || sdl === 'es') && !(document.referrer && new URL(document.referrer).origin === location.origin))
+        location.replace('/' + sdl + '/' + location.search + location.hash); } catch (e) {}
+  </script>
   <!-- Google tag (gtag.js) -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -18,7 +27,6 @@
   <meta name="google-adsense-account" content="ca-pub-1481624152917622">
 
   <!-- Primary Meta -->
-  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: dark)">

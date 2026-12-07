@@ -444,7 +444,10 @@
     "st_solved": "solved",
     "st_lost": "lost",
     "st_progress": "in progress",
-    "st_empty": "not played"
+    "st_empty": "not played",
+    "play_random": "A random grid",
+    "copy_failed": "Copying did not work here. The result is selected: copy it by hand.",
+    "stats_progress": "Your progress on the whole site"
   },
   "fr": {
     "title": "Statedoku",
@@ -891,7 +894,10 @@
     "st_solved": "réussie",
     "st_lost": "perdue",
     "st_progress": "en cours",
-    "st_empty": "pas jouée"
+    "st_empty": "pas jouée",
+    "play_random": "Une grille au hasard",
+    "copy_failed": "La copie n'a pas marché ici. Le résultat est sélectionné : copie-le à la main.",
+    "stats_progress": "Ta progression sur tout le site"
   },
   "es": {
     "title": "Statedoku",
@@ -1338,6 +1344,9 @@
     "st_solved": "resuelta",
     "st_lost": "perdida",
     "st_progress": "en curso",
-    "st_empty": "sin jugar"
+    "st_empty": "sin jugar",
+    "play_random": "Una cuadrícula al azar",
+    "copy_failed": "No se pudo copiar aquí. El resultado está seleccionado: cópialo a mano.",
+    "stats_progress": "Tu progreso en todo el sitio"
   }
 }

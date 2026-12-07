@@ -7,8 +7,12 @@ const EmailReminder = (() => {
   const LS_DISMISSED = 'statedoku_email_cta_dismissed';
   const LS_SUBSCRIBED = 'statedoku_email_subscribed';
 
+  // Storage can be blocked or full: reading then answers "no", writing is skipped.
+  const _get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const _set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+
   function _isHidden() {
-    return !!localStorage.getItem(LS_DISMISSED) || !!localStorage.getItem(LS_SUBSCRIBED);
+    return !!_get(LS_DISMISSED) || !!_get(LS_SUBSCRIBED);
   }
 
   function _showCTA() {
@@ -82,7 +86,7 @@ const EmailReminder = (() => {
         ? lang2
         : (data.pending ? '✓ Almost done: check your inbox and click the link to confirm.'
                         : '✓ You\'re in! Tomorrow you\'ll get the puzzle in your inbox.');
-      localStorage.setItem(LS_SUBSCRIBED, '1');
+      _set(LS_SUBSCRIBED, '1');
       setTimeout(() => { _closeModal(); _hideCTA(); }, 1800);
     } catch (err) {
       status.classList.add('err');
@@ -96,7 +100,7 @@ const EmailReminder = (() => {
     // CTA buttons
     document.getElementById('ec-subscribe')?.addEventListener('click', _openModal);
     document.getElementById('ec-dismiss')?.addEventListener('click', () => {
-      localStorage.setItem(LS_DISMISSED, '1');
+      _set(LS_DISMISSED, '1');
       _hideCTA();
     });
     // Modal close (overlay + close btn share the same wiring as other modals)

@@ -1154,8 +1154,11 @@ const Puzzle = (() => {
     // a smaller pool and differs from everyone else's, so wait for it.
     await _liveConstraintsReady();
 
+    // The copy kept in localStorage is a cache: storage that refuses to
+    // answer or to write (blocked, full) must not stop the grid from showing.
     const storageKey = CONFIG.STORAGE_KEY + '_puzzle_' + dateStr;
-    const cached = localStorage.getItem(storageKey);
+    let cached = null;
+    try { cached = localStorage.getItem(storageKey); } catch (e) {}
     if (cached) {
       try {
         const parsed = JSON.parse(cached);
@@ -1167,7 +1170,7 @@ const Puzzle = (() => {
     const states = await loadStates();
     const puzzle = generatePuzzle(dateStr, states);
     if (puzzle) {
-      localStorage.setItem(storageKey, JSON.stringify(puzzle));
+      try { localStorage.setItem(storageKey, JSON.stringify(puzzle)); } catch (e) {}
       _puzzleCache[dateStr] = puzzle;
     }
     return puzzle;
