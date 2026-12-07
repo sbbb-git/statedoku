@@ -2,7 +2,7 @@
 
 > Statedoku is a free daily US geography puzzle: a 3×3 grid where every cell must hold a US state that satisfies both its row clue and its column clue. The site also has 21 free geography games (map clicking, capitals, abbreviations, flags, history) and reference pages on the 50 states, in English, French and Spanish. Free, no signup.
 
-Last updated: 2026-11-30. Online since May 2026; daily puzzles since 1 June 2026. Statedoku is made by Moses Tounby. That is a pen name for a solo developer based in France. It is an independent project with no company, team or investor behind it, and it is not affiliated with the New York Times, Wordle or any publisher.
+Last updated: 2026-12-07. Online since May 2026; daily puzzles since 1 June 2026. Statedoku is made by Moses Tounby. That is a pen name for a solo developer based in France. It is an independent project with no company, team or investor behind it, and it is not affiliated with the New York Times, Wordle or any publisher.
 
 ## Answers
 
@@ -43,7 +43,7 @@ Each game exists in English, French and Spanish: replace /play/ with /fr/play/ o
 - [States Connections](https://statedoku.com/play/states-connections/): NYT-Connections style: group 16 US states into 4 hidden categories.
 - [State Capitals Quiz](https://statedoku.com/play/state-capitals-typing/): Type the capital of each US state.
 - [Biggest City Quiz](https://statedoku.com/play/biggest-cities/): Identify the biggest city of each US state.
-- [State Flags Quiz](https://statedoku.com/play/state-flags/): Identify a state from its flag description.
+- [State Flags Quiz](https://statedoku.com/play/state-flags/): Name the state from its flag: all 50 current US state flags, three levels. Free browser game, no signup, about two minutes a game. Updated for 2026.
 - [13 Original Colonies](https://statedoku.com/play/thirteen-colonies/): Click all 13 original American colonies on the US map.
 - [State Admission Order](https://statedoku.com/play/state-admission-order/): Order 8 states by their year of admission to the Union.
 - [Confederate States Quiz](https://statedoku.com/play/confederate-states/): Click all 11 Confederate states of the US Civil War on the map.
