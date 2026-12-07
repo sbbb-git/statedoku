@@ -19,13 +19,13 @@
   const homeUrl = lang === 'fr' ? '/fr/' : lang === 'es' ? '/es/' : '/';
 
   const TXT = {
-    en: { today: 'Today', play: 'Play', future: 'Locked',
+    en: { today: 'Today', play: 'Play', future: 'Locked', next: 'Play the most recent grid you have not finished:',
           status: { solved: 'solved', lost: 'lost', progress: 'in progress', empty: 'not played' },
           stats: (s, l, p, t) => `<strong>${s}</strong> solved · <strong>${l}</strong> lost · <strong>${p}</strong> played out of <strong>${t}</strong> days available` },
-    fr: { today: 'Aujourd\'hui', play: 'Jouer', future: 'Verrouillé',
+    fr: { today: 'Aujourd\'hui', play: 'Jouer', future: 'Verrouillé', next: 'Jouer la grille la plus récente non terminée :',
           status: { solved: 'réussi', lost: 'perdu', progress: 'en cours', empty: 'pas joué' },
           stats: (s, l, p, t) => `<strong>${s}</strong> réussis · <strong>${l}</strong> perdus · <strong>${p}</strong> joués sur <strong>${t}</strong> jours disponibles` },
-    es: { today: 'Hoy', play: 'Jugar', future: 'Bloqueado',
+    es: { today: 'Hoy', play: 'Jugar', future: 'Bloqueado', next: 'Jugar la cuadrícula más reciente sin terminar:',
           status: { solved: 'resuelto', lost: 'perdido', progress: 'en curso', empty: 'sin jugar' },
           stats: (s, l, p, t) => `<strong>${s}</strong> resueltos · <strong>${l}</strong> perdidos · <strong>${p}</strong> jugados de <strong>${t}</strong> días disponibles` },
   }[lang];
@@ -114,7 +114,40 @@
       cal.appendChild(el);
     }
 
+    // The arrows stop at the first grid (June 2026) and at the current month:
+    // beyond them every day was a blank or a locked square.
+    const now = new Date();
+    const prev = document.getElementById('arc-prev'), next = document.getElementById('arc-next');
+    if (prev) prev.disabled = viewYear < EPOCH.getFullYear() || (viewYear === EPOCH.getFullYear() && viewMonth <= EPOCH.getMonth());
+    if (next) next.disabled = viewYear > now.getFullYear() || (viewYear === now.getFullYear() && viewMonth >= now.getMonth());
+
     updateStats();
+  }
+
+  // One link under the calendar to the latest grid still to finish, so the
+  // page offers something to play without hunting through the months.
+  function renderNext() {
+    const stats = document.getElementById('arc-stats');
+    if (!stats) return;
+    let p = document.getElementById('arc-next-grid');
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    let found = null;
+    for (let d = new Date(today); d >= EPOCH; d.setDate(d.getDate() - 1)) {
+      const st = statusOf(d);
+      if (st === 'empty' || st === 'progress') { found = new Date(d); break; }
+    }
+    if (!found) { if (p) p.remove(); return; }
+    if (!p) {
+      p = document.createElement('p');
+      p.id = 'arc-next-grid';
+      p.className = 'archive-next';
+      stats.insertAdjacentElement('afterend', p);
+    }
+    p.textContent = TXT.next + ' ';
+    const a = document.createElement('a');
+    a.href = found.getTime() === today.getTime() ? homeUrl : `${homeUrl}?date=${fmtDate(found)}`;
+    a.textContent = found.toLocaleDateString(locale, { weekday: 'long', month: 'long', day: 'numeric' });
+    p.appendChild(a);
   }
 
   function updateStats() {
@@ -129,6 +162,7 @@
     const total = Math.ceil((today - EPOCH) / 86400000) + 1;
     const stats = document.getElementById('arc-stats');
     if (stats) stats.innerHTML = TXT.stats(solved, lost, played, total);
+    renderNext();
   }
 
   function go(delta) {
