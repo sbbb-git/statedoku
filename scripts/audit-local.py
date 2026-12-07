@@ -3,7 +3,7 @@
 import re, json, pathlib, collections, sys
 
 ROOT = pathlib.Path('.')
-SKIP = {'node_modules', '.git', 'tmp', 'admin', 'logos', 'api'}
+SKIP = {'node_modules', '.git', '.claude', 'tmp', 'admin', 'logos', 'api'}
 SITE = 'https://statedoku.com'
 
 def pages():

@@ -5,7 +5,7 @@
 // ("n'a" inside a single-quoted string) and no gate looked. Exits 1 on any.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
-const SKIP = new Set(['node_modules', '.git', 'tmp', 'marketing', 'seo-snapshots', 'audience-snapshots', 'bot', 'email-worker']);
+const SKIP = new Set(['node_modules', '.git', '.claude', 'tmp', 'marketing', 'seo-snapshots', 'audience-snapshots', 'bot', 'email-worker']);
 const files = [];
 (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
   if (e.isDirectory()) { if (!SKIP.has(e.name)) walk(path.join(d, e.name)); }

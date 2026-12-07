@@ -15,7 +15,7 @@ import collections, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://statedoku.com'
-SKIP = {'tmp', 'admin', 'node_modules', '.git', 'bot', 'marketing', 'logos',
+SKIP = {'tmp', 'admin', 'node_modules', '.git', '.claude', 'bot', 'marketing', 'logos',
         'email-worker', 'scripts', 'seo-snapshots', 'audience-snapshots'}
 NOINDEX = re.compile(r'name="robots" content="[^"]*noindex')
 CANON = re.compile(r'rel="canonical" href="([^"]*)"')

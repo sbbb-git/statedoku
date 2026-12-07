@@ -12,7 +12,7 @@ const xml = await res.text();
 const locs = new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace('https://statedoku.com', '')));
 const idx = new Set();
 function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-  if (['tmp','admin','node_modules','.git','bot','marketing','logos','email-worker','scripts','functions','seo-snapshots','audience-snapshots'].includes(e.name)) continue;
+  if (['tmp','admin','node_modules','.git','.claude','bot','marketing','logos','email-worker','scripts','functions','seo-snapshots','audience-snapshots'].includes(e.name)) continue;
   const f = path.join(d, e.name);
   if (e.isDirectory()) walk(f); else if (e.name === 'index.html') {
     const h = fs.readFileSync(f, 'utf8'); if (/name="robots" content="[^"]*noindex/.test(h) || /http-equiv="refresh"/i.test(h)) continue;

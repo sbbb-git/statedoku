@@ -10,7 +10,7 @@ import os, re, sys
 from urllib.parse import unquote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-SKIP = tuple('./' + d for d in open('.deployignore').read().split() if d and not d.startswith('#')) + ('./.git', './node_modules')
+SKIP = tuple('./' + d for d in open('.deployignore').read().split() if d and not d.startswith('#')) + ('./.git', './.claude', './node_modules')
 FUNCS = ('/api/', '/sitemap.xml')
 rules = [l.split()[0] for l in open('_redirects') if l.strip() and not l.startswith('#')]
 redir = set(rules)
