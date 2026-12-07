@@ -27,7 +27,8 @@
  * checked, desc in three languages. Run this script, look at the image.
  *
  * Needs Playwright with Chromium (CHROMIUM=/path if it is not the bundled
- * one) and ImageMagick's convert. Downloads go through curl, one every 1.5 s,
+ * one) and ImageMagick's convert. --check and --pages need neither (the
+ * deploy runs --check on a runner without them). Downloads go through curl, one every 1.5 s,
  * with a plain browser User-Agent and nothing else: Commons answers 429 to
  * faster or anonymous-looking clients.
  */
@@ -295,12 +296,24 @@ function outputs() {
   return [files, imgs];
 }
 
+// Width x height read from the WebP header itself: the deploy's runner has no
+// ImageMagick, and --check runs there.
+function webpSize(file) {
+  const b = fs.readFileSync(file);
+  if (b.toString('ascii', 0, 4) !== 'RIFF' || b.toString('ascii', 8, 12) !== 'WEBP') return 'not a WebP';
+  const kind = b.toString('ascii', 12, 16);
+  if (kind === 'VP8X') return `${1 + b.readUIntLE(24, 3)}x${1 + b.readUIntLE(27, 3)}`;
+  if (kind === 'VP8 ') return `${b.readUInt16LE(26) & 0x3fff}x${b.readUInt16LE(28) & 0x3fff}`;
+  if (kind === 'VP8L') { const v = b.readUInt32LE(21); return `${(v & 0x3fff) + 1}x${((v >> 14) & 0x3fff) + 1}`; }
+  return 'unknown WebP chunk ' + kind;
+}
+
 (async () => {
   if (!CHECK && !PAGES_ONLY) { await images(); saveList(); }
   const missing = flags.filter((f) => !f.w || !f.h || !fs.existsSync(path.join(OUT, idOf(f) + '.webp')));
   if (missing.length) die(`no image for ${missing.map((f) => f.code).join(', ')}: run without --check or --pages`);
   for (const f of flags) {
-    const dim = execFileSync('identify', ['-format', '%wx%h', path.join(OUT, idOf(f) + '.webp')], { encoding: 'utf8' }).trim();
+    const dim = webpSize(path.join(OUT, idOf(f) + '.webp'));
     if (dim !== `${f.w}x${f.h}`) die(`${f.code}: the image is ${dim}, the list says ${f.w}x${f.h}`);
     f.bytes = fs.statSync(path.join(OUT, idOf(f) + '.webp')).size;
   }
