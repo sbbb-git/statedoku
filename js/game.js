@@ -301,7 +301,10 @@ const Game = (() => {
     const txt = d.toLocaleDateString(locale, opts);
     el.textContent = txt.charAt(0).toUpperCase() + txt.slice(1);
     const label = document.getElementById('day-label');
-    if (label) label.textContent = I18n.t(_dateStr === Puzzle.getTodayStr() ? 'todays_grid' : 'archive_grid');
+    // Yesterday's grid says so: it is what a grid played across midnight
+    // becomes, and the grid most often opened from the archive.
+    const today = Puzzle.getTodayStr();
+    if (label) label.textContent = I18n.t(_dateStr === today ? 'todays_grid' : _dateStr === _dayBefore(today) ? 'yesterdays_grid' : 'archive_grid');
   }
 
   function _hasMoved() { return _errors > 0 || !!_hint || _grid.flat().some(Boolean); }
