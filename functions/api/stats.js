@@ -36,18 +36,21 @@ export async function onRequestGet({ request, env }) {
             SUM(CASE WHEN event_type='puzzle_lost'  THEN 1 ELSE 0 END) AS losses,
             ROUND(AVG(CASE WHEN event_type='puzzle_solve' THEN time_seconds END)) AS avg_solve_sec
        FROM events
-       WHERE timestamp > ?
+       WHERE timestamp > ? AND event_type LIKE 'puzzle_%'
        GROUP BY puzzle_date
        ORDER BY puzzle_date DESC
        LIMIT 30`
   ).bind(since).all();
   all.daily = daily.results;
 
-  // Top countries
+  // Top countries. These cuts are the daily game's: from 7 December 2026 the
+  // table also holds the mini-games' rows (play_*), kept out of them so that
+  // countries, languages and the daily table do not jump that day. The games
+  // have their own block below (play).
   const countries = await env.STATS_DB.prepare(
     `SELECT country, COUNT(*) AS n
        FROM events
-       WHERE country IS NOT NULL AND timestamp > ?
+       WHERE country IS NOT NULL AND timestamp > ? AND event_type LIKE 'puzzle_%'
        GROUP BY country
        ORDER BY n DESC
        LIMIT 25`
@@ -58,7 +61,7 @@ export async function onRequestGet({ request, env }) {
   const langs = await env.STATS_DB.prepare(
     `SELECT lang, COUNT(*) AS n
        FROM events
-       WHERE timestamp > ?
+       WHERE timestamp > ? AND event_type LIKE 'puzzle_%'
        GROUP BY lang
        ORDER BY n DESC`
   ).bind(since).all();
@@ -76,7 +79,7 @@ export async function onRequestGet({ request, env }) {
 
   // Total unique puzzles played
   const uniq = await env.STATS_DB.prepare(
-    `SELECT COUNT(DISTINCT puzzle_date) AS n FROM events WHERE timestamp > ?`
+    `SELECT COUNT(DISTINCT puzzle_date) AS n FROM events WHERE timestamp > ? AND event_type LIKE 'puzzle_%'`
   ).bind(since).first();
   all.unique_puzzles_30d = uniq.n;
 
@@ -104,6 +107,50 @@ export async function onRequestGet({ request, env }) {
   } catch (e) {
     all.by_source = null;
     all.by_streak = null;
+  }
+
+  // The 21 mini-games (from 7 December 2026, js/play-kit.js): starts, finishes
+  // and retry rounds per game, last 7 days against the 7 before, with the
+  // average share of right answers in finished games. Then the same counts by
+  // language. by_source above carries the play_* events by source of the
+  // visit. Null until the first game event has added the columns.
+  try {
+    const rows = await env.STATS_DB.prepare(
+      `SELECT game, event_type,
+              SUM(CASE WHEN timestamp > ? THEN 1 ELSE 0 END) AS last_7d,
+              SUM(CASE WHEN timestamp <= ? THEN 1 ELSE 0 END) AS prev_7d,
+              ROUND(AVG(CASE WHEN timestamp > ? AND total > 0 THEN 100.0 * score / total END)) AS pct_7d,
+              ROUND(AVG(CASE WHEN timestamp <= ? AND total > 0 THEN 100.0 * score / total END)) AS pct_prev
+         FROM events
+         WHERE timestamp > ? AND game IS NOT NULL AND event_type IN ('play_start', 'play_complete', 'play_retry')
+         GROUP BY game, event_type ORDER BY game, event_type`
+    ).bind(week, week, week, week, prevWeek).all();
+    const games = {};
+    const KEY = { play_start: 'starts', play_complete: 'finishes', play_retry: 'retries' };
+    for (const r of rows.results || []) {
+      const g = games[r.game] || (games[r.game] = {
+        game: r.game, starts_7d: 0, finishes_7d: 0, retries_7d: 0, starts_prev_7d: 0, finishes_prev_7d: 0, retries_prev_7d: 0,
+        avg_score_pct_7d: null, avg_score_pct_prev_7d: null });
+      const k = KEY[r.event_type];
+      if (!k) continue;
+      g[k + '_7d'] = r.last_7d || 0;
+      g[k + '_prev_7d'] = r.prev_7d || 0;
+      if (r.event_type === 'play_complete') { g.avg_score_pct_7d = r.pct_7d ?? null; g.avg_score_pct_prev_7d = r.pct_prev ?? null; }
+    }
+    const byLang = await env.STATS_DB.prepare(
+      `SELECT lang, event_type,
+              SUM(CASE WHEN timestamp > ? THEN 1 ELSE 0 END) AS last_7d,
+              SUM(CASE WHEN timestamp <= ? THEN 1 ELSE 0 END) AS prev_7d
+         FROM events
+         WHERE timestamp > ? AND game IS NOT NULL AND event_type IN ('play_start', 'play_complete', 'play_retry')
+         GROUP BY lang, event_type ORDER BY lang, event_type`
+    ).bind(week, week, prevWeek).all();
+    all.play = {
+      games: Object.values(games).sort((a, b) => b.starts_7d - a.starts_7d || a.game.localeCompare(b.game)),
+      by_lang: byLang.results || [],
+    };
+  } catch (e) {
+    all.play = null;
   }
 
   // Players' ratings (from 18 November 2026, /api/feedback): counts and
