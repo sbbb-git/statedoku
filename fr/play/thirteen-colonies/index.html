@@ -305,6 +305,7 @@ fetch('/data/us-map.svg?v=1').then(function(r){if(!r.ok)throw new Error(r.status
 
 <p>Aucune question n'est posée, la carte des 50 États est cliquable telle quelle. Chaque colonie trouvée passe en vert et fait avancer le compteur <strong>Résolu</strong> jusqu'à 13. Chaque autre État cliqué passe en rouge et compte une erreur, cinq erreurs mettent fin à la partie et les colonies manquées s'affichent en orange. Le score se lit sur 13, avec trois étoiles à partir de 12 trouvées, deux étoiles à partir de 8 et une étoile à partir de 4.</p>
 
+<p class="sdp-retry-note">Si une partie se termine avec des États manquants, la carte de résultat propose de corriger uniquement ceux-là : les États trouvés restent en vert, il reste à trouver les autres, avec de nouveau cinq erreurs autorisées. Une correction ne change jamais le record.</p>
 <h2>Où les joueurs perdent leurs cinq erreurs</h2>
 <ul>
 <li><strong>Le Vermont et le Maine.</strong> Ce sont les deux fautes les plus fréquentes. Le Vermont est entré dans l'Union en 1791 et le Maine en 1820, après la période coloniale. Sur les six États de Nouvelle-Angleterre, seuls quatre comptent, Connecticut, Massachusetts, Nouveau-Hampshire et Rhode Island.</li>

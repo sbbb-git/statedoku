@@ -273,8 +273,8 @@ fetch('/data/us-map.svg?v=1').then(function(r){if(!r.ok)throw new Error(r.status
 <li>Los aciertos quedan en verde y suben el contador Resuelto. Los fallos quedan en rojo y suben el contador Errores.</li>
 <li>Tienes margen para cinco errores. Al quinto la partida termina y el mapa revela los objetivos que te faltaban.</li>
 <li>No hay reloj, as&iacute; que puedes pensar cada clic todo lo que quieras.</li>
+<li class="sdp-retry-note">Si una partida termina con estados sin encontrar, la tarjeta de resultado ofrece corregir solo esos: los estados encontrados siguen en verde, faltan por encontrar los demás, con cinco errores permitidos de nuevo. Una corrección nunca cambia el récord.</li>
 </ul>
-
 <h2>Estrategia: recorre la frontera en vez de buscar al azar</h2>
 <p>Trece estados limitan con Canad&aacute; y cuatro con M&eacute;xico. La forma de no dejarte ninguno es barrer el norte de oeste a este: Alaska, Washington, Idaho, Montana, Dakota del Norte, Minnesota, Michigan, Ohio, Pensilvania, Nueva York, Vermont, Nuevo Hampshire y Maine. Ah&iacute; est&aacute;n los trece, en orden.</p>
 <p><strong>Los tres que casi nadie marca son Michigan, Ohio y Pensilvania</strong>, porque su l&iacute;mite con Canad&aacute; es solo agua. Michigan linda con Ontario a trav&eacute;s de los Grandes Lagos, y Ohio y Pensilvania a trav&eacute;s del lago Erie. Ninguno tiene un paso terrestre, y aun as&iacute; cuentan.</p>

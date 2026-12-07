@@ -305,6 +305,7 @@ fetch('/data/us-map.svg?v=1').then(function(r){if(!r.ok)throw new Error(r.status
 
 <p>La carte est entièrement cliquable. Chaque cible trouvée passe en vert et fait avancer le compteur <strong>Résolu</strong> jusqu'à 7. Chaque clic sur un autre État passe en rouge et incrémente le compteur d'erreurs, cinq erreurs terminent la partie et les cibles manquantes s'affichent alors en orange sur la carte. Le score se lit sur 7, avec trois étoiles pour 7 sur 7, deux étoiles à partir de 5 et une étoile à partir de 3. Il n'y a pas de chronomètre, seul le nombre d'erreurs compte.</p>
 
+<p class="sdp-retry-note">Si une partie se termine avec des États manquants, la carte de résultat propose de corriger uniquement ceux-là : les États trouvés restent en vert, il reste à trouver les autres, avec de nouveau cinq erreurs autorisées. Une correction ne change jamais le record.</p>
 <h2>Retrouver les sept par blocs, pas au hasard</h2>
 <ul>
 <li><strong>Le bloc des Grands Lacs, trois cibles.</strong> Michigan, Pennsylvanie et Wisconsin ont suivi exactement la même trajectoire depuis 2008, démocrate en 2008 et 2012, républicain en 2016, démocrate en 2020, républicain en 2024.</li>
