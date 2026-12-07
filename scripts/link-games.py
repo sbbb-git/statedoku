@@ -16,7 +16,11 @@ with two or three games that fit it:
   - the 250 state subpages: games on the subpage's subject (symbols: flags,
     mottos...; history: order of admission...; geography: borders, rivers...);
   - the articles in three languages that linked no game: the game on their
-    subject (capitals, flags, nicknames, rivers, elections, abbreviations...).
+    subject (capitals, flags, nicknames, rivers, elections, abbreviations...);
+  - since 7 December 2026 the 14 region pages (map games first, the others
+    in rotation) and the hubs that linked no game: the three learn hubs, the
+    two state hubs and the facts page. A hub is where a reader chooses what
+    to do next, and none of these offered a game.
 
 The wording claims nothing about the state ("Test yourself: A or B"), so no
 game's answer set has to be checked against the page. The line sits between
@@ -90,6 +94,19 @@ ARTICLES = {
 }
 
 
+# Region pages: a map game first, then one more, in rotation.
+REGION_FIRST = ['place-the-state', 'state-silhouettes']
+REGION_MORE = ['state-capitals-typing', 'state-flags', 'time-zones', 'biggest-cities', 'state-nicknames', 'border-states']
+# Hubs that linked no game.
+HUBS = [('/learn/', 'en', ['place-the-state', 'state-capitals-typing', 'state-abbreviations']),
+        ('/fr/learn/', 'fr', ['place-the-state', 'state-capitals-typing', 'state-abbreviations']),
+        ('/es/learn/', 'es', ['place-the-state', 'state-capitals-typing', 'state-abbreviations']),
+        ('/states/', 'en', ['place-the-state', 'state-silhouettes', 'state-capitals-match']),
+        ('/es/states/', 'es', ['place-the-state', 'state-silhouettes', 'state-capitals-match']),
+        ('/regions/', 'en', ['place-the-state', 'states-connections']),
+        ('/facts/', 'en', ['states-connections', 'state-nicknames', 'state-mottos'])]
+
+
 def names():
     out = {}
     for lang, base in LANG.items():
@@ -148,8 +165,13 @@ def plan():
             if not (d / 'index.html').exists():
                 continue
             for pat, games in table.items():
-                if re.fullmatch(pat.replace('*', '[a-z]{2,20}'), d.name):
+                # The hyphen: "is-las-vegas-a-state" was missed by [a-z] alone.
+                if re.fullmatch(pat.replace('*', '[a-z-]{2,20}'), d.name):
                     todo.append((f'/{base}/{d.name}/', lang, games))
+    regions = sorted(d.name for d in (ROOT / 'regions').iterdir() if (d / 'index.html').exists())
+    for k, name in enumerate(regions):
+        todo.append((f'/regions/{name}/', 'en', [REGION_FIRST[k % 2], REGION_MORE[k % len(REGION_MORE)]]))
+    todo.extend(HUBS)
     return todo
 
 
