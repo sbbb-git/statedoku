@@ -228,7 +228,7 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
     const T_ = {"round":"Round","score":"Score","lives":"Lives","start":"Start","tryAgain":"Play again","share":"Share result","wellDone":"Well done!","gameOver":"Game over","easy":"Easy","normal":"Normal","hard":"Hard","submit":"Submit","skip":"Skip","categories":"Categories","solved":"Solved","mistakes":"Mistakes","pick4":"Pick 4 states that share a category","placeholder":"Type a state name…","flagAlt":"A state flag: which state is it?","flagOf":"Flag of {s}","right":"Correct: {s}","wrong":"It was {s}","descShow":"Describe the flag in words","descHide":"Hide the description","imgFail":"The image did not load. Read the description below.","livesLeft":"{n} of {m} lives left"};
     const MODES = {easy:{n:10,lives:3},normal:{n:15,lives:3},all:{n:50,lives:5}};
     const ALL = Object.keys(FLAGS);
-    let mode='normal',queue=[],round=0,total=15,score=0,lives=3,maxLives=3,answered=false,playing=false,cur=null;
+    let mode='normal',queue=[],round=0,total=15,score=0,lives=3,maxLives=3,answered=false,playing=false,cur=null,rt=false;
     let descOn=false,forceDesc=false,timer=0,slowTimer=0;
     const $ = id => document.getElementById(id);
     const src = c => '/img/flags/'+FLAGS[c][0]+'.webp';
@@ -297,7 +297,7 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
     }
     function nextRound(){
       answered=false;
-      if(round>=total||queue.length===0||lives<=0)return finish();
+      if(round>=total||queue.length===0||(!rt&&lives<=0))return finish();
       round++;
       cur=queue.shift();forceDesc=false;
       $('g-round').textContent=round+'/'+total;
@@ -323,19 +323,19 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
         fb.textContent=T_.right.replace('{s}',name);fb.className='feedback ok';
       }else{
         btn.classList.add('wrong');if(right)right.classList.add('correct');
-        lives--;drawLives();
-        if(window.SDPlay)SDPlay.miss({qHtml:thumb(cur),a:name,yours:btn.textContent});
+        if(!rt){lives--;drawLives();}
+        if(window.SDPlay)SDPlay.miss({k:cur,qHtml:thumb(cur),a:name,yours:btn.textContent});
         fb.textContent=T_.wrong.replace('{s}',name);fb.className='feedback no';
       }
       $('g-score').textContent=score;
       const img=$('g-flag');if(img)img.alt=T_.flagOf.replace('{s}',name);
-      timer=setTimeout(lives<=0?finish:nextRound,ok?800:1900);
+      timer=setTimeout(!rt&&lives<=0?finish:nextRound,ok?800:1900);
     }
     function lockModes(on){document.querySelectorAll('#g-modes .diff').forEach(b=>{b.disabled=on;});}
     function finish(){
       if(!playing)return;
       playing=false;clearTimeout(timer);clearTimeout(slowTimer);lockModes(false);
-      renderResult($('g-result'),score,total,T_,"state-flags",SHARE_PREFIX,{won:lives>0,mode:mode});
+      renderResult($('g-result'),score,total,T_,"state-flags",SHARE_PREFIX,{won:rt||lives>0,mode:mode,retry:begin});
     }
     function setMode(m){
       mode=m;
@@ -357,17 +357,20 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
       try{localStorage.setItem('sds_flags_desc',descOn?'1':'0');}catch(e){}
       setDesc();
     });
-    $('g-start').addEventListener('click',()=>{
+    // keys: a retry round, made of the flags missed, with no lives to lose.
+    function begin(keys){
       clearTimeout(timer);
       // Start disappears: whoever had the focus on it gets it back on the first answer.
       const hadFocus=document.activeElement===$('g-start');
-      queue=pickQueue();total=queue.length;round=0;score=0;lives=maxLives=MODES[mode].lives;playing=true;
+      rt=Array.isArray(keys);
+      queue=rt?shuffle(keys.filter(k=>FLAGS[k])):pickQueue();total=queue.length;round=0;score=0;lives=maxLives=MODES[mode].lives;playing=true;
       drawLives();$('g-score').textContent='0';$('g-result').style.display='none';$('g-start').style.display='none';
       lockModes(true);
       nextRound();
       const first=document.querySelector('#g-choices .ab-choice');
       if(hadFocus&&first)first.focus({preventScroll:true});
-    });
+    }
+    $('g-start').addEventListener('click',()=>begin());
     window.addEventListener('resize',fit);
     setMode(mode);setDesc();
     // play-kit.js loads after this script: the best score of the level shown.
@@ -398,6 +401,7 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
     <li><strong>Easy</strong> draws 10 flags from the 20 most distinctive ones, listed in the table below. The three wrong choices come from anywhere in the country. Three lives.</li>
     <li><strong>Normal</strong> draws 15 flags: seven from those 20 and eight from the other 30. The wrong choices favor flags that look alike and states of the same region. Three lives.</li>
     <li><strong>All 50</strong> shows every flag once, in a new order each game, with five lives. A seal on a blue field arrives with three other seal flags as choices.</li>
+    <li class="sdp-retry-note">If a game ends with mistakes, the result card offers to retry only what you missed: a short round with no lives, repeated until every answer is right. A retry never changes your best score.</li>
     <li>One point per correct answer. A wrong answer shows the right state in green and costs a life; with no life left the game stops there.</li>
     <li>Three stars from 90% of correct answers, two from 60%, one from 30%: on the Normal level that is 14, 9 and 5 out of 15.</li>
     <li>The result card shows each flag you missed with its state. Your best score on each level and your streak of days stay in your browser.</li>

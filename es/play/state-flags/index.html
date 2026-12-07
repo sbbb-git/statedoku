@@ -228,7 +228,7 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
     const T_ = {"round":"Ronda","score":"Puntuación","lives":"Vidas","start":"Empezar","tryAgain":"Volver a jugar","share":"Compartir","wellDone":"¡Bien!","gameOver":"Juego terminado","easy":"Fácil","normal":"Normal","hard":"Difícil","submit":"Enviar","skip":"Pasar","categories":"Categorías","solved":"Resuelto","mistakes":"Errores","pick4":"Elige 4 estados que compartan una categoría","placeholder":"Escribe un nombre de estado…","flagAlt":"Una bandera estatal: ¿de qué estado es?","flagOf":"Bandera de {s}","right":"Correcto: {s}","wrong":"Era {s}","descShow":"Describir la bandera con palabras","descHide":"Ocultar la descripción","imgFail":"La imagen no se cargó. Lee la descripción de abajo.","livesLeft":"{n} vidas de {m}"};
     const MODES = {easy:{n:10,lives:3},normal:{n:15,lives:3},all:{n:50,lives:5}};
     const ALL = Object.keys(FLAGS);
-    let mode='normal',queue=[],round=0,total=15,score=0,lives=3,maxLives=3,answered=false,playing=false,cur=null;
+    let mode='normal',queue=[],round=0,total=15,score=0,lives=3,maxLives=3,answered=false,playing=false,cur=null,rt=false;
     let descOn=false,forceDesc=false,timer=0,slowTimer=0;
     const $ = id => document.getElementById(id);
     const src = c => '/img/flags/'+FLAGS[c][0]+'.webp';
@@ -297,7 +297,7 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
     }
     function nextRound(){
       answered=false;
-      if(round>=total||queue.length===0||lives<=0)return finish();
+      if(round>=total||queue.length===0||(!rt&&lives<=0))return finish();
       round++;
       cur=queue.shift();forceDesc=false;
       $('g-round').textContent=round+'/'+total;
@@ -323,19 +323,19 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
         fb.textContent=T_.right.replace('{s}',name);fb.className='feedback ok';
       }else{
         btn.classList.add('wrong');if(right)right.classList.add('correct');
-        lives--;drawLives();
-        if(window.SDPlay)SDPlay.miss({qHtml:thumb(cur),a:name,yours:btn.textContent});
+        if(!rt){lives--;drawLives();}
+        if(window.SDPlay)SDPlay.miss({k:cur,qHtml:thumb(cur),a:name,yours:btn.textContent});
         fb.textContent=T_.wrong.replace('{s}',name);fb.className='feedback no';
       }
       $('g-score').textContent=score;
       const img=$('g-flag');if(img)img.alt=T_.flagOf.replace('{s}',name);
-      timer=setTimeout(lives<=0?finish:nextRound,ok?800:1900);
+      timer=setTimeout(!rt&&lives<=0?finish:nextRound,ok?800:1900);
     }
     function lockModes(on){document.querySelectorAll('#g-modes .diff').forEach(b=>{b.disabled=on;});}
     function finish(){
       if(!playing)return;
       playing=false;clearTimeout(timer);clearTimeout(slowTimer);lockModes(false);
-      renderResult($('g-result'),score,total,T_,"state-flags",SHARE_PREFIX,{won:lives>0,mode:mode});
+      renderResult($('g-result'),score,total,T_,"state-flags",SHARE_PREFIX,{won:rt||lives>0,mode:mode,retry:begin});
     }
     function setMode(m){
       mode=m;
@@ -357,17 +357,20 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
       try{localStorage.setItem('sds_flags_desc',descOn?'1':'0');}catch(e){}
       setDesc();
     });
-    $('g-start').addEventListener('click',()=>{
+    // keys: a retry round, made of the flags missed, with no lives to lose.
+    function begin(keys){
       clearTimeout(timer);
       // Start disappears: whoever had the focus on it gets it back on the first answer.
       const hadFocus=document.activeElement===$('g-start');
-      queue=pickQueue();total=queue.length;round=0;score=0;lives=maxLives=MODES[mode].lives;playing=true;
+      rt=Array.isArray(keys);
+      queue=rt?shuffle(keys.filter(k=>FLAGS[k])):pickQueue();total=queue.length;round=0;score=0;lives=maxLives=MODES[mode].lives;playing=true;
       drawLives();$('g-score').textContent='0';$('g-result').style.display='none';$('g-start').style.display='none';
       lockModes(true);
       nextRound();
       const first=document.querySelector('#g-choices .ab-choice');
       if(hadFocus&&first)first.focus({preventScroll:true});
-    });
+    }
+    $('g-start').addEventListener('click',()=>begin());
     window.addEventListener('resize',fit);
     setMode(mode);setDesc();
     // play-kit.js loads after this script: the best score of the level shown.
@@ -386,6 +389,7 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
       <li><strong>Fácil</strong> saca 10 banderas de las 20 más reconocibles, las de la tabla de abajo. Las tres opciones falsas salen de todo el país. Tres vidas.</li>
       <li><strong>Normal</strong> saca 15 banderas: siete de esas 20 y ocho de las otras 30. Las opciones falsas prefieren banderas parecidas y estados de la misma región. Tres vidas.</li>
       <li><strong>Las 50</strong> muestra cada bandera una vez, en un orden nuevo en cada partida, con cinco vidas. Un sello sobre fondo azul llega con otras tres banderas de sello como opciones.</li>
+      <li class="sdp-retry-note">Si una partida termina con errores, la tarjeta de resultado ofrece corregir solo lo que se falló: una ronda corta, sin vidas, que se repite mientras queden errores. Una corrección nunca cambia el récord.</li>
       <li>Un punto por acierto. Un fallo marca en verde la respuesta correcta y resta una vida; sin vidas, la partida se corta ahí.</li>
       <li>Estrellas: tres desde el 90 % de aciertos, dos desde el 60 % y una desde el 30 %; en el nivel Normal son 14, 9 y 5 de 15.</li>
       <li>La tarjeta de resultado muestra cada bandera fallada con su estado. Tu récord en cada nivel y tu racha de días se quedan en tu navegador.</li>
