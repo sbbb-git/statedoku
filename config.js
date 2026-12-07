@@ -362,7 +362,8 @@ const Site = (() => {
     'linear-gradient(to left,#FAFAF9 40%,rgba(250,250,249,0)) 100% 0/36px 100% no-repeat local,' +
     'linear-gradient(to right,rgba(15,33,71,.22),rgba(15,33,71,0)) 0 0/10px 100% no-repeat scroll,' +
     'linear-gradient(to left,rgba(15,33,71,.22),rgba(15,33,71,0)) 100% 0/10px 100% no-repeat scroll}' +
-    'main table.sd-wide:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}';
+    'main table.sd-wide:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}' +
+    '@media print{.sd-skip,.sd-toc,.sd-panel,header .sd-btn,.sd-nav,.sd-langs{display:none!important}}';
   document.head.appendChild(css);
   if (isReading) document.body.classList.add('sd-reading');
 
@@ -523,7 +524,8 @@ const Site = (() => {
     const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036F]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'section';
     const heads = [...main.querySelectorAll('h2')].filter(h =>
       h.offsetParent !== null && h.textContent.trim() && !h.closest('.cta-card, dialog, .sd-toc, aside, [hidden]'));
-    if (heads.length >= 4 && document.documentElement.scrollHeight > 2600) {
+    // Not where the page brings its own list (the three learn hubs).
+    if (heads.length >= 4 && document.documentElement.scrollHeight > 2600 && !main.querySelector('nav.toc')) {
       const ol = el('ol');
       heads.forEach(h => {
         if (!h.id) {
