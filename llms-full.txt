@@ -2,7 +2,7 @@
 
 > Statedoku is a free daily US geography puzzle: a 3×3 grid where every cell must hold a US state that satisfies both its row clue and its column clue. The site also has 21 free geography games (map clicking, capitals, abbreviations, flags, history) and reference pages on the 50 states, in English, French and Spanish. Free, no signup.
 
-Last updated: 2026-10-25. Generated from the site's own data (data/states.json) and pages. Site: https://statedoku.com
+Last updated: 2026-12-07. Generated from the site's own data (data/states.json) and pages. Site: https://statedoku.com
 
 ## 1. What Statedoku is
 
@@ -18,7 +18,7 @@ Statedoku is made by Moses Tounby. That is a pen name for a solo developer based
 4. Because any fitting state is accepted, a state placed early can be the one another cell needed. Filled cells therefore stay editable, and the picker has a "Clear this cell" button. Clearing costs nothing.
 5. Five mistakes per puzzle. A mistake is a state that fails one or both of its clues. States already in the grid are greyed out in the picker and cannot be picked again. After the fifth mistake, the puzzle ends and shows every state that would have worked in each cell.
 6. A new grid appears at midnight in the player's local time. Everyone playing the same date gets the same grid. Past grids, from 1 June 2026, stay playable in the archive.
-7. To pick a state, type at least four letters of its name. Abbreviations are not searched.
+7. To pick a state, start typing its name or its two-letter postal code. When a grid is over, the game shows every accepted answer and, once five players have finished that grid, the share of players who chose each state.
 8. Free, in the browser, no signup and no download. English, French and Spanish.
 
 Full rules: https://statedoku.com/how-to-play/
