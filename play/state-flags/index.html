@@ -17,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#FFFFFF">
   <title>State Flags Quiz, Guess the US State Flag | Statedoku</title>
-  <meta name="description" content="Identify a state from its flag description. Free browser game, no signup, playable in under a minute. Updated for 2026.">
+  <meta name="description" content="Name the state from its flag: all 50 current US state flags, three levels. Free browser game, no signup, about two minutes a game. Updated for 2026.">
   <meta name="keywords" content="state flags quiz, us state flag identification">
   <meta name="robots" content="index, follow, max-image-preview:large">
 
@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="/css/play.css?v=1">
   <meta property="og:type" content="website">
   <meta property="og:title" content="State Flags Quiz">
-  <meta property="og:description" content="Identify a state from its flag description.">
+  <meta property="og:description" content="See a state flag, name the state. All 50 current flags, three levels.">
   <meta property="og:url" content="https://statedoku.com/play/state-flags/">
   <meta property="og:image" content="https://statedoku.com/og/og-play-state-flags-en.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -45,7 +45,7 @@
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="State Flags Quiz">
-  <meta name="twitter:description" content="Identify a state from its flag description.">
+  <meta name="twitter:description" content="See a state flag, name the state. All 50 current flags, three levels.">
   <meta name="twitter:image" content="https://statedoku.com/og/og-play-state-flags-en.jpg">
   <style>
     .hub-hero{max-width:880px;margin:24px auto 14px;padding:0 18px;text-align:center}
@@ -120,9 +120,30 @@
     .autocomplete-list{max-height:160px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;margin-top:4px;background:#fff;display:none}
     .autocomplete-list.show{display:block}
     .autocomplete-item{padding:8px 12px;cursor:pointer;font-weight:600;color:var(--text)}
-    .autocomplete-item:hover,.autocomplete-item.active{background:#F8FAFC;color:var(--navy)}</style>
+    .autocomplete-item:hover,.autocomplete-item.active{background:#F8FAFC;color:var(--navy)}
+    /* State Flags: the picture, its level buttons and its written alternative */
+    #g-modes{flex-wrap:nowrap;margin:4px 0 10px}
+    #g-modes .diff{flex:1 1 0;max-width:190px;min-height:46px;padding:6px 8px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-family:inherit}
+    #g-modes .diff span{font-weight:600;font-size:.72rem;opacity:.85;margin-top:2px}
+    #g-modes .diff:disabled{opacity:.5;cursor:default}
+    #g-modes .diff:focus-visible,.flag-desc-btn:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+    .flag-card{background:#F8FAFC;border:1px solid var(--border);border-radius:14px;padding:10px 12px 6px;margin:6px 0 8px;text-align:center}
+    .flag-card .qlbl{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--text-3);margin-bottom:8px}
+    .flag-stage{height:clamp(150px,46vw,230px);display:flex;align-items:center;justify-content:center}
+    .flag-stage img{display:block;flex:none;border:1px solid #CBD5E1;background:#fff;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+    .flag-stage img.nb{border-color:transparent;background:none}
+    .flag-stage.loading img{background:#E2E8F0;animation:flag-pulse 1s ease-in-out infinite alternate}
+    .flag-stage.loading img.nb{background:none}
+    @keyframes flag-pulse{from{opacity:.5}to{opacity:1}}
+    @media (prefers-reduced-motion:reduce){.flag-stage.loading img{animation:none}}
+    .flag-idle{margin:0 auto;max-width:300px;color:var(--text-2);font-weight:700;font-size:.95rem;line-height:1.45}
+    .flag-desc-btn{margin-top:4px;min-height:40px;padding:6px 10px;background:none;border:0;color:var(--navy);font:inherit;font-size:.8rem;font-weight:700;text-decoration:underline;cursor:pointer}
+    .flag-desc{margin:2px 0 6px;min-height:4.4em;text-align:left;font-size:.9rem;line-height:1.45;color:var(--text)}
+    .sdp-page .sdp-review .qs{width:84px;height:auto}
+    .sdp-page .sdp-review .qs img{display:block;width:84px;height:auto;border:1px solid #CBD5E1;background:#fff}
+    .sdp-page .sdp-review .qs img.nb{border-color:transparent;background:none}</style>
 
-  <script type="application/ld+json" data-page-dates>{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://statedoku.com/play/state-flags/#webpage", "url": "https://statedoku.com/play/state-flags/", "name": "State Flags Quiz, Guess the US State Flag", "inLanguage": "en", "datePublished": "2026-06-26", "dateModified": "2026-12-07", "author": {"@type": "Person", "name": "Moses Tounby", "url": "https://statedoku.com/about/"}, "publisher": {"@type": "Organization", "name": "Statedoku", "url": "https://statedoku.com/", "logo": {"@type": "ImageObject", "url": "https://statedoku.com/apple-touch-icon.png", "width": 180, "height": 180}, "sameAs": ["https://x.com/statedoku", "https://www.tiktok.com/@statedoku", "https://www.youtube.com/@Statedoku"]}, "isPartOf": {"@type": "WebSite", "name": "Statedoku", "url": "https://statedoku.com/"}, "description": "Identify a state from its flag description. Free browser game, no signup, playable in under a minute. Updated for 2026."}</script>
+  <script type="application/ld+json" data-page-dates>{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://statedoku.com/play/state-flags/#webpage", "url": "https://statedoku.com/play/state-flags/", "name": "State Flags Quiz, Guess the US State Flag", "inLanguage": "en", "datePublished": "2026-06-26", "dateModified": "2026-12-07", "author": {"@type": "Person", "name": "Moses Tounby", "url": "https://statedoku.com/about/"}, "publisher": {"@type": "Organization", "name": "Statedoku", "url": "https://statedoku.com/", "logo": {"@type": "ImageObject", "url": "https://statedoku.com/apple-touch-icon.png", "width": 180, "height": 180}, "sameAs": ["https://x.com/statedoku", "https://www.tiktok.com/@statedoku", "https://www.youtube.com/@Statedoku"]}, "isPartOf": {"@type": "WebSite", "name": "Statedoku", "url": "https://statedoku.com/"}, "description": "Name the state from its flag: all 50 current US state flags, three levels. Free browser game, no signup, about two minutes a game. Updated for 2026."}</script>
 </head>
 <body class="legal-body">
 <header>
@@ -136,7 +157,7 @@
   "@context": "https://schema.org",
   "@type": "Game",
   "name": "State Flags Quiz",
-  "description": "Identify a state from its flag description.",
+  "description": "See a state flag, name the state. All 50 current flags, three levels.",
   "url": "https://statedoku.com/play/state-flags/",
   "genre": "Geography Quiz",
   "gamePlatform": "Web Browser",
@@ -148,31 +169,38 @@
   },
   "image": "https://statedoku.com/og/og-play-state-flags-en.jpg"
 }</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you play State Flags Quiz?","acceptedAnswer":{"@type":"Answer","text":"Identify a state from its flag description. Scores tracked locally; streak preserved across days."}},{"@type":"Question","name":"Is this game free?","acceptedAnswer":{"@type":"Answer","text":"Yes, 100% free, no signup, no ads. Just play."}},{"@type":"Question","name":"Does it work on mobile?","acceptedAnswer":{"@type":"Answer","text":"Yes, fully responsive on phones, tablets and desktop."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you play State Flags Quiz?","acceptedAnswer":{"@type":"Answer","text":"A state flag appears with four state names: pick the state it belongs to. Easy draws 10 of the 20 most distinctive flags, Normal draws 15 flags, and All 50 shows every flag once with five lives. Your best score on each level and your streak stay in your browser."}},{"@type":"Question","name":"Which flags are in the game?","acceptedAnswer":{"@type":"Answer","text":"The 50 state flags in force in December 2026, including Mississippi's 2021 magnolia flag and the Utah and Minnesota flags adopted in 2024. Oregon's two-sided flag shows its front."}},{"@type":"Question","name":"Can I play without seeing the pictures?","acceptedAnswer":{"@type":"Answer","text":"Yes. The button Describe the flag in words adds a written description under each flag that never names the state, and screen readers read it out."}},{"@type":"Question","name":"Is this game free?","acceptedAnswer":{"@type":"Answer","text":"Yes, 100% free, no signup, no ads. Just play."}},{"@type":"Question","name":"Does it work on mobile?","acceptedAnswer":{"@type":"Answer","text":"Yes, fully responsive on phones, tablets and desktop."}}]}</script>
 <main class="sdp-page">
   <section class="hub-hero">
     <span class="hub-chip">FLAGS</span>
     <h1>State Flags Quiz</h1>
-    <p class="sub">Identify a state from its flag description.</p>
+    <p class="sub">See a state flag, name the state. All 50 current flags, three levels.</p>
   </section>
 
   <div class="game-wrap">
+    <div class="difficulty" id="g-modes" role="group" aria-label="Level">
+      <button class="diff" type="button" data-mode="easy" aria-pressed="false"><b>Easy</b><span>10 famous flags</span></button>
+      <button class="diff active" type="button" data-mode="normal" aria-pressed="true"><b>Normal</b><span>15 flags</span></button>
+      <button class="diff" type="button" data-mode="all" aria-pressed="false"><b>All 50</b><span>5 lives</span></button>
+    </div>
     <div class="game-panel">
-      <span class="lbl">Round</span><span class="val" id="g-round">1/15</span>
+      <span class="lbl">Round</span><span class="val" id="g-round">0/15</span>
       <span class="lbl" style="margin-left:14px">Score</span><span class="val" id="g-score">0</span>
-      <span class="lbl" style="margin-left:14px">Lives</span><span class="val" id="g-lives">❤️❤️❤️</span>
+      <span class="lbl" style="margin-left:14px">Lives</span><span class="val" id="g-lives" role="img" aria-label="3">❤️❤️❤️</span>
     </div>
 
-    <div class="game-card-hero">
+    <div class="flag-card">
       <div class="qlbl">Whose flag is this?</div>
-      <div class="qval tiny" id="g-prompt"></div>
+      <div class="flag-stage" id="g-stage"><p class="flag-idle">Pick a level and press Start: a flag appears, tap the state it belongs to.</p></div>
+      <button type="button" class="flag-desc-btn" id="g-desc-btn" aria-expanded="false" aria-controls="g-desc">Describe the flag in words</button>
+      <p class="flag-desc" id="g-desc" aria-live="polite" hidden></p>
     </div>
 
-    <div class="feedback" id="g-feedback">&nbsp;</div>
+    <div class="feedback" id="g-feedback" role="status" aria-live="polite">&nbsp;</div>
     <div class="ab-choices" id="g-choices"></div>
 
     <div class="controls">
-      <button class="gbtn gold" id="g-start">Start</button>
+      <button class="gbtn gold" id="g-start" type="button">Start</button>
     </div>
     <div class="result-card" id="g-result" style="display:none"></div>
     <div class="gc-share-wrap"><span>Teachers: post this game to your class.</span><a class="gc-share" href="https://classroom.google.com/share?url=https%3A%2F%2Fstatedoku.com%2Fplay%2Fstate-flags%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l2.5 3H14l-2-2.4L10 20H7.5L10 17H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4zm3 2h6v1.6H7V8zm0 3h10v1.6H7V11z"/></svg>Share to Google Classroom</a></div>
@@ -180,69 +208,170 @@
 
   <script>
   (function(){
-    
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+    function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:rootEl,score:score,total:total,T:T_,slug:slug,prefix:sharePrefix};if(extra)for(var k in extra)o[k]=extra[k];if(window.SDPlay){window.SDPlay.finish(o);return;}if(rootEl._done)return;rootEl._done=true;rootEl.style.display='block';rootEl.innerHTML='<h2>'+(score>=total*.3?T_.wellDone:T_.gameOver)+'</h2><div style="font-size:1.05rem;margin-bottom:6px"><strong>'+score+'/'+total+'</strong></div>'+'<div style="margin-top:10px"><button class="gbtn gold" onclick="window.location.reload()">'+T_.tryAgain+'</button></div>';}
 
-    const ITEMS = [{"prompt":"Crimson Cross of St. Andrew on white","answer":"AL","distractors":["AK","AZ","AR","CA","CO","CT","DE","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"]},{"prompt":"Big Dipper + North Star on blue","answer":"AK"},{"prompt":"Copper star with red/yellow rays + blue bottom","answer":"AZ"},{"prompt":"Bear walking + \"California Republic\"","answer":"CA"},{"prompt":"Blue/white/blue stripes + \"C\" with yellow center","answer":"CO"},{"prompt":"Union Jack + 8 horizontal stripes","answer":"HI"},{"prompt":"Yellow/black + red/white heraldic pattern","answer":"MD"},{"prompt":"Red sun (Zia symbol) on yellow","answer":"NM"},{"prompt":"State seal on dark blue","answer":"NY","distractors":["AL","AK","AZ","AR","CA","CO","FL","HI","IN","MD","MA","MS","NM","NC","OH","RI","SC","TN","TX"]},{"prompt":"Pennant/swallowtail shape (unique!)","answer":"OH"},{"prompt":"Palmetto tree + crescent on indigo","answer":"SC"},{"prompt":"Three stars in blue circle on red","answer":"TN"},{"prompt":"Lone Star (white) on blue + red/white stripes","answer":"TX"},{"prompt":"Gold beehive in a blue hexagon + blue/white/red bands","answer":"UT"},{"prompt":"White bison on blue + state seal","answer":"WY"}];
+    // FLAGS: state -> [image name, width, height, written description, 1 if a
+    // full rectangle]. The image name says nothing about the state, and the
+    // description never names it: both are in front of the player before the
+    // answer. EASY: the 20 distinctive flags. LOOK: groups of flags that
+    // resemble each other, where the wrong choices come from. REGION: the
+    // census region, the next source of wrong choices.
+    /* flags-data: written by scripts/play/build-flags.cjs from scripts/play/flags.json. Do not edit here. */
+    const FLAGS = {"AL":["6a2e0ff0",480,320,"A crimson diagonal cross on a plain white field. Nothing else.",1],"AK":["89fb6820",480,339,"Eight gold stars on dark blue: seven form the Big Dipper, and a larger one, the North Star, sits in the upper right corner.",1],"AZ":["4726e5e3",480,320,"The top half has thirteen red and yellow rays, the bottom half is plain blue, and a copper star sits in the center.",1],"AR":["17708f92",480,320,"A red field with a white diamond edged by a blue band of 25 white stars. Inside the diamond, the state's name in blue with one blue star above it and three below.",1],"CA":["037dc631",480,320,"A white field with a brown grizzly bear walking on a patch of grass, a red star in the upper left corner, two words in brown under the bear (the first is the state's name) and a red stripe along the bottom.",1],"CO":["d3f7dbad",480,320,"Three horizontal stripes, blue, white and blue. Over them, left of center, a large red letter C wrapped around a golden disc.",1],"CT":["39a22ebc",480,378,"A blue field. In the center, an ornate white shield with three grapevines, and under it a white ribbon with the Latin motto Qui transtulit sustinet.",1],"DE":["28ff5890",480,320,"A grey-blue field with a buff diamond. In the diamond, a coat of arms flanked by a farmer and a soldier, with a ship above the shield. Under the diamond, the date December 7, 1787.",1],"FL":["da40e376",480,320,"A red diagonal cross on white, with a round seal in the center showing a woman scattering flowers on a shore, a palm tree and a steamboat in front of a rising sun.",1],"GA":["93e1aa14",480,300,"Three horizontal stripes, red, white and red. In the upper left, a blue square with a gold arch on three pillars, the words In God We Trust and a ring of thirteen white stars.",1],"HI":["4dcd8350",480,240,"Eight horizontal stripes repeating white, red and blue, with the British Union Jack in the upper left corner.",1],"ID":["57031e03",480,378,"A blue field with a round seal in the center showing a woman and a miner on either side of a shield. Under it, a red banner edged in gold carries the state's name.",1],"IL":["9801afbc",480,288,"A white field. A bald eagle perched on a rock holds a shield of stars and stripes and a red ribbon in its beak, with a sun rising over water behind it. The state's name is written in blue underneath.",1],"IN":["22527362",480,320,"A blue field with a gold torch. Around it, an outer circle of thirteen gold stars and an inner half circle of five, and above the flame a larger star under the state's name.",1],"IA":["f442ccbf",480,321,"Three vertical stripes, blue, white and red, the white one wider. On the white, an eagle carries a blue ribbon with a motto about liberties and rights, above the state's name in red.",1],"KS":["f70e3308",480,288,"A dark blue field. In the center, a round seal with a landscape under a rising sun and the Latin motto Ad astra per aspera. Above the seal, a sunflower; below it, the state's name in large gold letters.",1],"KY":["12489b5b",480,253,"A navy blue field. In the center, a seal where two men shake hands, with the motto United we stand, divided we fall. The words around it name the commonwealth, above sprays of goldenrod.",1],"LA":["49d139dc",480,311,"A blue field with a white pelican in its nest feeding three chicks, three drops of blood on its breast. Under the nest, a white ribbon reads Union Justice Confidence.",1],"ME":["52515021",480,378,"A blue field with a coat of arms: a shield with a pine tree and a moose lying at its foot, a farmer with a scythe on one side and a sailor leaning on an anchor on the other. A star and the word Dirigo above, the state's name on a ribbon below.",1],"MD":["d1a25b12",480,320,"Four quarters. Two are a black and gold pattern cut by a diagonal, the other two a red and white cross with rounded, clover-like ends.",1],"MA":["77cfbe03",480,288,"A white field with a blue shield. On the shield, a gold Native American figure holding a bow and an arrow, and a white star. Above the shield, an arm holding a sword; around it, a blue ribbon with a Latin motto.",1],"MI":["66fef571",480,320,"A dark blue field with a coat of arms: a light blue shield with the word Tuebor and a man standing on a shore at sunrise, held by an elk and a moose, with a bald eagle on top. Latin mottos on a red ribbon above and a white one below.",1],"MN":["74dc9a34",480,288,"Two blues and one star. The left part is dark blue and ends in a notch, with a white eight-pointed star on it; the rest of the flag is light blue. No text, no seal.",1],"MS":["7ccee615",480,288,"A wide dark blue vertical band in the middle, a thin gold stripe on each side of it, and red bands at both ends. On the blue, a white magnolia blossom ringed by twenty white stars, one gold star at the top and the words In God We Trust.",1],"MO":["5530a6b2",480,280,"Three horizontal stripes, red, white and blue. In the center, a blue ring of 24 white stars around a coat of arms held by two grizzly bears.",1],"MT":["88b310d3",480,320,"A blue field with the state's name in gold capital letters across the top. Under it, a round seal with a plow, a pick and a shovel in front of mountains, a waterfall and a sunrise, and the motto Oro y plata.",1],"NE":["1c3fb9b7",480,288,"A blue field with a large round seal in gold and silver: a blacksmith at his anvil, a steamboat on a river, a train heading for the mountains. The rim carries the state's name and the date March 1st 1867.",1],"NV":["00a4b0db",480,320,"A cobalt blue field, empty except for the upper left corner: a white star between two sprays of sagebrush, a golden scroll above it reading Battle Born, and the state's name under the star.",1],"NH":["8977d187",480,320,"A blue field with a round seal showing a sailing warship on the stocks in front of a rising sun, ringed by a laurel wreath with nine gold stars. The seal's rim carries the state's name and 1776.",1],"NJ":["46f07594",480,288,"A buff, pale orange field with a coat of arms: a blue shield with three plows, a horse's head above it, a woman standing on each side, and a ribbon reading Liberty and Prosperity with the year 1776.",1],"NM":["201c4f11",480,320,"A yellow field with a red sun symbol in the center: a circle with four groups of four rays pointing up, down, left and right.",1],"NY":["29599218",480,240,"A dark blue field with a coat of arms: a shield where the sun rises behind mountains above a river with two ships, held by Liberty on the left and blindfolded Justice with her scales on the right, an eagle on a globe on top. The ribbon reads Excelsior and E pluribus unum.",1],"NC":["3e0702ef",480,320,"A blue vertical band on the left with a white star between the gold letters N and C, and two gold scrolls dated May 20th 1775 and April 12th 1776. The rest is two horizontal bars, red over white.",1],"ND":["4a3e13d7",480,379,"A dark blue field with a bald eagle, wings spread, holding an olive branch and arrows, a striped shield on its breast. Above it, thirteen stars under a sunburst; below it, a red scroll with the state's name.",1],"OH":["aa20cfef",480,296,"Not a rectangle: a pennant with a swallowtail end. Five stripes, three red and two white, and a blue triangle at the pole with seventeen white stars around a white circle with a red center.",0],"OK":["71bddf93",480,320,"A sky blue field with a round tan hide shield hung with seven eagle feathers. Across the shield, a peace pipe and an olive branch. The state's name in white under it.",1],"OR":["5dc4c692",480,320,"A navy blue field with everything in gold: the words State of and the state's name across the top, a shield topped by an eagle and ringed by 33 stars in the middle, and the year 1859 at the bottom.",1],"PA":["a5aa14d0",480,351,"A dark blue field with a coat of arms: a shield with a ship, a plow and three sheaves of wheat, an eagle on top and a black horse rearing on each side. A red ribbon below reads Virtue, Liberty and Independence.",1],"RI":["3c81b6ba",480,422,"A white field with a gold anchor in the center, a blue ribbon under it with the word Hope, and a circle of thirteen gold stars around them.",1],"SC":["3b83f06f",480,320,"A dark indigo field with a white palmetto tree in the center and a white crescent in the upper left corner.",1],"SD":["36400433",480,300,"A sky blue field. In the center, the state seal inside a golden sun with pointed rays. Gold letters run around it: the state's name above, The Mount Rushmore State below.",1],"TN":["03d854bf",480,288,"A red field with a blue circle in the center holding three white stars. At the right end, a narrow white stripe and a blue vertical bar.",1],"TX":["4902a181",480,320,"A blue vertical band on the left with one white five-pointed star. The rest is two horizontal bars, white over red.",1],"UT":["e373c33f",480,288,"Three bands: dark blue on top, white in the middle with a jagged edge like snowy peaks, red at the bottom. In the center, a blue hexagon outlined in gold holds a golden beehive with a small white star under it.",1],"VT":["74647b00",480,288,"A blue field with a coat of arms: a tall pine tree, a cow and sheaves of grain in front of mountains, a stag's head on top, pine branches on each side, and a red ribbon reading Freedom and Unity around the state's name.",1],"VA":["305a9396",480,320,"A deep blue field with a white disc in the center. On it, a woman warrior with a spear stands over a fallen king whose crown lies on the ground, above the motto Sic semper tyrannis. The state's name is written at the top of the disc.",1],"WA":["177849a3",480,300,"A dark green field with a round seal in the center: the portrait of the first US president on a light blue background, inside a gold ring carrying the state's name and the year 1889.",1],"WV":["ef77b116",480,253,"A white field with a dark blue border. In the center, a coat of arms where a farmer and a miner stand on each side of a rock, wreathed in rhododendron, under a red ribbon carrying the state's name.",1],"WI":["77aa3bea",480,320,"A blue field with the state's name in white capitals across the top and the year 1848 at the bottom. Between them, a coat of arms held by a sailor and a miner, with a badger on top and the word Forward.",1],"WY":["ad9383bc",480,336,"A dark blue field with a white inner border and a red outer border. In the center, the white silhouette of a bison with the state seal on its side.",1]};
+    const EASY = ["AL","AK","AZ","AR","CA","CO","HI","MD","MN","MS","NM","NC","OH","RI","SC","TN","TX","UT","WA","WY"];
+    const LOOK = [["CT","ID","KS","KY","LA","ME","MI","MT","NE","NH","NY","ND","OR","PA","SD","VT","VA","WI"],["IL","MA","NJ","WA","WV","DE","RI"],["AL","FL"],["TX","NC","TN","GA","MS","AR","MO","IA","OH"],["AZ","NM","CO","UT","CA","WY"],["AK","IN","SC","NV","OK","MN"],["HI","MD","GA","MS"]];
+    const REGION = {"AL":"s","AK":"w","AZ":"w","AR":"s","CA":"w","CO":"w","CT":"n","DE":"s","FL":"s","GA":"s","HI":"w","ID":"w","IL":"m","IN":"m","IA":"m","KS":"m","KY":"s","LA":"s","ME":"n","MD":"s","MA":"n","MI":"m","MN":"m","MS":"s","MO":"m","MT":"w","NE":"m","NV":"w","NH":"n","NJ":"n","NM":"w","NY":"n","NC":"s","ND":"m","OH":"m","OK":"s","OR":"w","PA":"n","RI":"n","SC":"s","SD":"m","TN":"s","TX":"s","UT":"w","VT":"n","VA":"s","WA":"w","WV":"s","WI":"m","WY":"w"};
+    /* /flags-data */
     const NAMES = {"AL":"Alabama","AK":"Alaska","AZ":"Arizona","AR":"Arkansas","CA":"California","CO":"Colorado","CT":"Connecticut","DE":"Delaware","FL":"Florida","GA":"Georgia","HI":"Hawaii","ID":"Idaho","IL":"Illinois","IN":"Indiana","IA":"Iowa","KS":"Kansas","KY":"Kentucky","LA":"Louisiana","ME":"Maine","MD":"Maryland","MA":"Massachusetts","MI":"Michigan","MN":"Minnesota","MS":"Mississippi","MO":"Missouri","MT":"Montana","NE":"Nebraska","NV":"Nevada","NH":"New Hampshire","NJ":"New Jersey","NM":"New Mexico","NY":"New York","NC":"North Carolina","ND":"North Dakota","OH":"Ohio","OK":"Oklahoma","OR":"Oregon","PA":"Pennsylvania","RI":"Rhode Island","SC":"South Carolina","SD":"South Dakota","TN":"Tennessee","TX":"Texas","UT":"Utah","VT":"Vermont","VA":"Virginia","WA":"Washington","WV":"West Virginia","WI":"Wisconsin","WY":"Wyoming"};
     const SHARE_PREFIX = "🏳️";
-    const T_ = {"round":"Round","score":"Score","lives":"Lives","start":"Start","tryAgain":"Play again","share":"Share result","wellDone":"Well done!","gameOver":"Game over","easy":"Easy","normal":"Normal","hard":"Hard","submit":"Submit","skip":"Skip","categories":"Categories","solved":"Solved","mistakes":"Mistakes","pick4":"Pick 4 states that share a category","placeholder":"Type a state name…"};
-    const TOTAL = 15;
-    let queue=[],round=0,score=0,lives=3,answered=false;
+    const T_ = {"round":"Round","score":"Score","lives":"Lives","start":"Start","tryAgain":"Play again","share":"Share result","wellDone":"Well done!","gameOver":"Game over","easy":"Easy","normal":"Normal","hard":"Hard","submit":"Submit","skip":"Skip","categories":"Categories","solved":"Solved","mistakes":"Mistakes","pick4":"Pick 4 states that share a category","placeholder":"Type a state name…","flagAlt":"A state flag: which state is it?","flagOf":"Flag of {s}","right":"Correct: {s}","wrong":"It was {s}","descShow":"Describe the flag in words","descHide":"Hide the description","imgFail":"The image did not load. Read the description below.","livesLeft":"{n} of {m} lives left"};
+    const MODES = {easy:{n:10,lives:3},normal:{n:15,lives:3},all:{n:50,lives:5}};
+    const ALL = Object.keys(FLAGS);
+    let mode='normal',queue=[],round=0,total=15,score=0,lives=3,maxLives=3,answered=false,playing=false,cur=null;
+    let descOn=false,forceDesc=false,timer=0,slowTimer=0;
     const $ = id => document.getElementById(id);
+    const src = c => '/img/flags/'+FLAGS[c][0]+'.webp';
+    // Two conveniences kept on this device: the level and the written
+    // descriptions. The game works the same without them.
+    try{descOn=localStorage.getItem('sds_flags_desc')==='1';const m=localStorage.getItem('sds_flags_mode');if(MODES[m])mode=m;}catch(e){}
 
-    function pickQueue(){return shuffle(ITEMS).slice(0,TOTAL);}
-
+    function pickQueue(){
+      if(mode==='easy')return shuffle(EASY).slice(0,MODES.easy.n);
+      if(mode==='all')return shuffle(ALL);
+      const rest=ALL.filter(c=>EASY.indexOf(c)<0);
+      return shuffle(shuffle(EASY).slice(0,7).concat(shuffle(rest).slice(0,8)));
+    }
+    // Three wrong states. Easy: anywhere. Normal: up to two lookalikes, then
+    // the same region. All 50: up to three lookalikes, then the same region.
+    function distractors(c){
+      const out=[];
+      const add=(pool,max)=>{shuffle(pool).forEach(x=>{if(out.length<max&&x!==c&&out.indexOf(x)<0)out.push(x);});};
+      if(mode!=='easy'){
+        let look=[];LOOK.forEach(g=>{if(g.indexOf(c)>=0)look=look.concat(g);});
+        add(look,mode==='all'?3:2);
+        add(ALL.filter(x=>REGION[x]===REGION[c]),3);
+      }
+      add(ALL,3);
+      return out;
+    }
+    function drawLives(){
+      const el=$('g-lives');
+      el.textContent='❤️'.repeat(Math.max(0,lives))+'\u{1F90D}'.repeat(Math.max(0,maxLives-lives));
+      el.setAttribute('aria-label',T_.livesLeft.replace('{n}',Math.max(0,lives)).replace('{m}',maxLives));
+    }
+    // The picture gets its final size before it arrives: nothing moves when it lands.
+    function fit(){
+      const img=$('g-flag');if(!img||!cur)return;
+      const st=$('g-stage'),f=FLAGS[cur];
+      const k=Math.min((st.clientWidth-2)/f[1],(st.clientHeight-2)/f[2]);
+      img.style.width=Math.max(1,Math.floor(f[1]*k))+'px';img.style.height=Math.max(1,Math.floor(f[2]*k))+'px';
+    }
+    function setDesc(){
+      const btn=$('g-desc-btn'),p=$('g-desc'),on=(descOn||forceDesc)&&!!cur;
+      btn.setAttribute('aria-expanded',descOn?'true':'false');
+      btn.textContent=descOn?T_.descHide:T_.descShow;
+      p.hidden=!on;
+      const text=on?FLAGS[cur][3]:'';
+      if(p.textContent!==text)p.textContent=text;
+    }
+    function showFlag(c){
+      const f=FLAGS[c],st=$('g-stage');
+      clearTimeout(slowTimer);
+      const img=new Image();
+      img.id='g-flag';img.alt=T_.flagAlt;img.width=f[1];img.height=f[2];img.decoding='async';img.draggable=false;
+      if(!f[4])img.className='nb';
+      st.className='flag-stage loading';st.textContent='';st.appendChild(img);
+      fit();
+      img.onload=()=>{if(cur!==c)return;clearTimeout(slowTimer);st.className='flag-stage';};
+      // No picture: the written description takes its place, the round goes on.
+      img.onerror=()=>{
+        if(cur!==c)return;clearTimeout(slowTimer);
+        st.className='flag-stage';st.textContent='';
+        const p=document.createElement('p');p.className='flag-idle';p.textContent=T_.imgFail;st.appendChild(p);
+        forceDesc=true;setDesc();
+      };
+      // Slow picture: after three seconds the description appears, so nobody waits.
+      slowTimer=setTimeout(()=>{if(cur===c&&st.classList.contains('loading')){forceDesc=true;setDesc();}},3000);
+      img.src=src(c);
+    }
     function nextRound(){
       answered=false;
-      if(round>=TOTAL||queue.length===0)return finish();
+      if(round>=total||queue.length===0||lives<=0)return finish();
       round++;
-      const it = queue.shift();
-      $('g-round').textContent = round+'/'+TOTAL;
-      $('g-prompt').innerHTML = it.prompt;
-      // Build 4 choices: correct + 3 random distractors
-      const correct = it.answer;
-      let pool = it.distractors && it.distractors.length>0 ? it.distractors : Object.keys(NAMES).filter(k=>k!==correct);
-      const distractors = shuffle(pool).slice(0,3);
-      const choiceIds = shuffle([correct,...distractors]);
-      const ch = $('g-choices'); ch.innerHTML='';
-      choiceIds.forEach(id => {
-        const b = document.createElement('button');
-        b.className='ab-choice'; b.textContent=NAMES[id]||id; b.dataset.id=id;
-        b.addEventListener('click',()=>answer(b,correct));
+      cur=queue.shift();forceDesc=false;
+      $('g-round').textContent=round+'/'+total;
+      showFlag(cur);setDesc();
+      if(queue.length){const pre=new Image();pre.src=src(queue[0]);}   // the next flag, and only that one
+      const ch=$('g-choices');ch.textContent='';
+      shuffle([cur].concat(distractors(cur))).forEach(id=>{
+        const b=document.createElement('button');
+        b.type='button';b.className='ab-choice';b.textContent=NAMES[id];b.dataset.id=id;
+        b.addEventListener('click',()=>answer(b));
         ch.appendChild(b);
       });
-      $('g-feedback').innerHTML='&nbsp;';
+      const fb=$('g-feedback');fb.textContent=' ';fb.className='feedback';
     }
-    function answer(btn,correctId){
-      if(answered)return;
+    function thumb(c){const f=FLAGS[c];return '<img src="'+src(c)+'" width="'+f[1]+'" height="'+f[2]+'" alt=""'+(f[4]?'':' class="nb"')+'>';}
+    function answer(btn){
+      if(answered||!playing)return;
       answered=true;
-      const correctBtn = Array.from(document.querySelectorAll('.ab-choice')).find(b=>b.dataset.id===correctId);
-      if(btn.dataset.id===correctId){
-        score++; btn.classList.add('correct');
-        $('g-feedback').textContent='✅ '+T_.wellDone;
-        $('g-feedback').className='feedback ok';
-      } else {
-        btn.classList.add('wrong');
-        if(correctBtn)correctBtn.classList.add('correct');
-        lives--;
-        if(window.SDPlay)SDPlay.miss({q:$('g-prompt').textContent,a:(NAMES[correctId]||correctId),yours:btn.textContent});
-        $('g-feedback').textContent='❌ → '+(NAMES[correctId]||correctId);
-        $('g-feedback').className='feedback no';
-        $('g-lives').textContent='❤️'.repeat(Math.max(0,lives))+'\u{1F90D}'.repeat(3-lives);
-        if(lives<=0){setTimeout(finish,1400);return;}
+      const ok=btn.dataset.id===cur,name=NAMES[cur],fb=$('g-feedback');
+      const right=Array.from(document.querySelectorAll('#g-choices .ab-choice')).find(b=>b.dataset.id===cur);
+      if(ok){
+        score++;btn.classList.add('correct');
+        fb.textContent=T_.right.replace('{s}',name);fb.className='feedback ok';
+      }else{
+        btn.classList.add('wrong');if(right)right.classList.add('correct');
+        lives--;drawLives();
+        if(window.SDPlay)SDPlay.miss({qHtml:thumb(cur),a:name,yours:btn.textContent});
+        fb.textContent=T_.wrong.replace('{s}',name);fb.className='feedback no';
       }
       $('g-score').textContent=score;
-      setTimeout(nextRound,btn.classList.contains('wrong')?1700:700);
+      const img=$('g-flag');if(img)img.alt=T_.flagOf.replace('{s}',name);
+      timer=setTimeout(lives<=0?finish:nextRound,ok?800:1900);
     }
-    function finish(){renderResult($('g-result'),score,TOTAL,T_,"state-flags",SHARE_PREFIX,{won:lives>0});}
-    $('g-start').addEventListener('click',()=>{
-      queue=pickQueue(); round=0; score=0; lives=3;
-      $('g-lives').textContent='❤️❤️❤️';
-      $('g-score').textContent='0'; $('g-result').style.display='none'; $('g-start').style.display='none';
-      nextRound();
+    function lockModes(on){document.querySelectorAll('#g-modes .diff').forEach(b=>{b.disabled=on;});}
+    function finish(){
+      if(!playing)return;
+      playing=false;clearTimeout(timer);clearTimeout(slowTimer);lockModes(false);
+      renderResult($('g-result'),score,total,T_,"state-flags",SHARE_PREFIX,{won:lives>0,mode:mode});
+    }
+    function setMode(m){
+      mode=m;
+      try{localStorage.setItem('sds_flags_mode',m);}catch(e){}
+      document.querySelectorAll('#g-modes .diff').forEach(b=>{const on=b.dataset.mode===m;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});
+      total=MODES[m].n;lives=maxLives=MODES[m].lives;
+      $('g-round').textContent='0/'+total;$('g-score').textContent='0';drawLives();
+      if(window.SDPlay)SDPlay.showBest(m,MODES[m].n);
+    }
+    // A level can be changed before a game and after one, not during: a slip
+    // of the thumb would throw the game away. After a game it starts the next.
+    document.querySelectorAll('#g-modes .diff').forEach(b=>b.addEventListener('click',()=>{
+      if(playing)return;
+      setMode(b.dataset.mode);
+      const again=document.getElementById('sdp-again');if(again)again.click();
+    }));
+    $('g-desc-btn').addEventListener('click',()=>{
+      descOn=!descOn;forceDesc=false;
+      try{localStorage.setItem('sds_flags_desc',descOn?'1':'0');}catch(e){}
+      setDesc();
     });
+    $('g-start').addEventListener('click',()=>{
+      clearTimeout(timer);
+      // Start disappears: whoever had the focus on it gets it back on the first answer.
+      const hadFocus=document.activeElement===$('g-start');
+      queue=pickQueue();total=queue.length;round=0;score=0;lives=maxLives=MODES[mode].lives;playing=true;
+      drawLives();$('g-score').textContent='0';$('g-result').style.display='none';$('g-start').style.display='none';
+      lockModes(true);
+      nextRound();
+      const first=document.querySelector('#g-choices .ab-choice');
+      if(hadFocus&&first)first.focus({preventScroll:true});
+    });
+    window.addEventListener('resize',fit);
+    setMode(mode);setDesc();
+    // play-kit.js loads after this script: the best score of the level shown.
+    document.addEventListener('DOMContentLoaded',()=>{if(window.SDPlay)SDPlay.showBest(mode,MODES[mode].n);});
   })();
   </script>
 
@@ -260,58 +389,75 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
 .px8 .nx a{display:block;padding:9px 12px;border:1px solid var(--border,#E2E8F0);border-radius:8px;color:var(--navy,#0F2147);text-decoration:none;font-weight:700;font-size:.86rem;background:#fff}</style>
 
 <section class="px8">
-  <p>You get a written description of a state flag and four candidate states. Fifteen flags per game, about ninety seconds, and the skill it builds is reading a flag by its one distinguishing element instead of by its background color.</p>
+  <p>A state flag appears with four state names: pick the state it belongs to. The game holds the 50 current flags and draws them at random, so no two games are alike, and it has three levels, from the 20 flags most people recognize to all 50 in a row.</p>
 
   <h2>How to play</h2>
   <!-- PLACEHOLDER_LEARN_MID -->
-  <p>A description appears in the navy card. Four state names sit below it. Tap the match.</p>
+  <p>Choose a level, press Start, look at the flag and tap its state. The keys 1 to 4 answer too.</p>
   <ul>
-    <li>The deck holds fifteen flags and all fifteen appear in every game, reshuffled into a new order.</li>
-    <li>That means a perfect run proves you know the whole set, not that you drew an easy hand.</li>
-    <li>One point per correct tap. Three lives, and a wrong answer reveals the right state before it takes a heart.</li>
-    <li>Lose all three hearts and the run stops before the fifteenth flag.</li>
-    <li>14 out of 15 earns three stars, 9 earns two, 5 earns one.</li>
-    <li>Result and streak are stored in your browser.</li>
+    <li><strong>Easy</strong> draws 10 flags from the 20 most distinctive ones, listed in the table below. The three wrong choices come from anywhere in the country. Three lives.</li>
+    <li><strong>Normal</strong> draws 15 flags: seven from those 20 and eight from the other 30. The wrong choices favor flags that look alike and states of the same region. Three lives.</li>
+    <li><strong>All 50</strong> shows every flag once, in a new order each game, with five lives. A seal on a blue field arrives with three other seal flags as choices.</li>
+    <li>One point per correct answer. A wrong answer shows the right state in green and costs a life; with no life left the game stops there.</li>
+    <li>Three stars from 90% of correct answers, two from 60%, one from 30%: on the Normal level that is 14, 9 and 5 out of 15.</li>
+    <li>The result card shows each flag you missed with its state. Your best score on each level and your streak of days stay in your browser.</li>
+    <li>"Describe the flag in words" adds a written description under the picture, for a screen reader or a slow connection. It never names the state.</li>
   </ul>
 
   <h2>Read the odd element, not the color</h2>
-  <p>Sorting by background color gets you nowhere here, because dark blue dominates the deck. Sort by the feature nothing else carries.</p>
+  <p>Sorting by background color gets you nowhere: about half of the 50 flags have a blue field. Look for the feature no other flag carries.</p>
   <ul>
-    <li><strong>Ohio</strong> is the only flag described by its shape. It is a swallowtail pennant rather than a rectangle.</li>
-    <li><strong>Hawaii</strong> is the only one carrying a Union Jack, alongside eight horizontal stripes.</li>
-    <li><strong>Maryland</strong> is the only heraldic pattern, yellow and black quartered against red and white.</li>
-    <li><strong>New Mexico</strong> is the only flag reduced to a single symbol, the red Zia sun on yellow.</li>
+    <li><strong>Ohio</strong> is the only state flag that is not a rectangle. It is a swallowtail pennant.</li>
+    <li><strong>Hawaii</strong> is the only one carrying the Union Jack, next to eight horizontal stripes.</li>
+    <li><strong>Maryland</strong> is the only one based on English heraldry: the black and gold arms of the Calverts quartered with the red and white of the Crosslands.</li>
+    <li><strong>New Mexico</strong> comes down to one symbol, the red Zia sun on yellow.</li>
     <li><strong>Alaska</strong> is the only constellation, the Big Dipper with the North Star.</li>
-    <li><strong>Alabama</strong> is the only bare diagonal cross, crimson on plain white with nothing added.</li>
+    <li><strong>Alabama</strong> is a crimson diagonal cross on white with nothing added. Florida has the same cross with the state seal in the middle.</li>
   </ul>
-  <p>Two animals appear in the deck and they are easy to swap. California's bear walks across a white field beside the words California Republic. Wyoming's bison is white on blue and carries the state seal on its side. If the clue pairs an animal with a seal, it is Wyoming. Utah's flag changed in March 2024: the old seal on dark blue gave way to a gold beehive in a blue hexagon, on a white band between blue and red.</p>
-  <p>The single most useful rule in this game concerns <strong>New York</strong>. Plenty of American state flags are a seal on a dark blue field, but New York is the only one of them in this deck. When a clue offers nothing beyond a state seal on dark blue, the answer is New York every time.</p>
+  <p>Two flags turn on a large animal and are easy to swap. California's grizzly bear walks across a white field above the words California Republic. Wyoming's bison is a white silhouette on blue, with the state seal on its side, inside a red border. Utah's flag changed in March 2024: the old seal on dark blue gave way to a gold beehive in a blue hexagon, on a white band between blue and red.</p>
 
-  <h2>The fifteen flags in the deck</h2>
+  <h2>Telling the seal flags apart</h2>
+  <p>A seal or a coat of arms on a blue field is the most common design, and it is where lives are lost. Three habits sort most of them.</p>
+  <ul>
+    <li><strong>Read the flag.</strong> Kansas, Montana, Oregon and Wisconsin write their name in large letters; Idaho, Maine, North Dakota, South Dakota, Kentucky and Vermont carry it on a ribbon or around the seal.</li>
+    <li><strong>Look at who holds the shield.</strong> Liberty and blindfolded Justice are New York. Two black horses are Pennsylvania. An elk and a moose are Michigan. A farmer and a sailor beside a pine tree are Maine.</li>
+    <li><strong>Find the one object.</strong> Three grapevines are Connecticut, a pelican feeding its chicks is Louisiana, a ship being built inside a laurel wreath is New Hampshire, and a woman warrior standing over a fallen king is Virginia.</li>
+  </ul>
+  <p>Four more seal flags are not blue: Illinois and Massachusetts are white, New Jersey is buff and Washington is dark green, the only green field among the 50.</p>
+
+  <h2>The flags are the current ones</h2>
+  <p>The game shows the flags in force in December 2026. Three are recent: Mississippi's magnolia (January 2021), Utah's beehive (March 2024) and Minnesota's eight-pointed star on two blues (May 2024). Maine voters kept their coat of arms flag in November 2024, and Illinois kept its flag after a public vote in 2025. Massachusetts has been working on a new design since 2024 and has not adopted one, so the game shows the white flag with the blue shield. Oregon's flag has a different back, a beaver: the game shows the front.</p>
+
+  <h2>The 20 flags of the Easy level</h2>
   <div class="tw"><table>
-    <thead><tr><th>Give away element</th><th>State</th></tr></thead>
+    <thead><tr><th>State</th><th>Give away element</th></tr></thead>
     <tbody>
-      <tr><td>Swallowtail pennant shape</td><td>Ohio</td></tr>
-      <tr><td>Union Jack and eight stripes</td><td>Hawaii</td></tr>
-      <tr><td>Zia sun, red on yellow</td><td>New Mexico</td></tr>
-      <tr><td>Big Dipper and North Star</td><td>Alaska</td></tr>
-      <tr><td>Palmetto tree and crescent</td><td>South Carolina</td></tr>
-      <tr><td>Gold beehive in a blue hexagon</td><td>Utah</td></tr>
-      <tr><td>Walking bear</td><td>California</td></tr>
-      <tr><td>White bison</td><td>Wyoming</td></tr>
-      <tr><td>Single white star beside stripes</td><td>Texas</td></tr>
-      <tr><td>Three stars in a blue circle</td><td>Tennessee</td></tr>
-      <tr><td>Copper star with rays</td><td>Arizona</td></tr>
-      <tr><td>The letter C</td><td>Colorado</td></tr>
-      <tr><td>Crimson diagonal cross</td><td>Alabama</td></tr>
-      <tr><td>Quartered heraldic arms</td><td>Maryland</td></tr>
-      <tr><td>Seal on dark blue, nothing else</td><td>New York</td></tr>
+      <tr><td>Alabama</td><td>Crimson diagonal cross on white</td></tr>
+      <tr><td>Alaska</td><td>Big Dipper and North Star</td></tr>
+      <tr><td>Arizona</td><td>Copper star over red and yellow rays</td></tr>
+      <tr><td>Arkansas</td><td>White diamond ringed by stars, on red</td></tr>
+      <tr><td>California</td><td>Walking grizzly bear</td></tr>
+      <tr><td>Colorado</td><td>Red letter C around a golden disc</td></tr>
+      <tr><td>Hawaii</td><td>Union Jack and eight stripes</td></tr>
+      <tr><td>Maryland</td><td>Black and gold quartered with red and white</td></tr>
+      <tr><td>Minnesota</td><td>White eight-pointed star on two blues</td></tr>
+      <tr><td>Mississippi</td><td>White magnolia between two red bands</td></tr>
+      <tr><td>New Mexico</td><td>Red Zia sun on yellow</td></tr>
+      <tr><td>North Carolina</td><td>White star between the letters N and C</td></tr>
+      <tr><td>Ohio</td><td>Swallowtail pennant</td></tr>
+      <tr><td>Rhode Island</td><td>Gold anchor in a circle of stars</td></tr>
+      <tr><td>South Carolina</td><td>Palmetto tree and crescent</td></tr>
+      <tr><td>Tennessee</td><td>Three stars in a blue circle</td></tr>
+      <tr><td>Texas</td><td>One white star beside white and red bars</td></tr>
+      <tr><td>Utah</td><td>Gold beehive in a blue hexagon</td></tr>
+      <tr><td>Washington</td><td>Portrait of George Washington on green</td></tr>
+      <tr><td>Wyoming</td><td>White bison inside a red border</td></tr>
     </tbody>
   </table></div>
 
   <h2>Keep drilling</h2>
   <div class="nx">
-    <a href="/learn/state-flags/">All 50 state flags described</a>
+    <a href="/learn/state-flags/">All 50 state flags in pictures</a>
     <a href="/learn/state-quarters/">The 50 state quarters</a>
     <a href="/play/state-symbols/">State Symbols Quiz</a>
     <a href="/play/state-mottos/">State Mottos Quiz</a>
@@ -331,7 +477,15 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
     <h2>Frequently asked questions</h2>
     <details>
       <summary>How do you play State Flags Quiz?</summary>
-      <p>Identify a state from its flag description. Scores tracked locally; streak preserved across days.</p>
+      <p>A state flag appears with four state names: pick the state it belongs to. Easy draws 10 of the 20 most distinctive flags, Normal draws 15 flags, and All 50 shows every flag once with five lives. Your best score on each level and your streak stay in your browser.</p>
+    </details>
+    <details>
+      <summary>Which flags are in the game?</summary>
+      <p>The 50 state flags in force in December 2026, including Mississippi's 2021 magnolia flag and the Utah and Minnesota flags adopted in 2024. Oregon's two-sided flag shows its front.</p>
+    </details>
+    <details>
+      <summary>Can I play without seeing the pictures?</summary>
+      <p>Yes. The button Describe the flag in words adds a written description under each flag that never names the state, and screen readers read it out.</p>
     </details>
     <details>
       <summary>Is this game free?</summary>

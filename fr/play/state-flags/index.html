@@ -17,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#FFFFFF">
   <title>Quiz drapeaux des États américains | Statedoku</title>
-  <meta name="description" content="Identifie l'État à partir de la description de son drapeau. Jeu gratuit dans le navigateur, sans inscription, jouable en une minute.">
+  <meta name="description" content="Reconnais l'État à son drapeau : les 50 drapeaux actuels des États américains, trois niveaux. Jeu gratuit dans le navigateur, sans inscription.">
   <meta name="keywords" content="quiz drapeaux etats americains">
   <meta name="robots" content="index, follow, max-image-preview:large">
 
@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="/css/play.css?v=1">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Quiz Drapeaux d'États">
-  <meta property="og:description" content="Identifie l'État à partir de la description de son drapeau.">
+  <meta property="og:description" content="Reconnais l'État à son drapeau. Les 50 drapeaux actuels, trois niveaux.">
   <meta property="og:url" content="https://statedoku.com/fr/play/state-flags/">
   <meta property="og:image" content="https://statedoku.com/og/og-play-state-flags-fr.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -45,7 +45,7 @@
   <meta property="og:locale" content="fr_FR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Quiz Drapeaux d'États">
-  <meta name="twitter:description" content="Identifie l'État à partir de la description de son drapeau.">
+  <meta name="twitter:description" content="Reconnais l'État à son drapeau. Les 50 drapeaux actuels, trois niveaux.">
   <meta name="twitter:image" content="https://statedoku.com/og/og-play-state-flags-fr.jpg">
   <style>
     .hub-hero{max-width:880px;margin:24px auto 14px;padding:0 18px;text-align:center}
@@ -120,9 +120,30 @@
     .autocomplete-list{max-height:160px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;margin-top:4px;background:#fff;display:none}
     .autocomplete-list.show{display:block}
     .autocomplete-item{padding:8px 12px;cursor:pointer;font-weight:600;color:var(--text)}
-    .autocomplete-item:hover,.autocomplete-item.active{background:#F8FAFC;color:var(--navy)}</style>
+    .autocomplete-item:hover,.autocomplete-item.active{background:#F8FAFC;color:var(--navy)}
+    /* State Flags: the picture, its level buttons and its written alternative */
+    #g-modes{flex-wrap:nowrap;margin:4px 0 10px}
+    #g-modes .diff{flex:1 1 0;max-width:190px;min-height:46px;padding:6px 8px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-family:inherit}
+    #g-modes .diff span{font-weight:600;font-size:.72rem;opacity:.85;margin-top:2px}
+    #g-modes .diff:disabled{opacity:.5;cursor:default}
+    #g-modes .diff:focus-visible,.flag-desc-btn:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+    .flag-card{background:#F8FAFC;border:1px solid var(--border);border-radius:14px;padding:10px 12px 6px;margin:6px 0 8px;text-align:center}
+    .flag-card .qlbl{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--text-3);margin-bottom:8px}
+    .flag-stage{height:clamp(150px,46vw,230px);display:flex;align-items:center;justify-content:center}
+    .flag-stage img{display:block;flex:none;border:1px solid #CBD5E1;background:#fff;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+    .flag-stage img.nb{border-color:transparent;background:none}
+    .flag-stage.loading img{background:#E2E8F0;animation:flag-pulse 1s ease-in-out infinite alternate}
+    .flag-stage.loading img.nb{background:none}
+    @keyframes flag-pulse{from{opacity:.5}to{opacity:1}}
+    @media (prefers-reduced-motion:reduce){.flag-stage.loading img{animation:none}}
+    .flag-idle{margin:0 auto;max-width:300px;color:var(--text-2);font-weight:700;font-size:.95rem;line-height:1.45}
+    .flag-desc-btn{margin-top:4px;min-height:40px;padding:6px 10px;background:none;border:0;color:var(--navy);font:inherit;font-size:.8rem;font-weight:700;text-decoration:underline;cursor:pointer}
+    .flag-desc{margin:2px 0 6px;min-height:4.4em;text-align:left;font-size:.9rem;line-height:1.45;color:var(--text)}
+    .sdp-page .sdp-review .qs{width:84px;height:auto}
+    .sdp-page .sdp-review .qs img{display:block;width:84px;height:auto;border:1px solid #CBD5E1;background:#fff}
+    .sdp-page .sdp-review .qs img.nb{border-color:transparent;background:none}</style>
 
-  <script type="application/ld+json" data-page-dates>{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://statedoku.com/fr/play/state-flags/#webpage", "url": "https://statedoku.com/fr/play/state-flags/", "name": "Quiz drapeaux des États américains", "inLanguage": "fr", "datePublished": "2026-06-26", "dateModified": "2026-12-07", "author": {"@type": "Person", "name": "Moses Tounby", "url": "https://statedoku.com/about/"}, "publisher": {"@type": "Organization", "name": "Statedoku", "url": "https://statedoku.com/", "logo": {"@type": "ImageObject", "url": "https://statedoku.com/apple-touch-icon.png", "width": 180, "height": 180}, "sameAs": ["https://x.com/statedoku", "https://www.tiktok.com/@statedoku", "https://www.youtube.com/@Statedoku"]}, "isPartOf": {"@type": "WebSite", "name": "Statedoku", "url": "https://statedoku.com/"}, "description": "Identifie l'État à partir de la description de son drapeau. Jeu gratuit dans le navigateur, sans inscription, jouable en une minute."}</script>
+  <script type="application/ld+json" data-page-dates>{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://statedoku.com/fr/play/state-flags/#webpage", "url": "https://statedoku.com/fr/play/state-flags/", "name": "Quiz drapeaux des États américains", "inLanguage": "fr", "datePublished": "2026-06-26", "dateModified": "2026-12-07", "author": {"@type": "Person", "name": "Moses Tounby", "url": "https://statedoku.com/about/"}, "publisher": {"@type": "Organization", "name": "Statedoku", "url": "https://statedoku.com/", "logo": {"@type": "ImageObject", "url": "https://statedoku.com/apple-touch-icon.png", "width": 180, "height": 180}, "sameAs": ["https://x.com/statedoku", "https://www.tiktok.com/@statedoku", "https://www.youtube.com/@Statedoku"]}, "isPartOf": {"@type": "WebSite", "name": "Statedoku", "url": "https://statedoku.com/"}, "description": "Reconnais l'État à son drapeau : les 50 drapeaux actuels des États américains, trois niveaux. Jeu gratuit dans le navigateur, sans inscription."}</script>
 </head>
 <body class="legal-body">
 <header>
@@ -136,7 +157,7 @@
   "@context": "https://schema.org",
   "@type": "Game",
   "name": "Quiz Drapeaux d'États",
-  "description": "Identifie l'État à partir de la description de son drapeau.",
+  "description": "Reconnais l'État à son drapeau. Les 50 drapeaux actuels, trois niveaux.",
   "url": "https://statedoku.com/fr/play/state-flags/",
   "genre": "Geography Quiz",
   "gamePlatform": "Web Browser",
@@ -148,31 +169,38 @@
   },
   "image": "https://statedoku.com/og/og-play-state-flags-fr.jpg"
 }</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Comment joue-t-on à Quiz Drapeaux d'États ?","acceptedAnswer":{"@type":"Answer","text":"Identifie l'État à partir de la description de son drapeau. Scores enregistrés localement ; série conservée d'un jour à l'autre."}},{"@type":"Question","name":"Le jeu est-il gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui, 100% gratuit, sans inscription, sans pub."}},{"@type":"Question","name":"Fonctionne-t-il sur mobile ?","acceptedAnswer":{"@type":"Answer","text":"Oui, entièrement adapté téléphone, tablette et bureau."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Comment joue-t-on à Quiz Drapeaux d'États ?","acceptedAnswer":{"@type":"Answer","text":"Un drapeau d'État s'affiche avec quatre noms d'États : choisis le bon. Facile tire 10 des 20 drapeaux les plus reconnaissables, Normal en tire 15, et Les 50 montre chaque drapeau une fois avec cinq vies. Ton record à chaque niveau et ta série restent dans ton navigateur."}},{"@type":"Question","name":"Quels drapeaux sont dans le jeu ?","acceptedAnswer":{"@type":"Answer","text":"Les 50 drapeaux d'État en vigueur en décembre 2026, dont le drapeau au magnolia du Mississippi (2021) et ceux de l'Utah et du Minnesota adoptés en 2024. Le drapeau de l'Oregon, à deux faces, montre son avers."}},{"@type":"Question","name":"Peut-on jouer sans voir les images ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Le bouton Décrire le drapeau en mots ajoute sous chaque drapeau une description écrite qui ne nomme jamais l'État, et les lecteurs d'écran la lisent."}},{"@type":"Question","name":"Le jeu est-il gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui, 100% gratuit, sans inscription, sans pub."}},{"@type":"Question","name":"Fonctionne-t-il sur mobile ?","acceptedAnswer":{"@type":"Answer","text":"Oui, entièrement adapté téléphone, tablette et bureau."}}]}</script>
 <main class="sdp-page">
   <section class="hub-hero">
-    <span class="hub-chip">FLAGS</span>
+    <span class="hub-chip">DRAPEAUX</span>
     <h1>Quiz Drapeaux d'États</h1>
-    <p class="sub">Identifie l'État à partir de la description de son drapeau.</p>
+    <p class="sub">Reconnais l'État à son drapeau. Les 50 drapeaux actuels, trois niveaux.</p>
   </section>
 
   <div class="game-wrap">
+    <div class="difficulty" id="g-modes" role="group" aria-label="Niveau">
+      <button class="diff" type="button" data-mode="easy" aria-pressed="false"><b>Facile</b><span>10 connus</span></button>
+      <button class="diff active" type="button" data-mode="normal" aria-pressed="true"><b>Normal</b><span>15 drapeaux</span></button>
+      <button class="diff" type="button" data-mode="all" aria-pressed="false"><b>Les 50</b><span>5 vies</span></button>
+    </div>
     <div class="game-panel">
-      <span class="lbl">Manche</span><span class="val" id="g-round">1/15</span>
+      <span class="lbl">Manche</span><span class="val" id="g-round">0/15</span>
       <span class="lbl" style="margin-left:14px">Score</span><span class="val" id="g-score">0</span>
-      <span class="lbl" style="margin-left:14px">Vies</span><span class="val" id="g-lives">❤️❤️❤️</span>
+      <span class="lbl" style="margin-left:14px">Vies</span><span class="val" id="g-lives" role="img" aria-label="3">❤️❤️❤️</span>
     </div>
 
-    <div class="game-card-hero">
+    <div class="flag-card">
       <div class="qlbl">Quel est ce drapeau ?</div>
-      <div class="qval tiny" id="g-prompt"></div>
+      <div class="flag-stage" id="g-stage"><p class="flag-idle">Choisis un niveau et appuie sur Commencer : un drapeau s'affiche, touche l'État auquel il appartient.</p></div>
+      <button type="button" class="flag-desc-btn" id="g-desc-btn" aria-expanded="false" aria-controls="g-desc">Décrire le drapeau en mots</button>
+      <p class="flag-desc" id="g-desc" aria-live="polite" hidden></p>
     </div>
 
-    <div class="feedback" id="g-feedback">&nbsp;</div>
+    <div class="feedback" id="g-feedback" role="status" aria-live="polite">&nbsp;</div>
     <div class="ab-choices" id="g-choices"></div>
 
     <div class="controls">
-      <button class="gbtn gold" id="g-start">Commencer</button>
+      <button class="gbtn gold" id="g-start" type="button">Commencer</button>
     </div>
     <div class="result-card" id="g-result" style="display:none"></div>
     <div class="gc-share-wrap"><span>Profs : partage ce jeu avec ta classe.</span><a class="gc-share" href="https://classroom.google.com/share?url=https%3A%2F%2Fstatedoku.com%2Ffr%2Fplay%2Fstate-flags%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l2.5 3H14l-2-2.4L10 20H7.5L10 17H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4zm3 2h6v1.6H7V8zm0 3h10v1.6H7V11z"/></svg>Partager sur Google Classroom</a></div>
@@ -180,69 +208,170 @@
 
   <script>
   (function(){
-    
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+    function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:rootEl,score:score,total:total,T:T_,slug:slug,prefix:sharePrefix};if(extra)for(var k in extra)o[k]=extra[k];if(window.SDPlay){window.SDPlay.finish(o);return;}if(rootEl._done)return;rootEl._done=true;rootEl.style.display='block';rootEl.innerHTML='<h2>'+(score>=total*.3?T_.wellDone:T_.gameOver)+'</h2><div style="font-size:1.05rem;margin-bottom:6px"><strong>'+score+'/'+total+'</strong></div>'+'<div style="margin-top:10px"><button class="gbtn gold" onclick="window.location.reload()">'+T_.tryAgain+'</button></div>';}
 
-    const ITEMS = [{"prompt":"Croix rouge de Saint-André sur blanc","answer":"AL","distractors":["AK","AZ","AR","CA","CO","CT","DE","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"]},{"prompt":"Grande Ourse + étoile polaire sur bleu","answer":"AK"},{"prompt":"Étoile cuivre, rayons rouges/jaunes, bleu bas","answer":"AZ"},{"prompt":"Ours marchant + \"California Republic\"","answer":"CA"},{"prompt":"Bandes bleu/blanc/bleu + \"C\" rouge à centre jaune","answer":"CO"},{"prompt":"Union Jack + 8 bandes horizontales","answer":"HI"},{"prompt":"Motif héraldique jaune/noir + rouge/blanc","answer":"MD"},{"prompt":"Soleil rouge (Zia) sur jaune","answer":"NM"},{"prompt":"Sceau d'État sur bleu foncé","answer":"NY","distractors":["AL","AK","AZ","AR","CA","CO","FL","HI","IN","MD","MA","MS","NM","NC","OH","RI","SC","TN","TX"]},{"prompt":"Forme fanion (unique !)","answer":"OH"},{"prompt":"Palmier + croissant sur indigo","answer":"SC"},{"prompt":"3 étoiles dans cercle bleu sur rouge","answer":"TN"},{"prompt":"Lone Star (blanche) sur bleu + bandes rouge/blanc","answer":"TX"},{"prompt":"Ruche dorée dans un hexagone bleu + bandes bleue, blanche et rouge","answer":"UT"},{"prompt":"Bison blanc sur bleu + sceau d'État","answer":"WY"}];
+    // FLAGS: state -> [image name, width, height, written description, 1 if a
+    // full rectangle]. The image name says nothing about the state, and the
+    // description never names it: both are in front of the player before the
+    // answer. EASY: the 20 distinctive flags. LOOK: groups of flags that
+    // resemble each other, where the wrong choices come from. REGION: the
+    // census region, the next source of wrong choices.
+    /* flags-data: written by scripts/play/build-flags.cjs from scripts/play/flags.json. Do not edit here. */
+    const FLAGS = {"AL":["6a2e0ff0",480,320,"Une croix diagonale cramoisie sur un fond blanc uni. Rien d'autre.",1],"AK":["89fb6820",480,339,"Huit étoiles dorées sur un bleu foncé : sept dessinent la Grande Ourse et une plus grande, l'étoile Polaire, se trouve dans le coin supérieur droit.",1],"AZ":["4726e5e3",480,320,"La moitié haute porte treize rayons rouges et jaunes, la moitié basse est bleue unie, et une étoile cuivrée occupe le centre.",1],"AR":["17708f92",480,320,"Un fond rouge avec un losange blanc bordé d'une bande bleue à 25 étoiles blanches. Dans le losange, le nom de l'État en bleu, une étoile bleue au-dessus et trois en dessous.",1],"CA":["037dc631",480,320,"Un fond blanc avec un grizzly brun qui marche sur une bande d'herbe, une étoile rouge dans le coin supérieur gauche, deux mots en brun sous l'ours (le premier est le nom de l'État) et une bande rouge en bas.",1],"CO":["d3f7dbad",480,320,"Trois bandes horizontales, bleue, blanche et bleue. Par-dessus, à gauche du centre, une grande lettre C rouge qui entoure un disque doré.",1],"CT":["39a22ebc",480,378,"Un fond bleu. Au centre, un écu blanc ouvragé portant trois pieds de vigne et, dessous, un ruban blanc avec la devise latine Qui transtulit sustinet.",1],"DE":["28ff5890",480,320,"Un fond bleu-gris avec un losange chamois. Dans le losange, des armoiries encadrées par un fermier et un soldat, un navire au-dessus de l'écu. Sous le losange, la date December 7, 1787.",1],"FL":["da40e376",480,320,"Une croix diagonale rouge sur fond blanc, avec au centre un sceau rond montrant une femme qui répand des fleurs sur un rivage, un palmier et un bateau à vapeur devant un soleil levant.",1],"GA":["93e1aa14",480,300,"Trois bandes horizontales, rouge, blanche et rouge. En haut à gauche, un carré bleu avec une arche dorée sur trois piliers, les mots In God We Trust et un cercle de treize étoiles blanches.",1],"HI":["4dcd8350",480,240,"Huit bandes horizontales qui alternent blanc, rouge et bleu, avec l'Union Jack britannique dans le coin supérieur gauche.",1],"ID":["57031e03",480,378,"Un fond bleu avec au centre un sceau rond où une femme et un mineur encadrent un écu. Dessous, une banderole rouge bordée d'or porte le nom de l'État.",1],"IL":["9801afbc",480,288,"Un fond blanc. Un pygargue perché sur un rocher tient un écu à étoiles et rayures et un ruban rouge dans son bec, devant un soleil qui se lève sur l'eau. Le nom de l'État est écrit en bleu dessous.",1],"IN":["22527362",480,320,"Un fond bleu avec une torche dorée. Autour, un cercle extérieur de treize étoiles dorées et un demi-cercle intérieur de cinq, et au-dessus de la flamme une étoile plus grande sous le nom de l'État.",1],"IA":["f442ccbf",480,321,"Trois bandes verticales, bleue, blanche et rouge, la blanche plus large. Sur le blanc, un aigle porte un ruban bleu avec une devise sur les libertés et les droits, au-dessus du nom de l'État en rouge.",1],"KS":["f70e3308",480,288,"Un fond bleu foncé. Au centre, un sceau rond avec un paysage sous un soleil levant et la devise latine Ad astra per aspera. Au-dessus du sceau, un tournesol ; dessous, le nom de l'État en grandes lettres dorées.",1],"KY":["12489b5b",480,253,"Un fond bleu marine. Au centre, un sceau où deux hommes se serrent la main, avec la devise United we stand, divided we fall. Les mots qui l'entourent nomment le commonwealth, au-dessus de tiges de verge d'or.",1],"LA":["49d139dc",480,311,"Un fond bleu avec un pélican blanc dans son nid qui nourrit trois petits, trois gouttes de sang sur la poitrine. Sous le nid, un ruban blanc porte les mots Union Justice Confidence.",1],"ME":["52515021",480,378,"Un fond bleu avec des armoiries : un écu avec un pin et un élan couché à son pied, un fermier avec une faux d'un côté et un marin appuyé sur une ancre de l'autre. Une étoile et le mot Dirigo au-dessus, le nom de l'État sur un ruban dessous.",1],"MD":["d1a25b12",480,320,"Quatre quartiers. Deux portent un motif noir et or coupé par une diagonale, les deux autres une croix rouge et blanche aux extrémités arrondies en trèfle.",1],"MA":["77cfbe03",480,288,"Un fond blanc avec un écu bleu. Sur l'écu, un Amérindien doré tenant un arc et une flèche, et une étoile blanche. Au-dessus de l'écu, un bras qui tient une épée ; autour, un ruban bleu avec une devise latine.",1],"MI":["66fef571",480,320,"Un fond bleu foncé avec des armoiries : un écu bleu clair avec le mot Tuebor et un homme debout sur un rivage au lever du soleil, tenu par un wapiti et un élan, un pygargue au sommet. Des devises latines sur un ruban rouge en haut et un ruban blanc en bas.",1],"MN":["74dc9a34",480,288,"Deux bleus et une étoile. La partie gauche est bleu foncé et se termine par une encoche, avec une étoile blanche à huit branches ; le reste du drapeau est bleu clair. Ni texte ni sceau.",1],"MS":["7ccee615",480,288,"Une large bande verticale bleu foncé au milieu, un fin liseré doré de chaque côté et des bandes rouges aux deux extrémités. Sur le bleu, une fleur de magnolia blanche entourée de vingt étoiles blanches, une étoile dorée en haut et les mots In God We Trust.",1],"MO":["5530a6b2",480,280,"Trois bandes horizontales, rouge, blanche et bleue. Au centre, un anneau bleu de 24 étoiles blanches autour d'armoiries tenues par deux grizzlys.",1],"MT":["88b310d3",480,320,"Un fond bleu avec le nom de l'État en capitales dorées en haut. Dessous, un sceau rond avec une charrue, une pioche et une pelle devant des montagnes, une chute d'eau et un lever de soleil, et la devise Oro y plata.",1],"NE":["1c3fb9b7",480,288,"Un fond bleu avec un grand sceau rond or et argent : un forgeron à son enclume, un bateau à vapeur sur une rivière, un train qui file vers les montagnes. Le pourtour porte le nom de l'État et la date March 1st 1867.",1],"NV":["00a4b0db",480,320,"Un fond bleu cobalt, vide sauf dans le coin supérieur gauche : une étoile blanche entre deux branches d'armoise, une banderole dorée au-dessus avec les mots Battle Born, et le nom de l'État sous l'étoile.",1],"NH":["8977d187",480,320,"Un fond bleu avec un sceau rond montrant un navire de guerre à voiles en chantier devant un soleil levant, entouré d'une couronne de laurier à neuf étoiles dorées. Le pourtour du sceau porte le nom de l'État et 1776.",1],"NJ":["46f07594",480,288,"Un fond chamois, orange pâle, avec des armoiries : un écu bleu à trois charrues, une tête de cheval au-dessus, une femme debout de chaque côté, et un ruban portant Liberty and Prosperity et l'année 1776.",1],"NM":["201c4f11",480,320,"Un fond jaune avec au centre un symbole solaire rouge : un cercle et quatre groupes de quatre rayons vers le haut, le bas, la gauche et la droite.",1],"NY":["29599218",480,240,"Un fond bleu foncé avec des armoiries : un écu où le soleil se lève derrière des montagnes au-dessus d'un fleuve avec deux navires, tenu par la Liberté à gauche et la Justice aux yeux bandés avec sa balance à droite, un aigle sur un globe au sommet. Le ruban porte Excelsior et E pluribus unum.",1],"NC":["3e0702ef",480,320,"Une bande verticale bleue à gauche avec une étoile blanche entre les lettres dorées N et C, et deux banderoles dorées datées May 20th 1775 et April 12th 1776. Le reste se partage en deux bandes horizontales, rouge au-dessus du blanc.",1],"ND":["4a3e13d7",480,379,"Un fond bleu foncé avec un pygargue aux ailes déployées qui tient un rameau d'olivier et des flèches, un écu rayé sur la poitrine. Au-dessus, treize étoiles sous un soleil rayonnant ; dessous, une banderole rouge avec le nom de l'État.",1],"OH":["aa20cfef",480,296,"Pas un rectangle : un fanion à deux pointes. Cinq bandes, trois rouges et deux blanches, et un triangle bleu côté hampe avec dix-sept étoiles blanches autour d'un cercle blanc à centre rouge.",0],"OK":["71bddf93",480,320,"Un fond bleu ciel avec un bouclier rond en peau, couleur fauve, garni de sept plumes d'aigle. En travers du bouclier, un calumet de la paix et un rameau d'olivier. Le nom de l'État en blanc dessous.",1],"OR":["5dc4c692",480,320,"Un fond bleu marine où tout est doré : les mots State of et le nom de l'État en haut, au milieu un écu surmonté d'un aigle et entouré de 33 étoiles, et l'année 1859 en bas.",1],"PA":["a5aa14d0",480,351,"Un fond bleu foncé avec des armoiries : un écu avec un navire, une charrue et trois gerbes de blé, un aigle au sommet et un cheval noir cabré de chaque côté. Un ruban rouge dessous porte Virtue, Liberty and Independence.",1],"RI":["3c81b6ba",480,422,"Un fond blanc avec une ancre dorée au centre, un ruban bleu dessous avec le mot Hope, et un cercle de treize étoiles dorées autour.",1],"SC":["3b83f06f",480,320,"Un fond indigo foncé avec un palmier nain blanc au centre et un croissant blanc dans le coin supérieur gauche.",1],"SD":["36400433",480,300,"Un fond bleu ciel. Au centre, le sceau de l'État dans un soleil doré aux rayons pointus. Des lettres dorées en font le tour : le nom de l'État en haut, The Mount Rushmore State en bas.",1],"TN":["03d854bf",480,288,"Un fond rouge avec au centre un cercle bleu contenant trois étoiles blanches. À l'extrémité droite, un fin liseré blanc et une barre verticale bleue.",1],"TX":["4902a181",480,320,"Une bande verticale bleue à gauche avec une seule étoile blanche à cinq branches. Le reste se partage en deux bandes horizontales, blanche au-dessus du rouge.",1],"UT":["e373c33f",480,288,"Trois bandes : bleu foncé en haut, blanc au milieu avec un bord en dents de scie comme des sommets enneigés, rouge en bas. Au centre, un hexagone bleu cerné d'or contient une ruche dorée avec une petite étoile blanche dessous.",1],"VT":["74647b00",480,288,"Un fond bleu avec des armoiries : un grand pin, une vache et des gerbes de blé devant des montagnes, une tête de cerf au sommet, des branches de pin de chaque côté, et un ruban rouge portant Freedom and Unity autour du nom de l'État.",1],"VA":["305a9396",480,320,"Un fond bleu profond avec un disque blanc au centre. Dessus, une guerrière armée d'une lance se tient au-dessus d'un roi à terre dont la couronne est tombée, au-dessus de la devise Sic semper tyrannis. Le nom de l'État est écrit en haut du disque.",1],"WA":["177849a3",480,300,"Un fond vert foncé avec un sceau rond au centre : le portrait du premier président des États-Unis sur fond bleu clair, dans un anneau doré qui porte le nom de l'État et l'année 1889.",1],"WV":["ef77b116",480,253,"Un fond blanc avec une bordure bleu foncé. Au centre, des armoiries où un fermier et un mineur encadrent un rocher, dans une couronne de rhododendron, sous un ruban rouge qui porte le nom de l'État.",1],"WI":["77aa3bea",480,320,"Un fond bleu avec le nom de l'État en capitales blanches en haut et l'année 1848 en bas. Entre les deux, des armoiries tenues par un marin et un mineur, avec un blaireau au sommet et le mot Forward.",1],"WY":["ad9383bc",480,336,"Un fond bleu foncé avec une bordure intérieure blanche et une bordure extérieure rouge. Au centre, la silhouette blanche d'un bison avec le sceau de l'État sur le flanc.",1]};
+    const EASY = ["AL","AK","AZ","AR","CA","CO","HI","MD","MN","MS","NM","NC","OH","RI","SC","TN","TX","UT","WA","WY"];
+    const LOOK = [["CT","ID","KS","KY","LA","ME","MI","MT","NE","NH","NY","ND","OR","PA","SD","VT","VA","WI"],["IL","MA","NJ","WA","WV","DE","RI"],["AL","FL"],["TX","NC","TN","GA","MS","AR","MO","IA","OH"],["AZ","NM","CO","UT","CA","WY"],["AK","IN","SC","NV","OK","MN"],["HI","MD","GA","MS"]];
+    const REGION = {"AL":"s","AK":"w","AZ":"w","AR":"s","CA":"w","CO":"w","CT":"n","DE":"s","FL":"s","GA":"s","HI":"w","ID":"w","IL":"m","IN":"m","IA":"m","KS":"m","KY":"s","LA":"s","ME":"n","MD":"s","MA":"n","MI":"m","MN":"m","MS":"s","MO":"m","MT":"w","NE":"m","NV":"w","NH":"n","NJ":"n","NM":"w","NY":"n","NC":"s","ND":"m","OH":"m","OK":"s","OR":"w","PA":"n","RI":"n","SC":"s","SD":"m","TN":"s","TX":"s","UT":"w","VT":"n","VA":"s","WA":"w","WV":"s","WI":"m","WY":"w"};
+    /* /flags-data */
     const NAMES = {"AL":"Alabama","AK":"Alaska","AZ":"Arizona","AR":"Arkansas","CA":"Californie","CO":"Colorado","CT":"Connecticut","DE":"Delaware","FL":"Floride","GA":"Géorgie","HI":"Hawaï","ID":"Idaho","IL":"Illinois","IN":"Indiana","IA":"Iowa","KS":"Kansas","KY":"Kentucky","LA":"Louisiane","ME":"Maine","MD":"Maryland","MA":"Massachusetts","MI":"Michigan","MN":"Minnesota","MS":"Mississippi","MO":"Missouri","MT":"Montana","NE":"Nebraska","NV":"Nevada","NH":"Nouveau-Hampshire","NJ":"New Jersey","NM":"Nouveau-Mexique","NY":"New York","NC":"Caroline du Nord","ND":"Dakota du Nord","OH":"Ohio","OK":"Oklahoma","OR":"Oregon","PA":"Pennsylvanie","RI":"Rhode Island","SC":"Caroline du Sud","SD":"Dakota du Sud","TN":"Tennessee","TX":"Texas","UT":"Utah","VT":"Vermont","VA":"Virginie","WA":"Washington","WV":"Virginie-Occidentale","WI":"Wisconsin","WY":"Wyoming"};
     const SHARE_PREFIX = "🏳️";
-    const T_ = {"round":"Manche","score":"Score","lives":"Vies","start":"Commencer","tryAgain":"Rejouer","share":"Partager","wellDone":"Bravo !","gameOver":"Terminé","easy":"Facile","normal":"Normal","hard":"Difficile","submit":"Valider","skip":"Passer","categories":"Catégories","solved":"Résolu","mistakes":"Erreurs","pick4":"Choisis 4 États qui partagent une catégorie","placeholder":"Tape un nom d’État…"};
-    const TOTAL = 15;
-    let queue=[],round=0,score=0,lives=3,answered=false;
+    const T_ = {"round":"Manche","score":"Score","lives":"Vies","start":"Commencer","tryAgain":"Rejouer","share":"Partager","wellDone":"Bravo !","gameOver":"Terminé","easy":"Facile","normal":"Normal","hard":"Difficile","submit":"Valider","skip":"Passer","categories":"Catégories","solved":"Résolu","mistakes":"Erreurs","pick4":"Choisis 4 États qui partagent une catégorie","placeholder":"Tape un nom d’État…","flagAlt":"Un drapeau d'État : lequel est-ce ?","flagOf":"Drapeau : {s}","right":"Bonne réponse : {s}","wrong":"C'était : {s}","descShow":"Décrire le drapeau en mots","descHide":"Masquer la description","imgFail":"L'image ne s'est pas chargée. Lis la description ci-dessous.","livesLeft":"{n} vies sur {m}"};
+    const MODES = {easy:{n:10,lives:3},normal:{n:15,lives:3},all:{n:50,lives:5}};
+    const ALL = Object.keys(FLAGS);
+    let mode='normal',queue=[],round=0,total=15,score=0,lives=3,maxLives=3,answered=false,playing=false,cur=null;
+    let descOn=false,forceDesc=false,timer=0,slowTimer=0;
     const $ = id => document.getElementById(id);
+    const src = c => '/img/flags/'+FLAGS[c][0]+'.webp';
+    // Two conveniences kept on this device: the level and the written
+    // descriptions. The game works the same without them.
+    try{descOn=localStorage.getItem('sds_flags_desc')==='1';const m=localStorage.getItem('sds_flags_mode');if(MODES[m])mode=m;}catch(e){}
 
-    function pickQueue(){return shuffle(ITEMS).slice(0,TOTAL);}
-
+    function pickQueue(){
+      if(mode==='easy')return shuffle(EASY).slice(0,MODES.easy.n);
+      if(mode==='all')return shuffle(ALL);
+      const rest=ALL.filter(c=>EASY.indexOf(c)<0);
+      return shuffle(shuffle(EASY).slice(0,7).concat(shuffle(rest).slice(0,8)));
+    }
+    // Three wrong states. Easy: anywhere. Normal: up to two lookalikes, then
+    // the same region. All 50: up to three lookalikes, then the same region.
+    function distractors(c){
+      const out=[];
+      const add=(pool,max)=>{shuffle(pool).forEach(x=>{if(out.length<max&&x!==c&&out.indexOf(x)<0)out.push(x);});};
+      if(mode!=='easy'){
+        let look=[];LOOK.forEach(g=>{if(g.indexOf(c)>=0)look=look.concat(g);});
+        add(look,mode==='all'?3:2);
+        add(ALL.filter(x=>REGION[x]===REGION[c]),3);
+      }
+      add(ALL,3);
+      return out;
+    }
+    function drawLives(){
+      const el=$('g-lives');
+      el.textContent='❤️'.repeat(Math.max(0,lives))+'\u{1F90D}'.repeat(Math.max(0,maxLives-lives));
+      el.setAttribute('aria-label',T_.livesLeft.replace('{n}',Math.max(0,lives)).replace('{m}',maxLives));
+    }
+    // The picture gets its final size before it arrives: nothing moves when it lands.
+    function fit(){
+      const img=$('g-flag');if(!img||!cur)return;
+      const st=$('g-stage'),f=FLAGS[cur];
+      const k=Math.min((st.clientWidth-2)/f[1],(st.clientHeight-2)/f[2]);
+      img.style.width=Math.max(1,Math.floor(f[1]*k))+'px';img.style.height=Math.max(1,Math.floor(f[2]*k))+'px';
+    }
+    function setDesc(){
+      const btn=$('g-desc-btn'),p=$('g-desc'),on=(descOn||forceDesc)&&!!cur;
+      btn.setAttribute('aria-expanded',descOn?'true':'false');
+      btn.textContent=descOn?T_.descHide:T_.descShow;
+      p.hidden=!on;
+      const text=on?FLAGS[cur][3]:'';
+      if(p.textContent!==text)p.textContent=text;
+    }
+    function showFlag(c){
+      const f=FLAGS[c],st=$('g-stage');
+      clearTimeout(slowTimer);
+      const img=new Image();
+      img.id='g-flag';img.alt=T_.flagAlt;img.width=f[1];img.height=f[2];img.decoding='async';img.draggable=false;
+      if(!f[4])img.className='nb';
+      st.className='flag-stage loading';st.textContent='';st.appendChild(img);
+      fit();
+      img.onload=()=>{if(cur!==c)return;clearTimeout(slowTimer);st.className='flag-stage';};
+      // No picture: the written description takes its place, the round goes on.
+      img.onerror=()=>{
+        if(cur!==c)return;clearTimeout(slowTimer);
+        st.className='flag-stage';st.textContent='';
+        const p=document.createElement('p');p.className='flag-idle';p.textContent=T_.imgFail;st.appendChild(p);
+        forceDesc=true;setDesc();
+      };
+      // Slow picture: after three seconds the description appears, so nobody waits.
+      slowTimer=setTimeout(()=>{if(cur===c&&st.classList.contains('loading')){forceDesc=true;setDesc();}},3000);
+      img.src=src(c);
+    }
     function nextRound(){
       answered=false;
-      if(round>=TOTAL||queue.length===0)return finish();
+      if(round>=total||queue.length===0||lives<=0)return finish();
       round++;
-      const it = queue.shift();
-      $('g-round').textContent = round+'/'+TOTAL;
-      $('g-prompt').innerHTML = it.prompt;
-      // Build 4 choices: correct + 3 random distractors
-      const correct = it.answer;
-      let pool = it.distractors && it.distractors.length>0 ? it.distractors : Object.keys(NAMES).filter(k=>k!==correct);
-      const distractors = shuffle(pool).slice(0,3);
-      const choiceIds = shuffle([correct,...distractors]);
-      const ch = $('g-choices'); ch.innerHTML='';
-      choiceIds.forEach(id => {
-        const b = document.createElement('button');
-        b.className='ab-choice'; b.textContent=NAMES[id]||id; b.dataset.id=id;
-        b.addEventListener('click',()=>answer(b,correct));
+      cur=queue.shift();forceDesc=false;
+      $('g-round').textContent=round+'/'+total;
+      showFlag(cur);setDesc();
+      if(queue.length){const pre=new Image();pre.src=src(queue[0]);}   // the next flag, and only that one
+      const ch=$('g-choices');ch.textContent='';
+      shuffle([cur].concat(distractors(cur))).forEach(id=>{
+        const b=document.createElement('button');
+        b.type='button';b.className='ab-choice';b.textContent=NAMES[id];b.dataset.id=id;
+        b.addEventListener('click',()=>answer(b));
         ch.appendChild(b);
       });
-      $('g-feedback').innerHTML='&nbsp;';
+      const fb=$('g-feedback');fb.textContent=' ';fb.className='feedback';
     }
-    function answer(btn,correctId){
-      if(answered)return;
+    function thumb(c){const f=FLAGS[c];return '<img src="'+src(c)+'" width="'+f[1]+'" height="'+f[2]+'" alt=""'+(f[4]?'':' class="nb"')+'>';}
+    function answer(btn){
+      if(answered||!playing)return;
       answered=true;
-      const correctBtn = Array.from(document.querySelectorAll('.ab-choice')).find(b=>b.dataset.id===correctId);
-      if(btn.dataset.id===correctId){
-        score++; btn.classList.add('correct');
-        $('g-feedback').textContent='✅ '+T_.wellDone;
-        $('g-feedback').className='feedback ok';
-      } else {
-        btn.classList.add('wrong');
-        if(correctBtn)correctBtn.classList.add('correct');
-        lives--;
-        if(window.SDPlay)SDPlay.miss({q:$('g-prompt').textContent,a:(NAMES[correctId]||correctId),yours:btn.textContent});
-        $('g-feedback').textContent='❌ → '+(NAMES[correctId]||correctId);
-        $('g-feedback').className='feedback no';
-        $('g-lives').textContent='❤️'.repeat(Math.max(0,lives))+'\u{1F90D}'.repeat(3-lives);
-        if(lives<=0){setTimeout(finish,1400);return;}
+      const ok=btn.dataset.id===cur,name=NAMES[cur],fb=$('g-feedback');
+      const right=Array.from(document.querySelectorAll('#g-choices .ab-choice')).find(b=>b.dataset.id===cur);
+      if(ok){
+        score++;btn.classList.add('correct');
+        fb.textContent=T_.right.replace('{s}',name);fb.className='feedback ok';
+      }else{
+        btn.classList.add('wrong');if(right)right.classList.add('correct');
+        lives--;drawLives();
+        if(window.SDPlay)SDPlay.miss({qHtml:thumb(cur),a:name,yours:btn.textContent});
+        fb.textContent=T_.wrong.replace('{s}',name);fb.className='feedback no';
       }
       $('g-score').textContent=score;
-      setTimeout(nextRound,btn.classList.contains('wrong')?1700:700);
+      const img=$('g-flag');if(img)img.alt=T_.flagOf.replace('{s}',name);
+      timer=setTimeout(lives<=0?finish:nextRound,ok?800:1900);
     }
-    function finish(){renderResult($('g-result'),score,TOTAL,T_,"state-flags",SHARE_PREFIX,{won:lives>0});}
-    $('g-start').addEventListener('click',()=>{
-      queue=pickQueue(); round=0; score=0; lives=3;
-      $('g-lives').textContent='❤️❤️❤️';
-      $('g-score').textContent='0'; $('g-result').style.display='none'; $('g-start').style.display='none';
-      nextRound();
+    function lockModes(on){document.querySelectorAll('#g-modes .diff').forEach(b=>{b.disabled=on;});}
+    function finish(){
+      if(!playing)return;
+      playing=false;clearTimeout(timer);clearTimeout(slowTimer);lockModes(false);
+      renderResult($('g-result'),score,total,T_,"state-flags",SHARE_PREFIX,{won:lives>0,mode:mode});
+    }
+    function setMode(m){
+      mode=m;
+      try{localStorage.setItem('sds_flags_mode',m);}catch(e){}
+      document.querySelectorAll('#g-modes .diff').forEach(b=>{const on=b.dataset.mode===m;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});
+      total=MODES[m].n;lives=maxLives=MODES[m].lives;
+      $('g-round').textContent='0/'+total;$('g-score').textContent='0';drawLives();
+      if(window.SDPlay)SDPlay.showBest(m,MODES[m].n);
+    }
+    // A level can be changed before a game and after one, not during: a slip
+    // of the thumb would throw the game away. After a game it starts the next.
+    document.querySelectorAll('#g-modes .diff').forEach(b=>b.addEventListener('click',()=>{
+      if(playing)return;
+      setMode(b.dataset.mode);
+      const again=document.getElementById('sdp-again');if(again)again.click();
+    }));
+    $('g-desc-btn').addEventListener('click',()=>{
+      descOn=!descOn;forceDesc=false;
+      try{localStorage.setItem('sds_flags_desc',descOn?'1':'0');}catch(e){}
+      setDesc();
     });
+    $('g-start').addEventListener('click',()=>{
+      clearTimeout(timer);
+      // Start disappears: whoever had the focus on it gets it back on the first answer.
+      const hadFocus=document.activeElement===$('g-start');
+      queue=pickQueue();total=queue.length;round=0;score=0;lives=maxLives=MODES[mode].lives;playing=true;
+      drawLives();$('g-score').textContent='0';$('g-result').style.display='none';$('g-start').style.display='none';
+      lockModes(true);
+      nextRound();
+      const first=document.querySelector('#g-choices .ab-choice');
+      if(hadFocus&&first)first.focus({preventScroll:true});
+    });
+    window.addEventListener('resize',fit);
+    setMode(mode);setDesc();
+    // play-kit.js loads after this script: the best score of the level shown.
+    document.addEventListener('DOMContentLoaded',()=>{if(window.SDPlay)SDPlay.showBest(mode,MODES[mode].n);});
   })();
   </script>
 
@@ -268,51 +397,76 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
 </style>
 
   <section class="pgx">
-    <p class="pgx-lede">Ce quiz entraîne la reconnaissance des drapeaux d'États à partir de leur description écrite. La banque compte quinze drapeaux et la partie en fait exactement quinze manches: tu les vois donc tous, seul l'ordre change. Compte environ deux minutes.</p>
+    <p class="pgx-lede">Un drapeau d'État s'affiche avec quatre noms d'États : à toi de trouver le bon. Le jeu contient les 50 drapeaux actuels et les tire au hasard, donc aucune partie ne ressemble à la précédente, et il propose trois niveaux, des 20 drapeaux que presque tout le monde reconnaît jusqu'aux 50 à la suite.</p>
 
     <h2>Comment jouer</h2>
     <!-- PLACEHOLDER_LEARN_MID -->
-    <p>Une description apparaît, quatre États sont proposés. Le bon est dans la banque des quinze, mais les trois distracteurs sont tirés parmi les cinquante États: un nom qui n'a pas de drapeau décrit ici est donc forcément faux.</p>
+    <p>Choisis un niveau, appuie sur Commencer, regarde le drapeau et touche son État. Les touches 1 à 4 répondent aussi.</p>
     <ul>
-      <li>Bonne réponse: plus 1 point.</li>
-      <li>Mauvaise réponse: la bonne s'affiche en vert et tu perds une vie.</li>
-      <li>Trois vies. À zéro vie la partie s'arrête avant la quinzième manche.</li>
-      <li>Trois étoiles à partir de 14 sur 15, deux à partir de 9, une à partir de 5.</li>
-      <li>Comme la banque est fixe, un deuxième passage suffit souvent à monter de deux à trois étoiles.</li>
+      <li><strong>Facile</strong> tire 10 drapeaux parmi les 20 plus reconnaissables, listés dans le tableau plus bas. Les trois mauvaises réponses viennent de tout le pays. Trois vies.</li>
+      <li><strong>Normal</strong> tire 15 drapeaux : sept parmi ces 20 et huit parmi les 30 autres. Les mauvaises réponses privilégient les drapeaux qui se ressemblent et les États de la même région. Trois vies.</li>
+      <li><strong>Les 50</strong> montre chaque drapeau une fois, dans un ordre nouveau à chaque partie, avec cinq vies. Un sceau sur fond bleu arrive avec trois autres drapeaux à sceau comme choix.</li>
+      <li>Bonne réponse : plus 1 point. Mauvaise réponse : la bonne s'affiche en vert et tu perds une vie ; à zéro vie la partie s'arrête là.</li>
+      <li>Trois étoiles à partir de 90 % de bonnes réponses, deux à partir de 60 %, une à partir de 30 % : au niveau Normal, cela fait 14, 9 et 5 sur 15.</li>
+      <li>La carte de résultat montre chaque drapeau manqué avec son État. Ton record à chaque niveau et ta série de jours restent dans ton navigateur.</li>
+      <li>« Décrire le drapeau en mots » ajoute sous l'image une description écrite, pour un lecteur d'écran ou une connexion lente. Elle ne nomme jamais l'État.</li>
     </ul>
 
-    <h2>Ce qui sépare ces quinze drapeaux</h2>
-    <p>Quatre drapeaux se reconnaissent à une singularité, et ce sont les points gratuits de la partie. L'Ohio est le seul drapeau d'État qui n'est pas rectangulaire: c'est un fanion à deux pointes. Hawaï est le seul à contenir l'Union Jack britannique, avec huit bandes horizontales. Le Nouveau-Mexique est un simple soleil zia rouge sur fond jaune, sans texte. Le Maryland est le seul bâti sur des armoiries héraldiques, avec ses damiers jaune et noir face au rouge et blanc.</p>
-    <p>Deux drapeaux de la banque portent un sceau d'État sur fond bleu et se départagent par l'objet central. New York porte le sceau seul. Le Wyoming place un bison blanc au centre, le sceau sur son flanc. Si la description mentionne un animal, ce n'est pas New York. L'Utah, lui, a changé de drapeau en mars 2024 : une ruche dorée dans un hexagone bleu, sur une bande blanche entre le bleu et le rouge.</p>
-    <p>Le piège le plus coûteux vient de la croix rouge de Saint-André sur fond blanc, qui désigne l'Alabama. La Floride utilise la même croix rouge mais y ajoute le sceau de l'État au centre, et la Floride peut apparaître comme distracteur. Retiens la règle: croix rouge seule sur blanc, c'est l'Alabama.</p>
-    <p>Les figures animales et végétales sont les plus faciles à ancrer. L'ours brun qui marche accompagné de la mention California Republic donne la Californie. Le palmier nain et le croissant sur indigo donnent la Caroline du Sud. La Grande Ourse et l'étoile polaire donnent l'Alaska. Une seule étoile blanche donne le Texas, d'où son surnom de Lone Star State.</p>
+    <h2>L'élément que les autres n'ont pas</h2>
+    <p>Trier par couleur de fond ne mène nulle part : environ la moitié des 50 drapeaux ont un fond bleu. Cherche l'élément qu'aucun autre ne porte.</p>
+    <ul>
+      <li><strong>L'Ohio</strong> est le seul drapeau d'État qui n'est pas rectangulaire : c'est un fanion à deux pointes.</li>
+      <li><strong>Hawaï</strong> est le seul à porter l'Union Jack britannique, à côté de huit bandes horizontales.</li>
+      <li><strong>Le Maryland</strong> est le seul fondé sur l'héraldique anglaise : les armes noir et or des Calvert écartelées avec le rouge et blanc des Crossland.</li>
+      <li><strong>Le Nouveau-Mexique</strong> tient en un symbole, le soleil zia rouge sur fond jaune.</li>
+      <li><strong>L'Alaska</strong> est la seule constellation : la Grande Ourse et l'étoile Polaire.</li>
+      <li><strong>L'Alabama</strong> est une croix diagonale cramoisie sur fond blanc, sans rien d'autre. La Floride porte la même croix avec le sceau de l'État au centre.</li>
+    </ul>
+    <p>Deux drapeaux reposent sur un grand animal et se confondent facilement. Le grizzly de la Californie marche sur fond blanc au-dessus des mots California Republic. Le bison du Wyoming est une silhouette blanche sur fond bleu, le sceau de l'État sur le flanc, dans une bordure rouge. L'Utah, lui, a changé de drapeau en mars 2024 : l'ancien sceau sur bleu foncé a laissé place à une ruche dorée dans un hexagone bleu, sur une bande blanche entre le bleu et le rouge.</p>
 
-    <h2>Les quinze drapeaux de la banque</h2>
+    <h2>Départager les drapeaux à sceau</h2>
+    <p>Le sceau ou les armoiries sur fond bleu sont le modèle le plus répandu, et c'est là que les vies se perdent. Trois réflexes en règlent la plupart.</p>
+    <ul>
+      <li><strong>Lis le drapeau.</strong> Le Kansas, le Montana, l'Oregon et le Wisconsin écrivent leur nom en grandes lettres ; l'Idaho, le Maine, le Dakota du Nord, le Dakota du Sud, le Kentucky et le Vermont le portent sur un ruban ou autour du sceau.</li>
+      <li><strong>Regarde qui tient l'écu.</strong> La Liberté et la Justice aux yeux bandés, c'est New York. Deux chevaux noirs, la Pennsylvanie. Un wapiti et un élan, le Michigan. Un fermier et un marin autour d'un pin, le Maine.</li>
+      <li><strong>Repère l'objet unique.</strong> Trois pieds de vigne, c'est le Connecticut ; un pélican qui nourrit ses petits, la Louisiane ; un navire en construction dans une couronne de laurier, le Nouveau-Hampshire ; une guerrière debout sur un roi à terre, la Virginie.</li>
+    </ul>
+    <p>Quatre autres drapeaux à sceau ne sont pas bleus : l'Illinois et le Massachusetts sont blancs, le New Jersey est chamois et Washington est vert foncé, le seul fond vert des 50.</p>
+
+    <h2>Des drapeaux à jour</h2>
+    <p>Le jeu montre les drapeaux en vigueur en décembre 2026. Trois sont récents : le magnolia du Mississippi (janvier 2021), la ruche de l'Utah (mars 2024) et l'étoile à huit branches du Minnesota sur deux bleus (mai 2024). Les électeurs du Maine ont gardé leur drapeau aux armoiries en novembre 2024, et l'Illinois a conservé le sien après une consultation publique en 2025. Le Massachusetts travaille à un nouveau dessin depuis 2024 sans l'avoir adopté : le jeu montre donc le drapeau blanc à l'écu bleu. Le drapeau de l'Oregon a un revers différent, un castor : le jeu montre l'avers.</p>
+
+    <h2>Les 20 drapeaux du niveau Facile</h2>
     <div class="tw"><table>
-      <thead><tr><th>Élément décrit</th><th>État</th></tr></thead>
+      <thead><tr><th>État</th><th>Élément distinctif</th></tr></thead>
       <tbody>
-        <tr><td>Croix rouge de Saint-André sur blanc</td><td>Alabama</td></tr>
-        <tr><td>Grande Ourse et étoile polaire sur bleu</td><td>Alaska</td></tr>
-        <tr><td>Étoile de cuivre, rayons rouges et jaunes</td><td>Arizona</td></tr>
-        <tr><td>Ours brun et mention California Republic</td><td>Californie</td></tr>
-        <tr><td>Bandes bleu, blanc, bleu et un C jaune</td><td>Colorado</td></tr>
-        <tr><td>Union Jack et huit bandes horizontales</td><td>Hawaï</td></tr>
-        <tr><td>Motif héraldique jaune, noir, rouge et blanc</td><td>Maryland</td></tr>
-        <tr><td>Soleil zia rouge sur fond jaune</td><td>Nouveau-Mexique</td></tr>
-        <tr><td>Sceau d'État sur bleu foncé</td><td>New York</td></tr>
-        <tr><td>Forme de fanion, seul drapeau non rectangulaire</td><td>Ohio</td></tr>
-        <tr><td>Palmier nain et croissant sur indigo</td><td>Caroline du Sud</td></tr>
-        <tr><td>Trois étoiles dans un cercle bleu sur rouge</td><td>Tennessee</td></tr>
-        <tr><td>Une étoile blanche unique sur bleu</td><td>Texas</td></tr>
-        <tr><td>Ruche dorée dans un hexagone bleu, bandes bleue, blanche et rouge</td><td>Utah</td></tr>
-        <tr><td>Bison blanc et sceau d'État sur bleu</td><td>Wyoming</td></tr>
+        <tr><td>Alabama</td><td>Croix diagonale cramoisie sur blanc</td></tr>
+        <tr><td>Alaska</td><td>Grande Ourse et étoile Polaire</td></tr>
+        <tr><td>Arizona</td><td>Étoile cuivrée sur des rayons rouges et jaunes</td></tr>
+        <tr><td>Arkansas</td><td>Losange blanc bordé d'étoiles, sur fond rouge</td></tr>
+        <tr><td>Californie</td><td>Grizzly qui marche</td></tr>
+        <tr><td>Colorado</td><td>Lettre C rouge autour d'un disque doré</td></tr>
+        <tr><td>Hawaï</td><td>Union Jack et huit bandes</td></tr>
+        <tr><td>Maryland</td><td>Quartiers noir et or, rouge et blanc</td></tr>
+        <tr><td>Minnesota</td><td>Étoile blanche à huit branches sur deux bleus</td></tr>
+        <tr><td>Mississippi</td><td>Magnolia blanc entre deux bandes rouges</td></tr>
+        <tr><td>Nouveau-Mexique</td><td>Soleil zia rouge sur fond jaune</td></tr>
+        <tr><td>Caroline du Nord</td><td>Étoile blanche entre les lettres N et C</td></tr>
+        <tr><td>Ohio</td><td>Fanion à deux pointes</td></tr>
+        <tr><td>Rhode Island</td><td>Ancre dorée dans un cercle d'étoiles</td></tr>
+        <tr><td>Caroline du Sud</td><td>Palmier nain et croissant</td></tr>
+        <tr><td>Tennessee</td><td>Trois étoiles dans un cercle bleu</td></tr>
+        <tr><td>Texas</td><td>Une seule étoile blanche, bandes blanche et rouge</td></tr>
+        <tr><td>Utah</td><td>Ruche dorée dans un hexagone bleu</td></tr>
+        <tr><td>Washington</td><td>Portrait de George Washington sur fond vert</td></tr>
+        <tr><td>Wyoming</td><td>Bison blanc dans une bordure rouge</td></tr>
       </tbody>
     </table></div>
 
     <div class="nx">
       <h2>Continuer</h2>
       <ul>
-        <li><a href="/fr/learn/drapeaux-des-etats/">Drapeaux des 50 États américains</a>, la fiche complète, au-delà des quinze du quiz.</li>
+        <li><a href="/fr/learn/drapeaux-des-etats/">Drapeaux des 50 États américains</a>, la fiche complète, avec les 50 drapeaux en images.</li>
         <li><a href="/fr/play/state-symbols/">Quiz Symboles d'États</a>, oiseaux, fleurs et arbres officiels.</li>
         <li><a href="/fr/play/state-mottos/">Quiz Devises d'États</a>, les devises que portent plusieurs de ces sceaux.</li>
         <li><a href="/fr/play/state-nicknames/">Quiz Surnoms d'États</a>, dont le Lone Star State.</li>
@@ -326,7 +480,15 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
     <h2>Questions fréquentes</h2>
     <details>
       <summary>Comment joue-t-on à Quiz Drapeaux d'États ?</summary>
-      <p>Identifie l'État à partir de la description de son drapeau. Scores enregistrés localement ; série conservée d'un jour à l'autre.</p>
+      <p>Un drapeau d'État s'affiche avec quatre noms d'États : choisis le bon. Facile tire 10 des 20 drapeaux les plus reconnaissables, Normal en tire 15, et Les 50 montre chaque drapeau une fois avec cinq vies. Ton record à chaque niveau et ta série restent dans ton navigateur.</p>
+    </details>
+    <details>
+      <summary>Quels drapeaux sont dans le jeu ?</summary>
+      <p>Les 50 drapeaux d'État en vigueur en décembre 2026, dont le drapeau au magnolia du Mississippi (2021) et ceux de l'Utah et du Minnesota adoptés en 2024. Le drapeau de l'Oregon, à deux faces, montre son avers.</p>
+    </details>
+    <details>
+      <summary>Peut-on jouer sans voir les images ?</summary>
+      <p>Oui. Le bouton Décrire le drapeau en mots ajoute sous chaque drapeau une description écrite qui ne nomme jamais l'État, et les lecteurs d'écran la lisent.</p>
     </details>
     <details>
       <summary>Le jeu est-il gratuit ?</summary>

@@ -17,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#FFFFFF">
   <title>Quiz banderas de los estados de EE.UU. | Statedoku</title>
-  <meta name="description" content="Identifica el estado por la descripción de su bandera. Juego gratuito en el navegador, sin registro, jugable en un minuto. Actualizado 2026.">
+  <meta name="description" content="Reconoce el estado por su bandera: las 50 banderas actuales de los estados de EE.UU., tres niveles. Juego gratis en el navegador, sin registro.">
   <meta name="keywords" content="quiz banderas estados eeuu">
   <meta name="robots" content="index, follow, max-image-preview:large">
 
@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="/css/play.css?v=1">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Quiz Banderas de Estados">
-  <meta property="og:description" content="Identifica el estado por la descripción de su bandera.">
+  <meta property="og:description" content="Reconoce el estado por su bandera. Las 50 banderas actuales, tres niveles.">
   <meta property="og:url" content="https://statedoku.com/es/play/state-flags/">
   <meta property="og:image" content="https://statedoku.com/og/og-play-state-flags-es.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -45,7 +45,7 @@
   <meta property="og:locale" content="es_ES">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Quiz Banderas de Estados">
-  <meta name="twitter:description" content="Identifica el estado por la descripción de su bandera.">
+  <meta name="twitter:description" content="Reconoce el estado por su bandera. Las 50 banderas actuales, tres niveles.">
   <meta name="twitter:image" content="https://statedoku.com/og/og-play-state-flags-es.jpg">
   <style>
     .hub-hero{max-width:880px;margin:24px auto 14px;padding:0 18px;text-align:center}
@@ -120,9 +120,30 @@
     .autocomplete-list{max-height:160px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;margin-top:4px;background:#fff;display:none}
     .autocomplete-list.show{display:block}
     .autocomplete-item{padding:8px 12px;cursor:pointer;font-weight:600;color:var(--text)}
-    .autocomplete-item:hover,.autocomplete-item.active{background:#F8FAFC;color:var(--navy)}</style>
+    .autocomplete-item:hover,.autocomplete-item.active{background:#F8FAFC;color:var(--navy)}
+    /* State Flags: the picture, its level buttons and its written alternative */
+    #g-modes{flex-wrap:nowrap;margin:4px 0 10px}
+    #g-modes .diff{flex:1 1 0;max-width:190px;min-height:46px;padding:6px 8px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-family:inherit}
+    #g-modes .diff span{font-weight:600;font-size:.72rem;opacity:.85;margin-top:2px}
+    #g-modes .diff:disabled{opacity:.5;cursor:default}
+    #g-modes .diff:focus-visible,.flag-desc-btn:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+    .flag-card{background:#F8FAFC;border:1px solid var(--border);border-radius:14px;padding:10px 12px 6px;margin:6px 0 8px;text-align:center}
+    .flag-card .qlbl{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--text-3);margin-bottom:8px}
+    .flag-stage{height:clamp(150px,46vw,230px);display:flex;align-items:center;justify-content:center}
+    .flag-stage img{display:block;flex:none;border:1px solid #CBD5E1;background:#fff;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+    .flag-stage img.nb{border-color:transparent;background:none}
+    .flag-stage.loading img{background:#E2E8F0;animation:flag-pulse 1s ease-in-out infinite alternate}
+    .flag-stage.loading img.nb{background:none}
+    @keyframes flag-pulse{from{opacity:.5}to{opacity:1}}
+    @media (prefers-reduced-motion:reduce){.flag-stage.loading img{animation:none}}
+    .flag-idle{margin:0 auto;max-width:300px;color:var(--text-2);font-weight:700;font-size:.95rem;line-height:1.45}
+    .flag-desc-btn{margin-top:4px;min-height:40px;padding:6px 10px;background:none;border:0;color:var(--navy);font:inherit;font-size:.8rem;font-weight:700;text-decoration:underline;cursor:pointer}
+    .flag-desc{margin:2px 0 6px;min-height:4.4em;text-align:left;font-size:.9rem;line-height:1.45;color:var(--text)}
+    .sdp-page .sdp-review .qs{width:84px;height:auto}
+    .sdp-page .sdp-review .qs img{display:block;width:84px;height:auto;border:1px solid #CBD5E1;background:#fff}
+    .sdp-page .sdp-review .qs img.nb{border-color:transparent;background:none}</style>
 
-  <script type="application/ld+json" data-page-dates>{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://statedoku.com/es/play/state-flags/#webpage", "url": "https://statedoku.com/es/play/state-flags/", "name": "Quiz banderas de los estados de EE.UU.", "inLanguage": "es", "datePublished": "2026-06-26", "dateModified": "2026-12-07", "author": {"@type": "Person", "name": "Moses Tounby", "url": "https://statedoku.com/about/"}, "publisher": {"@type": "Organization", "name": "Statedoku", "url": "https://statedoku.com/", "logo": {"@type": "ImageObject", "url": "https://statedoku.com/apple-touch-icon.png", "width": 180, "height": 180}, "sameAs": ["https://x.com/statedoku", "https://www.tiktok.com/@statedoku", "https://www.youtube.com/@Statedoku"]}, "isPartOf": {"@type": "WebSite", "name": "Statedoku", "url": "https://statedoku.com/"}, "description": "Identifica el estado por la descripción de su bandera. Juego gratuito en el navegador, sin registro, jugable en un minuto. Actualizado 2026."}</script>
+  <script type="application/ld+json" data-page-dates>{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://statedoku.com/es/play/state-flags/#webpage", "url": "https://statedoku.com/es/play/state-flags/", "name": "Quiz banderas de los estados de EE.UU.", "inLanguage": "es", "datePublished": "2026-06-26", "dateModified": "2026-12-07", "author": {"@type": "Person", "name": "Moses Tounby", "url": "https://statedoku.com/about/"}, "publisher": {"@type": "Organization", "name": "Statedoku", "url": "https://statedoku.com/", "logo": {"@type": "ImageObject", "url": "https://statedoku.com/apple-touch-icon.png", "width": 180, "height": 180}, "sameAs": ["https://x.com/statedoku", "https://www.tiktok.com/@statedoku", "https://www.youtube.com/@Statedoku"]}, "isPartOf": {"@type": "WebSite", "name": "Statedoku", "url": "https://statedoku.com/"}, "description": "Reconoce el estado por su bandera: las 50 banderas actuales de los estados de EE.UU., tres niveles. Juego gratis en el navegador, sin registro."}</script>
 </head>
 <body class="legal-body">
 <header>
@@ -136,7 +157,7 @@
   "@context": "https://schema.org",
   "@type": "Game",
   "name": "Quiz Banderas de Estados",
-  "description": "Identifica el estado por la descripción de su bandera.",
+  "description": "Reconoce el estado por su bandera. Las 50 banderas actuales, tres niveles.",
   "url": "https://statedoku.com/es/play/state-flags/",
   "genre": "Geography Quiz",
   "gamePlatform": "Web Browser",
@@ -148,31 +169,38 @@
   },
   "image": "https://statedoku.com/og/og-play-state-flags-es.jpg"
 }</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo se juega Quiz Banderas de Estados?","acceptedAnswer":{"@type":"Answer","text":"Identifica el estado por la descripción de su bandera. Puntuaciones guardadas localmente; racha conservada entre días."}},{"@type":"Question","name":"¿Es gratis?","acceptedAnswer":{"@type":"Answer","text":"Sí, 100% gratis, sin registro, sin anuncios."}},{"@type":"Question","name":"¿Funciona en móvil?","acceptedAnswer":{"@type":"Answer","text":"Sí, totalmente adaptado a teléfono, tableta y escritorio."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo se juega Quiz Banderas de Estados?","acceptedAnswer":{"@type":"Answer","text":"Aparece la bandera de un estado con cuatro nombres de estado: elige el suyo. Fácil saca 10 de las 20 banderas más reconocibles, Normal saca 15 y Las 50 muestra cada bandera una vez con cinco vidas. Tu récord en cada nivel y tu racha se quedan en tu navegador."}},{"@type":"Question","name":"¿Qué banderas hay en el juego?","acceptedAnswer":{"@type":"Answer","text":"Las 50 banderas estatales vigentes en diciembre de 2026, entre ellas la de la magnolia de Misisipi (2021) y las de Utah y Minnesota adoptadas en 2024. La bandera de Oregón, de dos caras, muestra su anverso."}},{"@type":"Question","name":"¿Se puede jugar sin ver las imágenes?","acceptedAnswer":{"@type":"Answer","text":"Sí. El botón Describir la bandera con palabras añade bajo cada bandera una descripción escrita que nunca nombra el estado, y los lectores de pantalla la leen."}},{"@type":"Question","name":"¿Es gratis?","acceptedAnswer":{"@type":"Answer","text":"Sí, 100% gratis, sin registro, sin anuncios."}},{"@type":"Question","name":"¿Funciona en móvil?","acceptedAnswer":{"@type":"Answer","text":"Sí, totalmente adaptado a teléfono, tableta y escritorio."}}]}</script>
 <main class="sdp-page">
   <section class="hub-hero">
-    <span class="hub-chip">FLAGS</span>
+    <span class="hub-chip">BANDERAS</span>
     <h1>Quiz Banderas de Estados</h1>
-    <p class="sub">Identifica el estado por la descripción de su bandera.</p>
+    <p class="sub">Reconoce el estado por su bandera. Las 50 banderas actuales, tres niveles.</p>
   </section>
 
   <div class="game-wrap">
+    <div class="difficulty" id="g-modes" role="group" aria-label="Nivel">
+      <button class="diff" type="button" data-mode="easy" aria-pressed="false"><b>Fácil</b><span>10 famosas</span></button>
+      <button class="diff active" type="button" data-mode="normal" aria-pressed="true"><b>Normal</b><span>15 banderas</span></button>
+      <button class="diff" type="button" data-mode="all" aria-pressed="false"><b>Las 50</b><span>5 vidas</span></button>
+    </div>
     <div class="game-panel">
-      <span class="lbl">Ronda</span><span class="val" id="g-round">1/15</span>
+      <span class="lbl">Ronda</span><span class="val" id="g-round">0/15</span>
       <span class="lbl" style="margin-left:14px">Puntuación</span><span class="val" id="g-score">0</span>
-      <span class="lbl" style="margin-left:14px">Vidas</span><span class="val" id="g-lives">❤️❤️❤️</span>
+      <span class="lbl" style="margin-left:14px">Vidas</span><span class="val" id="g-lives" role="img" aria-label="3">❤️❤️❤️</span>
     </div>
 
-    <div class="game-card-hero">
+    <div class="flag-card">
       <div class="qlbl">¿De quién es esta bandera?</div>
-      <div class="qval tiny" id="g-prompt"></div>
+      <div class="flag-stage" id="g-stage"><p class="flag-idle">Elige un nivel y pulsa Empezar: aparece una bandera, toca el estado al que pertenece.</p></div>
+      <button type="button" class="flag-desc-btn" id="g-desc-btn" aria-expanded="false" aria-controls="g-desc">Describir la bandera con palabras</button>
+      <p class="flag-desc" id="g-desc" aria-live="polite" hidden></p>
     </div>
 
-    <div class="feedback" id="g-feedback">&nbsp;</div>
+    <div class="feedback" id="g-feedback" role="status" aria-live="polite">&nbsp;</div>
     <div class="ab-choices" id="g-choices"></div>
 
     <div class="controls">
-      <button class="gbtn gold" id="g-start">Empezar</button>
+      <button class="gbtn gold" id="g-start" type="button">Empezar</button>
     </div>
     <div class="result-card" id="g-result" style="display:none"></div>
     <div class="gc-share-wrap"><span>Profes: comparte este juego con tu clase.</span><a class="gc-share" href="https://classroom.google.com/share?url=https%3A%2F%2Fstatedoku.com%2Fes%2Fplay%2Fstate-flags%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l2.5 3H14l-2-2.4L10 20H7.5L10 17H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4zm3 2h6v1.6H7V8zm0 3h10v1.6H7V11z"/></svg>Compartir en Google Classroom</a></div>
@@ -180,116 +208,243 @@
 
   <script>
   (function(){
-    
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+    function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:rootEl,score:score,total:total,T:T_,slug:slug,prefix:sharePrefix};if(extra)for(var k in extra)o[k]=extra[k];if(window.SDPlay){window.SDPlay.finish(o);return;}if(rootEl._done)return;rootEl._done=true;rootEl.style.display='block';rootEl.innerHTML='<h2>'+(score>=total*.3?T_.wellDone:T_.gameOver)+'</h2><div style="font-size:1.05rem;margin-bottom:6px"><strong>'+score+'/'+total+'</strong></div>'+'<div style="margin-top:10px"><button class="gbtn gold" onclick="window.location.reload()">'+T_.tryAgain+'</button></div>';}
 
-    const ITEMS = [{"prompt":"Cruz roja de San Andrés sobre blanco","answer":"AL","distractors":["AK","AZ","AR","CA","CO","CT","DE","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"]},{"prompt":"Osa Mayor + estrella polar sobre azul","answer":"AK"},{"prompt":"Estrella cobre, rayos rojos/amarillos, azul abajo","answer":"AZ"},{"prompt":"Oso caminando + \"California Republic\"","answer":"CA"},{"prompt":"Franjas azul/blanco/azul + \"C\" rojo con centro amarillo","answer":"CO"},{"prompt":"Union Jack + 8 franjas horizontales","answer":"HI"},{"prompt":"Patrón heráldico amarillo/negro + rojo/blanco","answer":"MD"},{"prompt":"Sol rojo (Zia) sobre amarillo","answer":"NM"},{"prompt":"Sello estatal sobre azul oscuro","answer":"NY","distractors":["AL","AK","AZ","AR","CA","CO","FL","HI","IN","MD","MA","MS","NM","NC","OH","RI","SC","TN","TX"]},{"prompt":"Forma banderín (¡única!)","answer":"OH"},{"prompt":"Palmera + media luna sobre añil","answer":"SC"},{"prompt":"3 estrellas en círculo azul sobre rojo","answer":"TN"},{"prompt":"Estrella solitaria (blanca) sobre azul + franjas rojo/blanco","answer":"TX"},{"prompt":"Colmena dorada en un hexágono azul + franjas azul, blanca y roja","answer":"UT"},{"prompt":"Bisonte blanco sobre azul + sello estatal","answer":"WY"}];
+    // FLAGS: state -> [image name, width, height, written description, 1 if a
+    // full rectangle]. The image name says nothing about the state, and the
+    // description never names it: both are in front of the player before the
+    // answer. EASY: the 20 distinctive flags. LOOK: groups of flags that
+    // resemble each other, where the wrong choices come from. REGION: the
+    // census region, the next source of wrong choices.
+    /* flags-data: written by scripts/play/build-flags.cjs from scripts/play/flags.json. Do not edit here. */
+    const FLAGS = {"AL":["6a2e0ff0",480,320,"Una cruz diagonal carmesí sobre un fondo blanco liso. Nada más.",1],"AK":["89fb6820",480,339,"Ocho estrellas doradas sobre azul oscuro: siete forman la Osa Mayor y una más grande, la estrella Polar, está en la esquina superior derecha.",1],"AZ":["4726e5e3",480,320,"La mitad superior lleva trece rayos rojos y amarillos, la inferior es azul lisa y hay una estrella de color cobre en el centro.",1],"AR":["17708f92",480,320,"Un fondo rojo con un rombo blanco bordeado por una franja azul con 25 estrellas blancas. Dentro del rombo, el nombre del estado en azul, con una estrella azul encima y tres debajo.",1],"CA":["037dc631",480,320,"Un fondo blanco con un oso grizzly pardo que camina sobre una franja de hierba, una estrella roja en la esquina superior izquierda, dos palabras en marrón bajo el oso (la primera es el nombre del estado) y una franja roja abajo.",1],"CO":["d3f7dbad",480,320,"Tres franjas horizontales, azul, blanca y azul. Sobre ellas, a la izquierda del centro, una gran letra C roja que rodea un disco dorado.",1],"CT":["39a22ebc",480,378,"Un fondo azul. En el centro, un escudo blanco ornamentado con tres vides y, debajo, una cinta blanca con el lema latino Qui transtulit sustinet.",1],"DE":["28ff5890",480,320,"Un fondo azul grisáceo con un rombo de color ante. En el rombo, un escudo flanqueado por un granjero y un soldado, con un barco sobre el escudo. Bajo el rombo, la fecha December 7, 1787.",1],"FL":["da40e376",480,320,"Una cruz diagonal roja sobre blanco, con un sello redondo en el centro que muestra a una mujer esparciendo flores en una orilla, una palmera y un barco de vapor ante un sol naciente.",1],"GA":["93e1aa14",480,300,"Tres franjas horizontales, roja, blanca y roja. Arriba a la izquierda, un cuadrado azul con un arco dorado sobre tres pilares, las palabras In God We Trust y un círculo de trece estrellas blancas.",1],"HI":["4dcd8350",480,240,"Ocho franjas horizontales que repiten blanco, rojo y azul, con la Union Jack británica en la esquina superior izquierda.",1],"ID":["57031e03",480,378,"Un fondo azul con un sello redondo en el centro donde una mujer y un minero flanquean un escudo. Debajo, una banda roja con borde dorado lleva el nombre del estado.",1],"IL":["9801afbc",480,288,"Un fondo blanco. Un águila calva posada en una roca sostiene un escudo de barras y estrellas y una cinta roja en el pico, con un sol que sale sobre el agua detrás. El nombre del estado está escrito en azul debajo.",1],"IN":["22527362",480,320,"Un fondo azul con una antorcha dorada. Alrededor, un círculo exterior de trece estrellas doradas y un semicírculo interior de cinco, y sobre la llama una estrella más grande bajo el nombre del estado.",1],"IA":["f442ccbf",480,321,"Tres franjas verticales, azul, blanca y roja, la blanca más ancha. Sobre el blanco, un águila lleva una cinta azul con un lema sobre libertades y derechos, encima del nombre del estado en rojo.",1],"KS":["f70e3308",480,288,"Un fondo azul oscuro. En el centro, un sello redondo con un paisaje bajo un sol naciente y el lema latino Ad astra per aspera. Sobre el sello, un girasol; debajo, el nombre del estado en grandes letras doradas.",1],"KY":["12489b5b",480,253,"Un fondo azul marino. En el centro, un sello donde dos hombres se dan la mano, con el lema United we stand, divided we fall. Las palabras que lo rodean nombran la mancomunidad, sobre ramas de vara de oro.",1],"LA":["49d139dc",480,311,"Un fondo azul con un pelícano blanco en su nido que alimenta a tres polluelos, con tres gotas de sangre en el pecho. Bajo el nido, una cinta blanca dice Union Justice Confidence.",1],"ME":["52515021",480,378,"Un fondo azul con un escudo de armas: un pino y un alce tumbado a su pie, un granjero con una guadaña a un lado y un marinero apoyado en un ancla al otro. Una estrella y la palabra Dirigo encima, el nombre del estado en una cinta debajo.",1],"MD":["d1a25b12",480,320,"Cuatro cuarteles. Dos llevan un patrón negro y dorado cortado por una diagonal, los otros dos una cruz roja y blanca con extremos redondeados en forma de trébol.",1],"MA":["77cfbe03",480,288,"Un fondo blanco con un escudo azul. En el escudo, un indígena dorado con un arco y una flecha, y una estrella blanca. Sobre el escudo, un brazo que empuña una espada; alrededor, una cinta azul con un lema en latín.",1],"MI":["66fef571",480,320,"Un fondo azul oscuro con un escudo de armas: un escudo azul claro con la palabra Tuebor y un hombre de pie en una orilla al amanecer, sostenido por un uapití y un alce, con un águila calva encima. Lemas en latín en una cinta roja arriba y otra blanca abajo.",1],"MN":["74dc9a34",480,288,"Dos azules y una estrella. La parte izquierda es azul oscuro y termina en una muesca, con una estrella blanca de ocho puntas; el resto de la bandera es azul claro. Sin texto ni sello.",1],"MS":["7ccee615",480,288,"Una ancha franja vertical azul oscuro en el centro, una fina línea dorada a cada lado y franjas rojas en los dos extremos. Sobre el azul, una flor de magnolia blanca rodeada de veinte estrellas blancas, una estrella dorada arriba y las palabras In God We Trust.",1],"MO":["5530a6b2",480,280,"Tres franjas horizontales, roja, blanca y azul. En el centro, un anillo azul con 24 estrellas blancas alrededor de un escudo sostenido por dos osos grizzly.",1],"MT":["88b310d3",480,320,"Un fondo azul con el nombre del estado en mayúsculas doradas arriba. Debajo, un sello redondo con un arado, un pico y una pala ante unas montañas, una cascada y un amanecer, y el lema Oro y plata.",1],"NE":["1c3fb9b7",480,288,"Un fondo azul con un gran sello redondo en oro y plata: un herrero en su yunque, un barco de vapor en un río, un tren que va hacia las montañas. El borde lleva el nombre del estado y la fecha March 1st 1867.",1],"NV":["00a4b0db",480,320,"Un fondo azul cobalto, vacío salvo en la esquina superior izquierda: una estrella blanca entre dos ramas de artemisa, una cinta dorada encima con las palabras Battle Born y el nombre del estado bajo la estrella.",1],"NH":["8977d187",480,320,"Un fondo azul con un sello redondo que muestra un buque de guerra de vela en el astillero ante un sol naciente, rodeado por una corona de laurel con nueve estrellas doradas. El borde del sello lleva el nombre del estado y 1776.",1],"NJ":["46f07594",480,288,"Un fondo de color ante, naranja pálido, con un escudo de armas: un escudo azul con tres arados, una cabeza de caballo encima, una mujer de pie a cada lado y una cinta que dice Liberty and Prosperity con el año 1776.",1],"NM":["201c4f11",480,320,"Un fondo amarillo con un símbolo solar rojo en el centro: un círculo con cuatro grupos de cuatro rayos hacia arriba, abajo, izquierda y derecha.",1],"NY":["29599218",480,240,"Un fondo azul oscuro con un escudo de armas: el sol sale tras unas montañas sobre un río con dos barcos, sostenido por la Libertad a la izquierda y la Justicia con los ojos vendados y su balanza a la derecha, con un águila sobre un globo encima. La cinta dice Excelsior y E pluribus unum.",1],"NC":["3e0702ef",480,320,"Una franja vertical azul a la izquierda con una estrella blanca entre las letras doradas N y C, y dos cintas doradas con las fechas May 20th 1775 y April 12th 1776. El resto son dos franjas horizontales, roja sobre blanca.",1],"ND":["4a3e13d7",480,379,"Un fondo azul oscuro con un águila calva de alas extendidas que sujeta una rama de olivo y flechas, con un escudo de barras en el pecho. Encima, trece estrellas bajo un sol radiante; debajo, una cinta roja con el nombre del estado.",1],"OH":["aa20cfef",480,296,"No es un rectángulo: un banderín con cola de golondrina. Cinco franjas, tres rojas y dos blancas, y un triángulo azul junto al asta con diecisiete estrellas blancas alrededor de un círculo blanco con centro rojo.",0],"OK":["71bddf93",480,320,"Un fondo azul cielo con un escudo redondo de piel, de color canela, del que cuelgan siete plumas de águila. Cruzados sobre el escudo, una pipa de la paz y una rama de olivo. El nombre del estado en blanco debajo.",1],"OR":["5dc4c692",480,320,"Un fondo azul marino con todo en dorado: las palabras State of y el nombre del estado arriba, en el centro un escudo coronado por un águila y rodeado de 33 estrellas, y el año 1859 abajo.",1],"PA":["a5aa14d0",480,351,"Un fondo azul oscuro con un escudo de armas: un barco, un arado y tres gavillas de trigo, un águila encima y un caballo negro encabritado a cada lado. Una cinta roja debajo dice Virtue, Liberty and Independence.",1],"RI":["3c81b6ba",480,422,"Un fondo blanco con un ancla dorada en el centro, una cinta azul debajo con la palabra Hope y un círculo de trece estrellas doradas alrededor.",1],"SC":["3b83f06f",480,320,"Un fondo añil oscuro con un palmito blanco en el centro y una media luna blanca en la esquina superior izquierda.",1],"SD":["36400433",480,300,"Un fondo azul cielo. En el centro, el sello del estado dentro de un sol dorado de rayos puntiagudos. Lo rodean letras doradas: el nombre del estado arriba, The Mount Rushmore State abajo.",1],"TN":["03d854bf",480,288,"Un fondo rojo con un círculo azul en el centro que contiene tres estrellas blancas. En el extremo derecho, una fina línea blanca y una barra vertical azul.",1],"TX":["4902a181",480,320,"Una franja vertical azul a la izquierda con una sola estrella blanca de cinco puntas. El resto son dos franjas horizontales, blanca sobre roja.",1],"UT":["e373c33f",480,288,"Tres franjas: azul oscuro arriba, blanca en el centro con un borde dentado como cumbres nevadas, roja abajo. En el centro, un hexágono azul con contorno dorado contiene una colmena dorada con una pequeña estrella blanca debajo.",1],"VT":["74647b00",480,288,"Un fondo azul con un escudo de armas: un pino alto, una vaca y gavillas de grano ante unas montañas, una cabeza de ciervo encima, ramas de pino a cada lado y una cinta roja que dice Freedom and Unity alrededor del nombre del estado.",1],"VA":["305a9396",480,320,"Un fondo azul intenso con un disco blanco en el centro. En él, una guerrera con una lanza está de pie sobre un rey caído cuya corona yace en el suelo, encima del lema Sic semper tyrannis. El nombre del estado está escrito en lo alto del disco.",1],"WA":["177849a3",480,300,"Un fondo verde oscuro con un sello redondo en el centro: el retrato del primer presidente de Estados Unidos sobre fondo azul claro, dentro de un anillo dorado con el nombre del estado y el año 1889.",1],"WV":["ef77b116",480,253,"Un fondo blanco con un borde azul oscuro. En el centro, un escudo de armas donde un granjero y un minero flanquean una roca, con una corona de rododendro, bajo una cinta roja con el nombre del estado.",1],"WI":["77aa3bea",480,320,"Un fondo azul con el nombre del estado en mayúsculas blancas arriba y el año 1848 abajo. Entre ambos, un escudo de armas sostenido por un marinero y un minero, con un tejón encima y la palabra Forward.",1],"WY":["ad9383bc",480,336,"Un fondo azul oscuro con un borde interior blanco y un borde exterior rojo. En el centro, la silueta blanca de un bisonte con el sello del estado en el costado.",1]};
+    const EASY = ["AL","AK","AZ","AR","CA","CO","HI","MD","MN","MS","NM","NC","OH","RI","SC","TN","TX","UT","WA","WY"];
+    const LOOK = [["CT","ID","KS","KY","LA","ME","MI","MT","NE","NH","NY","ND","OR","PA","SD","VT","VA","WI"],["IL","MA","NJ","WA","WV","DE","RI"],["AL","FL"],["TX","NC","TN","GA","MS","AR","MO","IA","OH"],["AZ","NM","CO","UT","CA","WY"],["AK","IN","SC","NV","OK","MN"],["HI","MD","GA","MS"]];
+    const REGION = {"AL":"s","AK":"w","AZ":"w","AR":"s","CA":"w","CO":"w","CT":"n","DE":"s","FL":"s","GA":"s","HI":"w","ID":"w","IL":"m","IN":"m","IA":"m","KS":"m","KY":"s","LA":"s","ME":"n","MD":"s","MA":"n","MI":"m","MN":"m","MS":"s","MO":"m","MT":"w","NE":"m","NV":"w","NH":"n","NJ":"n","NM":"w","NY":"n","NC":"s","ND":"m","OH":"m","OK":"s","OR":"w","PA":"n","RI":"n","SC":"s","SD":"m","TN":"s","TX":"s","UT":"w","VT":"n","VA":"s","WA":"w","WV":"s","WI":"m","WY":"w"};
+    /* /flags-data */
     const NAMES = {"AL":"Alabama","AK":"Alaska","AZ":"Arizona","AR":"Arkansas","CA":"California","CO":"Colorado","CT":"Connecticut","DE":"Delaware","FL":"Florida","GA":"Georgia","HI":"Hawái","ID":"Idaho","IL":"Illinois","IN":"Indiana","IA":"Iowa","KS":"Kansas","KY":"Kentucky","LA":"Luisiana","ME":"Maine","MD":"Maryland","MA":"Massachusetts","MI":"Michigan","MN":"Minnesota","MS":"Misisipi","MO":"Misuri","MT":"Montana","NE":"Nebraska","NV":"Nevada","NH":"Nuevo Hampshire","NJ":"Nueva Jersey","NM":"Nuevo México","NY":"Nueva York","NC":"Carolina del Norte","ND":"Dakota del Norte","OH":"Ohio","OK":"Oklahoma","OR":"Oregón","PA":"Pensilvania","RI":"Rhode Island","SC":"Carolina del Sur","SD":"Dakota del Sur","TN":"Tennessee","TX":"Texas","UT":"Utah","VT":"Vermont","VA":"Virginia","WA":"Washington","WV":"Virginia Occidental","WI":"Wisconsin","WY":"Wyoming"};
     const SHARE_PREFIX = "🏳️";
-    const T_ = {"round":"Ronda","score":"Puntuación","lives":"Vidas","start":"Empezar","tryAgain":"Volver a jugar","share":"Compartir","wellDone":"¡Bien!","gameOver":"Juego terminado","easy":"Fácil","normal":"Normal","hard":"Difícil","submit":"Enviar","skip":"Pasar","categories":"Categorías","solved":"Resuelto","mistakes":"Errores","pick4":"Elige 4 estados que compartan una categoría","placeholder":"Escribe un nombre de estado…"};
-    const TOTAL = 15;
-    let queue=[],round=0,score=0,lives=3,answered=false;
+    const T_ = {"round":"Ronda","score":"Puntuación","lives":"Vidas","start":"Empezar","tryAgain":"Volver a jugar","share":"Compartir","wellDone":"¡Bien!","gameOver":"Juego terminado","easy":"Fácil","normal":"Normal","hard":"Difícil","submit":"Enviar","skip":"Pasar","categories":"Categorías","solved":"Resuelto","mistakes":"Errores","pick4":"Elige 4 estados que compartan una categoría","placeholder":"Escribe un nombre de estado…","flagAlt":"Una bandera estatal: ¿de qué estado es?","flagOf":"Bandera de {s}","right":"Correcto: {s}","wrong":"Era {s}","descShow":"Describir la bandera con palabras","descHide":"Ocultar la descripción","imgFail":"La imagen no se cargó. Lee la descripción de abajo.","livesLeft":"{n} vidas de {m}"};
+    const MODES = {easy:{n:10,lives:3},normal:{n:15,lives:3},all:{n:50,lives:5}};
+    const ALL = Object.keys(FLAGS);
+    let mode='normal',queue=[],round=0,total=15,score=0,lives=3,maxLives=3,answered=false,playing=false,cur=null;
+    let descOn=false,forceDesc=false,timer=0,slowTimer=0;
     const $ = id => document.getElementById(id);
+    const src = c => '/img/flags/'+FLAGS[c][0]+'.webp';
+    // Two conveniences kept on this device: the level and the written
+    // descriptions. The game works the same without them.
+    try{descOn=localStorage.getItem('sds_flags_desc')==='1';const m=localStorage.getItem('sds_flags_mode');if(MODES[m])mode=m;}catch(e){}
 
-    function pickQueue(){return shuffle(ITEMS).slice(0,TOTAL);}
-
+    function pickQueue(){
+      if(mode==='easy')return shuffle(EASY).slice(0,MODES.easy.n);
+      if(mode==='all')return shuffle(ALL);
+      const rest=ALL.filter(c=>EASY.indexOf(c)<0);
+      return shuffle(shuffle(EASY).slice(0,7).concat(shuffle(rest).slice(0,8)));
+    }
+    // Three wrong states. Easy: anywhere. Normal: up to two lookalikes, then
+    // the same region. All 50: up to three lookalikes, then the same region.
+    function distractors(c){
+      const out=[];
+      const add=(pool,max)=>{shuffle(pool).forEach(x=>{if(out.length<max&&x!==c&&out.indexOf(x)<0)out.push(x);});};
+      if(mode!=='easy'){
+        let look=[];LOOK.forEach(g=>{if(g.indexOf(c)>=0)look=look.concat(g);});
+        add(look,mode==='all'?3:2);
+        add(ALL.filter(x=>REGION[x]===REGION[c]),3);
+      }
+      add(ALL,3);
+      return out;
+    }
+    function drawLives(){
+      const el=$('g-lives');
+      el.textContent='❤️'.repeat(Math.max(0,lives))+'\u{1F90D}'.repeat(Math.max(0,maxLives-lives));
+      el.setAttribute('aria-label',T_.livesLeft.replace('{n}',Math.max(0,lives)).replace('{m}',maxLives));
+    }
+    // The picture gets its final size before it arrives: nothing moves when it lands.
+    function fit(){
+      const img=$('g-flag');if(!img||!cur)return;
+      const st=$('g-stage'),f=FLAGS[cur];
+      const k=Math.min((st.clientWidth-2)/f[1],(st.clientHeight-2)/f[2]);
+      img.style.width=Math.max(1,Math.floor(f[1]*k))+'px';img.style.height=Math.max(1,Math.floor(f[2]*k))+'px';
+    }
+    function setDesc(){
+      const btn=$('g-desc-btn'),p=$('g-desc'),on=(descOn||forceDesc)&&!!cur;
+      btn.setAttribute('aria-expanded',descOn?'true':'false');
+      btn.textContent=descOn?T_.descHide:T_.descShow;
+      p.hidden=!on;
+      const text=on?FLAGS[cur][3]:'';
+      if(p.textContent!==text)p.textContent=text;
+    }
+    function showFlag(c){
+      const f=FLAGS[c],st=$('g-stage');
+      clearTimeout(slowTimer);
+      const img=new Image();
+      img.id='g-flag';img.alt=T_.flagAlt;img.width=f[1];img.height=f[2];img.decoding='async';img.draggable=false;
+      if(!f[4])img.className='nb';
+      st.className='flag-stage loading';st.textContent='';st.appendChild(img);
+      fit();
+      img.onload=()=>{if(cur!==c)return;clearTimeout(slowTimer);st.className='flag-stage';};
+      // No picture: the written description takes its place, the round goes on.
+      img.onerror=()=>{
+        if(cur!==c)return;clearTimeout(slowTimer);
+        st.className='flag-stage';st.textContent='';
+        const p=document.createElement('p');p.className='flag-idle';p.textContent=T_.imgFail;st.appendChild(p);
+        forceDesc=true;setDesc();
+      };
+      // Slow picture: after three seconds the description appears, so nobody waits.
+      slowTimer=setTimeout(()=>{if(cur===c&&st.classList.contains('loading')){forceDesc=true;setDesc();}},3000);
+      img.src=src(c);
+    }
     function nextRound(){
       answered=false;
-      if(round>=TOTAL||queue.length===0)return finish();
+      if(round>=total||queue.length===0||lives<=0)return finish();
       round++;
-      const it = queue.shift();
-      $('g-round').textContent = round+'/'+TOTAL;
-      $('g-prompt').innerHTML = it.prompt;
-      // Build 4 choices: correct + 3 random distractors
-      const correct = it.answer;
-      let pool = it.distractors && it.distractors.length>0 ? it.distractors : Object.keys(NAMES).filter(k=>k!==correct);
-      const distractors = shuffle(pool).slice(0,3);
-      const choiceIds = shuffle([correct,...distractors]);
-      const ch = $('g-choices'); ch.innerHTML='';
-      choiceIds.forEach(id => {
-        const b = document.createElement('button');
-        b.className='ab-choice'; b.textContent=NAMES[id]||id; b.dataset.id=id;
-        b.addEventListener('click',()=>answer(b,correct));
+      cur=queue.shift();forceDesc=false;
+      $('g-round').textContent=round+'/'+total;
+      showFlag(cur);setDesc();
+      if(queue.length){const pre=new Image();pre.src=src(queue[0]);}   // the next flag, and only that one
+      const ch=$('g-choices');ch.textContent='';
+      shuffle([cur].concat(distractors(cur))).forEach(id=>{
+        const b=document.createElement('button');
+        b.type='button';b.className='ab-choice';b.textContent=NAMES[id];b.dataset.id=id;
+        b.addEventListener('click',()=>answer(b));
         ch.appendChild(b);
       });
-      $('g-feedback').innerHTML='&nbsp;';
+      const fb=$('g-feedback');fb.textContent=' ';fb.className='feedback';
     }
-    function answer(btn,correctId){
-      if(answered)return;
+    function thumb(c){const f=FLAGS[c];return '<img src="'+src(c)+'" width="'+f[1]+'" height="'+f[2]+'" alt=""'+(f[4]?'':' class="nb"')+'>';}
+    function answer(btn){
+      if(answered||!playing)return;
       answered=true;
-      const correctBtn = Array.from(document.querySelectorAll('.ab-choice')).find(b=>b.dataset.id===correctId);
-      if(btn.dataset.id===correctId){
-        score++; btn.classList.add('correct');
-        $('g-feedback').textContent='✅ '+T_.wellDone;
-        $('g-feedback').className='feedback ok';
-      } else {
-        btn.classList.add('wrong');
-        if(correctBtn)correctBtn.classList.add('correct');
-        lives--;
-        if(window.SDPlay)SDPlay.miss({q:$('g-prompt').textContent,a:(NAMES[correctId]||correctId),yours:btn.textContent});
-        $('g-feedback').textContent='❌ → '+(NAMES[correctId]||correctId);
-        $('g-feedback').className='feedback no';
-        $('g-lives').textContent='❤️'.repeat(Math.max(0,lives))+'\u{1F90D}'.repeat(3-lives);
-        if(lives<=0){setTimeout(finish,1400);return;}
+      const ok=btn.dataset.id===cur,name=NAMES[cur],fb=$('g-feedback');
+      const right=Array.from(document.querySelectorAll('#g-choices .ab-choice')).find(b=>b.dataset.id===cur);
+      if(ok){
+        score++;btn.classList.add('correct');
+        fb.textContent=T_.right.replace('{s}',name);fb.className='feedback ok';
+      }else{
+        btn.classList.add('wrong');if(right)right.classList.add('correct');
+        lives--;drawLives();
+        if(window.SDPlay)SDPlay.miss({qHtml:thumb(cur),a:name,yours:btn.textContent});
+        fb.textContent=T_.wrong.replace('{s}',name);fb.className='feedback no';
       }
       $('g-score').textContent=score;
-      setTimeout(nextRound,btn.classList.contains('wrong')?1700:700);
+      const img=$('g-flag');if(img)img.alt=T_.flagOf.replace('{s}',name);
+      timer=setTimeout(lives<=0?finish:nextRound,ok?800:1900);
     }
-    function finish(){renderResult($('g-result'),score,TOTAL,T_,"state-flags",SHARE_PREFIX,{won:lives>0});}
-    $('g-start').addEventListener('click',()=>{
-      queue=pickQueue(); round=0; score=0; lives=3;
-      $('g-lives').textContent='❤️❤️❤️';
-      $('g-score').textContent='0'; $('g-result').style.display='none'; $('g-start').style.display='none';
-      nextRound();
+    function lockModes(on){document.querySelectorAll('#g-modes .diff').forEach(b=>{b.disabled=on;});}
+    function finish(){
+      if(!playing)return;
+      playing=false;clearTimeout(timer);clearTimeout(slowTimer);lockModes(false);
+      renderResult($('g-result'),score,total,T_,"state-flags",SHARE_PREFIX,{won:lives>0,mode:mode});
+    }
+    function setMode(m){
+      mode=m;
+      try{localStorage.setItem('sds_flags_mode',m);}catch(e){}
+      document.querySelectorAll('#g-modes .diff').forEach(b=>{const on=b.dataset.mode===m;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});
+      total=MODES[m].n;lives=maxLives=MODES[m].lives;
+      $('g-round').textContent='0/'+total;$('g-score').textContent='0';drawLives();
+      if(window.SDPlay)SDPlay.showBest(m,MODES[m].n);
+    }
+    // A level can be changed before a game and after one, not during: a slip
+    // of the thumb would throw the game away. After a game it starts the next.
+    document.querySelectorAll('#g-modes .diff').forEach(b=>b.addEventListener('click',()=>{
+      if(playing)return;
+      setMode(b.dataset.mode);
+      const again=document.getElementById('sdp-again');if(again)again.click();
+    }));
+    $('g-desc-btn').addEventListener('click',()=>{
+      descOn=!descOn;forceDesc=false;
+      try{localStorage.setItem('sds_flags_desc',descOn?'1':'0');}catch(e){}
+      setDesc();
     });
+    $('g-start').addEventListener('click',()=>{
+      clearTimeout(timer);
+      // Start disappears: whoever had the focus on it gets it back on the first answer.
+      const hadFocus=document.activeElement===$('g-start');
+      queue=pickQueue();total=queue.length;round=0;score=0;lives=maxLives=MODES[mode].lives;playing=true;
+      drawLives();$('g-score').textContent='0';$('g-result').style.display='none';$('g-start').style.display='none';
+      lockModes(true);
+      nextRound();
+      const first=document.querySelector('#g-choices .ab-choice');
+      if(hadFocus&&first)first.focus({preventScroll:true});
+    });
+    window.addEventListener('resize',fit);
+    setMode(mode);setDesc();
+    // play-kit.js loads after this script: the best score of the level shown.
+    document.addEventListener('DOMContentLoaded',()=>{if(window.SDPlay)SDPlay.showBest(mode,MODES[mode].n);});
   })();
   </script>
 
   <!-- seo-copy -->
   <section class="sdx">
-    <p>La mayoría de las banderas estatales son un sello sobre fondo azul y por eso se confunden entre sí. Este quiz trabaja justo al revés: se queda con las quince banderas que sí tienen un rasgo reconocible y pide identificarlas por su descripción. Son 15 rondas de opción múltiple, unos dos minutos.</p>
+    <p>Aparece la bandera de un estado con cuatro nombres de estado: elige el suyo. El juego contiene las 50 banderas actuales y las saca al azar, así que ninguna partida se parece a la anterior, y tiene tres niveles, desde las 20 banderas que casi todo el mundo reconoce hasta las 50 seguidas.</p>
 
     <h2>Cómo se juega</h2>
     <!-- PLACEHOLDER_LEARN_MID -->
     <ul>
-      <li>Pulsa Empezar. Cada ronda muestra la descripción de una bandera y cuatro nombres de estado debajo.</li>
-      <li>El mazo tiene exactamente 15 banderas y la partida son 15 rondas, así que cada partida recorre el mazo entero. Lo único que cambia es el orden.</li>
-      <li>Los tres distractores salen al azar de los otros 49 estados, incluidos estados cuya bandera no está en el mazo. Que aparezca Ohio como opción no significa que Ohio sea la respuesta.</li>
-      <li>Tres vidas. Cada fallo resta una, marca en verde la respuesta correcta y la partida se corta al llegar a cero.</li>
-      <li>Estrellas: tres con 14 aciertos o más, dos desde 9 y una desde 5. Como el mazo es cerrado, el pleno es alcanzable en pocas partidas.</li>
+      <li>Elige un nivel, pulsa Empezar, mira la bandera y toca su estado. Las teclas 1 a 4 también responden.</li>
+      <li><strong>Fácil</strong> saca 10 banderas de las 20 más reconocibles, las de la tabla de abajo. Las tres opciones falsas salen de todo el país. Tres vidas.</li>
+      <li><strong>Normal</strong> saca 15 banderas: siete de esas 20 y ocho de las otras 30. Las opciones falsas prefieren banderas parecidas y estados de la misma región. Tres vidas.</li>
+      <li><strong>Las 50</strong> muestra cada bandera una vez, en un orden nuevo en cada partida, con cinco vidas. Un sello sobre fondo azul llega con otras tres banderas de sello como opciones.</li>
+      <li>Un punto por acierto. Un fallo marca en verde la respuesta correcta y resta una vida; sin vidas, la partida se corta ahí.</li>
+      <li>Estrellas: tres desde el 90 % de aciertos, dos desde el 60 % y una desde el 30 %; en el nivel Normal son 14, 9 y 5 de 15.</li>
+      <li>La tarjeta de resultado muestra cada bandera fallada con su estado. Tu récord en cada nivel y tu racha de días se quedan en tu navegador.</li>
+      <li>«Describir la bandera con palabras» añade bajo la imagen una descripción escrita, para un lector de pantalla o una conexión lenta. Nunca nombra el estado.</li>
     </ul>
 
-    <h2>Los rasgos que resuelven cada ronda</h2>
-    <p>Dos pistas del mazo mencionan el sello estatal y son las que más cuestan. La diferencia está en el elemento que las acompaña: el bisonte blanco es Wyoming y el sello solo, sobre azul oscuro, es Nueva York. Utah cambió de bandera en marzo de 2024: ahora lleva una colmena dorada en un hexágono azul, sobre una franja blanca entre el azul y el rojo.</p>
-    <p>Los animales y los símbolos únicos van sueltos y no se repiten. El oso caminando con el rótulo California Republic es California. La cruz de San Andrés roja sobre blanco, sin nada más, es Alabama, mientras que la bandera de Florida añade el sello estatal en el centro de esa misma cruz. El sol zía rojo sobre amarillo es Nuevo México y el patrón heráldico amarillo, negro, rojo y blanco es Maryland, la única con un diseño de escudo familiar.</p>
-    <p>Las estrellas también sirven de filtro. La Osa Mayor con la estrella polar es Alaska, la estrella solitaria blanca junto a las franjas roja y blanca es Texas, las tres estrellas en círculo sobre rojo son Tennessee y la estrella de cobre con rayos rojos y amarillos es Arizona.</p>
-    <p>Quedan cuatro casos que se aprenden de una vez: Ohio es la única bandera estatal que no es rectangular, tiene forma de banderín, Hawái es la única que incluye la Union Jack británica, Colorado combina la C amarilla con franjas azul, blanco y azul, y Carolina del Sur pone la palmera y la media luna sobre fondo añil.</p>
+    <h2>El rasgo que no tiene ninguna otra</h2>
+    <p>Ordenar por color de fondo no lleva a nada: cerca de la mitad de las 50 banderas tienen fondo azul. Busca el elemento que ninguna otra lleva.</p>
+    <ul>
+      <li><strong>Ohio</strong> es la única bandera estatal que no es rectangular: es un banderín con cola de golondrina.</li>
+      <li><strong>Hawái</strong> es la única con la Union Jack británica, junto a ocho franjas horizontales.</li>
+      <li><strong>Maryland</strong> es la única basada en la heráldica inglesa: las armas negras y doradas de los Calvert cuarteladas con el rojo y blanco de los Crossland.</li>
+      <li><strong>Nuevo México</strong> cabe en un símbolo, el sol zía rojo sobre amarillo.</li>
+      <li><strong>Alaska</strong> es la única constelación: la Osa Mayor y la estrella Polar.</li>
+      <li><strong>Alabama</strong> es una cruz diagonal carmesí sobre blanco, sin nada más. Florida lleva la misma cruz con el sello estatal en el centro.</li>
+    </ul>
+    <p>Dos banderas giran en torno a un animal grande y se confunden con facilidad. El oso grizzly de California camina sobre fondo blanco encima de las palabras California Republic. El bisonte de Wyoming es una silueta blanca sobre azul, con el sello estatal en el costado, dentro de un borde rojo. Utah cambió de bandera en marzo de 2024: el antiguo sello sobre azul oscuro dio paso a una colmena dorada en un hexágono azul, sobre una franja blanca entre el azul y el rojo.</p>
 
-    <h2>Las 15 banderas del mazo</h2>
+    <h2>Cómo distinguir las banderas de sello</h2>
+    <p>El sello o el escudo sobre fondo azul es el diseño más repetido, y ahí es donde se pierden las vidas. Tres hábitos resuelven casi todas.</p>
+    <ul>
+      <li><strong>Lee la bandera.</strong> Kansas, Montana, Oregón y Wisconsin escriben su nombre en letras grandes; Idaho, Maine, Dakota del Norte, Dakota del Sur, Kentucky y Vermont lo llevan en una cinta o alrededor del sello.</li>
+      <li><strong>Mira quién sostiene el escudo.</strong> La Libertad y la Justicia con los ojos vendados son Nueva York. Dos caballos negros, Pensilvania. Un uapití y un alce, Michigan. Un granjero y un marinero junto a un pino, Maine.</li>
+      <li><strong>Busca el objeto único.</strong> Tres vides son Connecticut, un pelícano que alimenta a sus polluelos es Luisiana, un barco en construcción dentro de una corona de laurel es Nuevo Hampshire y una guerrera de pie sobre un rey caído es Virginia.</li>
+    </ul>
+    <p>Otras cuatro banderas de sello no son azules: Illinois y Massachusetts son blancas, Nueva Jersey es de color ante y Washington es verde oscuro, el único fondo verde de las 50.</p>
+
+    <h2>Banderas al día</h2>
+    <p>El juego muestra las banderas vigentes en diciembre de 2026. Tres son recientes: la magnolia de Misisipi (enero de 2021), la colmena de Utah (marzo de 2024) y la estrella de ocho puntas de Minnesota sobre dos azules (mayo de 2024). Los votantes de Maine conservaron su bandera del escudo en noviembre de 2024, e Illinois mantuvo la suya tras una consulta pública en 2025. Massachusetts trabaja en un diseño nuevo desde 2024 y no lo ha adoptado, así que el juego muestra la bandera blanca con el escudo azul. La bandera de Oregón tiene un reverso distinto, un castor: el juego muestra el anverso.</p>
+
+    <h2>Las 20 banderas del nivel Fácil</h2>
     <div class="sdx-tw">
       <table>
-        <tr><th>Rasgo de la bandera</th><th>Estado</th></tr>
-        <tr><td>Cruz de San Andrés roja sobre blanco</td><td>Alabama</td></tr>
-        <tr><td>Osa Mayor y estrella polar sobre azul</td><td>Alaska</td></tr>
-        <tr><td>Estrella de cobre y rayos rojos y amarillos</td><td>Arizona</td></tr>
-        <tr><td>Oso caminando y rótulo California Republic</td><td>California</td></tr>
-        <tr><td>Franjas azul, blanco y azul con la C amarilla</td><td>Colorado</td></tr>
-        <tr><td>Union Jack y ocho franjas horizontales</td><td>Hawái</td></tr>
-        <tr><td>Patrón heráldico amarillo, negro, rojo y blanco</td><td>Maryland</td></tr>
-        <tr><td>Sol zía rojo sobre amarillo</td><td>Nuevo México</td></tr>
-        <tr><td>Sello estatal sobre azul oscuro</td><td>Nueva York</td></tr>
-        <tr><td>Forma de banderín, la única no rectangular</td><td>Ohio</td></tr>
-        <tr><td>Palmera y media luna sobre añil</td><td>Carolina del Sur</td></tr>
-        <tr><td>Tres estrellas en círculo sobre rojo</td><td>Tennessee</td></tr>
-        <tr><td>Estrella solitaria y franjas roja y blanca</td><td>Texas</td></tr>
-        <tr><td>Colmena dorada en un hexágono azul, franjas azul, blanca y roja</td><td>Utah</td></tr>
-        <tr><td>Bisonte blanco y sello sobre azul</td><td>Wyoming</td></tr>
+        <tr><th>Estado</th><th>Rasgo de la bandera</th></tr>
+        <tr><td>Alabama</td><td>Cruz diagonal carmesí sobre blanco</td></tr>
+        <tr><td>Alaska</td><td>Osa Mayor y estrella Polar</td></tr>
+        <tr><td>Arizona</td><td>Estrella de cobre sobre rayos rojos y amarillos</td></tr>
+        <tr><td>Arkansas</td><td>Rombo blanco rodeado de estrellas, sobre rojo</td></tr>
+        <tr><td>California</td><td>Oso grizzly caminando</td></tr>
+        <tr><td>Colorado</td><td>Letra C roja alrededor de un disco dorado</td></tr>
+        <tr><td>Hawái</td><td>Union Jack y ocho franjas</td></tr>
+        <tr><td>Maryland</td><td>Cuarteles negro y dorado, rojo y blanco</td></tr>
+        <tr><td>Minnesota</td><td>Estrella blanca de ocho puntas sobre dos azules</td></tr>
+        <tr><td>Misisipi</td><td>Magnolia blanca entre dos franjas rojas</td></tr>
+        <tr><td>Nuevo México</td><td>Sol zía rojo sobre amarillo</td></tr>
+        <tr><td>Carolina del Norte</td><td>Estrella blanca entre las letras N y C</td></tr>
+        <tr><td>Ohio</td><td>Banderín con cola de golondrina</td></tr>
+        <tr><td>Rhode Island</td><td>Ancla dorada en un círculo de estrellas</td></tr>
+        <tr><td>Carolina del Sur</td><td>Palmito y media luna</td></tr>
+        <tr><td>Tennessee</td><td>Tres estrellas en un círculo azul</td></tr>
+        <tr><td>Texas</td><td>Una sola estrella blanca, franjas blanca y roja</td></tr>
+        <tr><td>Utah</td><td>Colmena dorada en un hexágono azul</td></tr>
+        <tr><td>Washington</td><td>Retrato de George Washington sobre verde</td></tr>
+        <tr><td>Wyoming</td><td>Bisonte blanco dentro de un borde rojo</td></tr>
       </table>
     </div>
 
     <h2>Sigue practicando</h2>
-    <p>El artículo de banderas describe las 50, incluidas las 35 que este mazo deja fuera por parecerse demasiado entre sí.</p>
+    <p>El artículo de banderas muestra las 50 en imágenes.</p>
     <div class="sdx-links">
       <a href="/es/learn/banderas-de-estados/">Banderas de los 50 estados</a>
       <a href="/es/play/state-symbols/">Quiz Símbolos Estatales</a>
@@ -318,7 +473,15 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
     <h2>Preguntas frecuentes</h2>
     <details>
       <summary>¿Cómo se juega Quiz Banderas de Estados?</summary>
-      <p>Identifica el estado por la descripción de su bandera. Puntuaciones guardadas localmente; racha conservada entre días.</p>
+      <p>Aparece la bandera de un estado con cuatro nombres de estado: elige el suyo. Fácil saca 10 de las 20 banderas más reconocibles, Normal saca 15 y Las 50 muestra cada bandera una vez con cinco vidas. Tu récord en cada nivel y tu racha se quedan en tu navegador.</p>
+    </details>
+    <details>
+      <summary>¿Qué banderas hay en el juego?</summary>
+      <p>Las 50 banderas estatales vigentes en diciembre de 2026, entre ellas la de la magnolia de Misisipi (2021) y las de Utah y Minnesota adoptadas en 2024. La bandera de Oregón, de dos caras, muestra su anverso.</p>
+    </details>
+    <details>
+      <summary>¿Se puede jugar sin ver las imágenes?</summary>
+      <p>Sí. El botón Describir la bandera con palabras añade bajo cada bandera una descripción escrita que nunca nombra el estado, y los lectores de pantalla la leen.</p>
     </details>
     <details>
       <summary>¿Es gratis?</summary>
