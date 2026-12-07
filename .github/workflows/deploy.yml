@@ -31,6 +31,8 @@ jobs:
         run: |
           python3 scripts/build-llms.py --check || echo "::warning::llms.txt or llms-full.txt is stale: run python3 scripts/build-llms.py"
           python3 scripts/stamp-page-dates.py --check || echo "::warning::page dates are stale: run python3 scripts/build-sitemap-lastmod.py"
+          python3 scripts/build-search-index.py --check || echo "::warning::the site search index is stale: run python3 scripts/build-search-index.py"
+          python3 scripts/bump-asset.py --check || echo "::warning::an asset is referenced with two ?v= numbers: run python3 scripts/bump-asset.py <asset>"
 
       # The daily grids are the core of the site: a red test stops the deploy
       # (past grids unchanged in four time zones, every future grid solvable
@@ -50,6 +52,11 @@ jobs:
         run: |
           node scripts/build-picks-cells.cjs --check
           node scripts/test-picks-api.mjs
+
+      # States Connections deals 24 generated boards per language; each must
+      # keep exactly one solution (7 December 2026).
+      - name: Connections boards have one solution each
+        run: python3 scripts/play/build-connections-boards.py --check
 
       # Every internal link reaches a shipped file, and _redirects keeps its
       # static rules before the dynamic ones: Cloudflare counts every rule after
