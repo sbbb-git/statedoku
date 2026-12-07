@@ -1,0 +1,372 @@
+{
+ "source": "Tax Foundation, State and Local Sales Tax Rates, Midyear 2026 (Abir Mandal, 6 July 2026)",
+ "url": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates-midyear/",
+ "as_of": "2026-07-01",
+ "read": "2026-12-07",
+ "notes": [
+  "Local rates are population-weighted averages as of 1 January 2026.",
+  "State rates include the mandatory statewide local add-ons of California (1.25%), Utah (1.25%) and Virginia (1%).",
+  "Salem County, New Jersey, is not subject to the statewide rate and collects a local rate of 3.3125%, hence a negative local average.",
+  "Ranks are the Tax Foundation's, over the 50 states; DC's rank (17, 38) would be its rank if included.",
+  "No statewide rate changed between January and July 2026."
+ ],
+ "states": {
+  "Alabama": {
+   "state": 4.0,
+   "state_rank": 40,
+   "local": 5.46,
+   "combined": 9.46,
+   "combined_rank": 5
+  },
+  "Louisiana": {
+   "state": 5.0,
+   "state_rank": 32,
+   "local": 5.13,
+   "combined": 10.13,
+   "combined_rank": 1
+  },
+  "Colorado": {
+   "state": 2.9,
+   "state_rank": 45,
+   "local": 4.99,
+   "combined": 7.89,
+   "combined_rank": 16
+  },
+  "Oklahoma": {
+   "state": 4.5,
+   "state_rank": 37,
+   "local": 4.56,
+   "combined": 9.06,
+   "combined_rank": 6
+  },
+  "New York": {
+   "state": 4.0,
+   "state_rank": 40,
+   "local": 4.54,
+   "combined": 8.54,
+   "combined_rank": 10
+  },
+  "Missouri": {
+   "state": 4.23,
+   "state_rank": 38,
+   "local": 4.22,
+   "combined": 8.44,
+   "combined_rank": 12
+  },
+  "Georgia": {
+   "state": 4.0,
+   "state_rank": 40,
+   "local": 3.56,
+   "combined": 7.56,
+   "combined_rank": 18
+  },
+  "Washington": {
+   "state": 6.5,
+   "state_rank": 9,
+   "local": 3.07,
+   "combined": 9.57,
+   "combined_rank": 3
+  },
+  "Arkansas": {
+   "state": 6.5,
+   "state_rank": 9,
+   "local": 2.98,
+   "combined": 9.48,
+   "combined_rank": 4
+  },
+  "Arizona": {
+   "state": 5.6,
+   "state_rank": 28,
+   "local": 2.94,
+   "combined": 8.54,
+   "combined_rank": 11
+  },
+  "New Mexico": {
+   "state": 4.88,
+   "state_rank": 35,
+   "local": 2.8,
+   "combined": 7.68,
+   "combined_rank": 17
+  },
+  "Illinois": {
+   "state": 6.25,
+   "state_rank": 13,
+   "local": 2.73,
+   "combined": 8.98,
+   "combined_rank": 8
+  },
+  "Tennessee": {
+   "state": 7.0,
+   "state_rank": 2,
+   "local": 2.61,
+   "combined": 9.61,
+   "combined_rank": 2
+  },
+  "North Carolina": {
+   "state": 4.75,
+   "state_rank": 36,
+   "local": 2.35,
+   "combined": 7.1,
+   "combined_rank": 22
+  },
+  "Kansas": {
+   "state": 6.5,
+   "state_rank": 9,
+   "local": 2.21,
+   "combined": 8.71,
+   "combined_rank": 9
+  },
+  "North Dakota": {
+   "state": 5.0,
+   "state_rank": 32,
+   "local": 2.09,
+   "combined": 7.09,
+   "combined_rank": 23
+  },
+  "Texas": {
+   "state": 6.25,
+   "state_rank": 13,
+   "local": 1.95,
+   "combined": 8.2,
+   "combined_rank": 14
+  },
+  "South Dakota": {
+   "state": 4.2,
+   "state_rank": 39,
+   "local": 1.91,
+   "combined": 6.11,
+   "combined_rank": 36
+  },
+  "Alaska": {
+   "state": 0.0,
+   "state_rank": 46,
+   "local": 1.82,
+   "combined": 1.82,
+   "combined_rank": 46
+  },
+  "California": {
+   "state": 7.25,
+   "state_rank": 1,
+   "local": 1.78,
+   "combined": 9.03,
+   "combined_rank": 7
+  },
+  "Ohio": {
+   "state": 5.75,
+   "state_rank": 27,
+   "local": 1.54,
+   "combined": 7.29,
+   "combined_rank": 21
+  },
+  "South Carolina": {
+   "state": 6.0,
+   "state_rank": 17,
+   "local": 1.49,
+   "combined": 7.49,
+   "combined_rank": 19
+  },
+  "Nebraska": {
+   "state": 5.5,
+   "state_rank": 29,
+   "local": 1.48,
+   "combined": 6.98,
+   "combined_rank": 27
+  },
+  "Wyoming": {
+   "state": 4.0,
+   "state_rank": 40,
+   "local": 1.39,
+   "combined": 5.39,
+   "combined_rank": 44
+  },
+  "Nevada": {
+   "state": 6.85,
+   "state_rank": 7,
+   "local": 1.39,
+   "combined": 8.24,
+   "combined_rank": 13
+  },
+  "Utah": {
+   "state": 6.1,
+   "state_rank": 16,
+   "local": 1.32,
+   "combined": 7.42,
+   "combined_rank": 20
+  },
+  "Minnesota": {
+   "state": 6.88,
+   "state_rank": 6,
+   "local": 1.26,
+   "combined": 8.14,
+   "combined_rank": 15
+  },
+  "Florida": {
+   "state": 6.0,
+   "state_rank": 17,
+   "local": 0.98,
+   "combined": 6.98,
+   "combined_rank": 28
+  },
+  "Iowa": {
+   "state": 6.0,
+   "state_rank": 17,
+   "local": 0.94,
+   "combined": 6.94,
+   "combined_rank": 29
+  },
+  "Wisconsin": {
+   "state": 5.0,
+   "state_rank": 32,
+   "local": 0.72,
+   "combined": 5.72,
+   "combined_rank": 42
+  },
+  "West Virginia": {
+   "state": 6.0,
+   "state_rank": 17,
+   "local": 0.6,
+   "combined": 6.6,
+   "combined_rank": 31
+  },
+  "Hawaii": {
+   "state": 4.0,
+   "state_rank": 40,
+   "local": 0.5,
+   "combined": 4.5,
+   "combined_rank": 45
+  },
+  "Virginia": {
+   "state": 5.3,
+   "state_rank": 31,
+   "local": 0.47,
+   "combined": 5.77,
+   "combined_rank": 41
+  },
+  "Vermont": {
+   "state": 6.0,
+   "state_rank": 17,
+   "local": 0.43,
+   "combined": 6.43,
+   "combined_rank": 32
+  },
+  "Pennsylvania": {
+   "state": 6.0,
+   "state_rank": 17,
+   "local": 0.34,
+   "combined": 6.34,
+   "combined_rank": 34
+  },
+  "Mississippi": {
+   "state": 7.0,
+   "state_rank": 2,
+   "local": 0.06,
+   "combined": 7.06,
+   "combined_rank": 24
+  },
+  "Idaho": {
+   "state": 6.0,
+   "state_rank": 17,
+   "local": 0.03,
+   "combined": 6.03,
+   "combined_rank": 37
+  },
+  "Indiana": {
+   "state": 7.0,
+   "state_rank": 2,
+   "local": 0.0,
+   "combined": 7.0,
+   "combined_rank": 25
+  },
+  "Rhode Island": {
+   "state": 7.0,
+   "state_rank": 2,
+   "local": 0.0,
+   "combined": 7.0,
+   "combined_rank": 25
+  },
+  "Connecticut": {
+   "state": 6.35,
+   "state_rank": 12,
+   "local": 0.0,
+   "combined": 6.35,
+   "combined_rank": 33
+  },
+  "Massachusetts": {
+   "state": 6.25,
+   "state_rank": 13,
+   "local": 0.0,
+   "combined": 6.25,
+   "combined_rank": 35
+  },
+  "Kentucky": {
+   "state": 6.0,
+   "state_rank": 17,
+   "local": 0.0,
+   "combined": 6.0,
+   "combined_rank": 38
+  },
+  "Maryland": {
+   "state": 6.0,
+   "state_rank": 17,
+   "local": 0.0,
+   "combined": 6.0,
+   "combined_rank": 38
+  },
+  "Michigan": {
+   "state": 6.0,
+   "state_rank": 17,
+   "local": 0.0,
+   "combined": 6.0,
+   "combined_rank": 38
+  },
+  "District of Columbia": {
+   "state": 6.0,
+   "state_rank": 17,
+   "local": 0.0,
+   "combined": 6.0,
+   "combined_rank": 38
+  },
+  "Maine": {
+   "state": 5.5,
+   "state_rank": 29,
+   "local": 0.0,
+   "combined": 5.5,
+   "combined_rank": 43
+  },
+  "Delaware": {
+   "state": 0.0,
+   "state_rank": 46,
+   "local": 0.0,
+   "combined": 0.0,
+   "combined_rank": 47
+  },
+  "Montana": {
+   "state": 0.0,
+   "state_rank": 46,
+   "local": 0.0,
+   "combined": 0.0,
+   "combined_rank": 47
+  },
+  "New Hampshire": {
+   "state": 0.0,
+   "state_rank": 46,
+   "local": 0.0,
+   "combined": 0.0,
+   "combined_rank": 47
+  },
+  "Oregon": {
+   "state": 0.0,
+   "state_rank": 46,
+   "local": 0.0,
+   "combined": 0.0,
+   "combined_rank": 47
+  },
+  "New Jersey": {
+   "state": 6.63,
+   "state_rank": 8,
+   "local": -0.02,
+   "combined": 6.6,
+   "combined_rank": 30
+  }
+ }
+}
