@@ -33,6 +33,7 @@
   <link rel="alternate" hreflang="x-default" href="https://statedoku.com/play/state-capitals-match/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
   <link rel="stylesheet" href="/css/style.css?v=37">
+  <link rel="stylesheet" href="/css/play.css?v=1">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Mémo Capitales d'États">
   <meta property="og:description" content="Associe les 10 États avec leurs capitales.">
@@ -148,12 +149,11 @@
   "image": "https://statedoku.com/og/og-play-state-capitals-match-fr.jpg"
 }</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Comment joue-t-on à Mémo Capitales d'États ?","acceptedAnswer":{"@type":"Answer","text":"Associe les 10 États avec leurs capitales. Scores enregistrés localement ; série conservée d'un jour à l'autre."}},{"@type":"Question","name":"Le jeu est-il gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui, 100% gratuit, sans inscription, sans pub."}},{"@type":"Question","name":"Fonctionne-t-il sur mobile ?","acceptedAnswer":{"@type":"Answer","text":"Oui, entièrement adapté téléphone, tablette et bureau."}}]}</script>
-<main>
+<main class="sdp-page">
   <section class="hub-hero">
     <span class="hub-chip">CAPITALS</span>
     <h1>Mémo Capitales d'États</h1>
     <p class="sub">Associe les 10 États avec leurs capitales.</p>
-    <div class="gc-share-wrap"><span>Profs : partage ce jeu avec ta classe.</span><a class="gc-share" href="https://classroom.google.com/share?url=https%3A%2F%2Fstatedoku.com%2Ffr%2Fplay%2Fstate-capitals-match%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l2.5 3H14l-2-2.4L10 20H7.5L10 17H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4zm3 2h6v1.6H7V8zm0 3h10v1.6H7V11z"/></svg>Partager sur Google Classroom</a></div>
   </section>
 
   <div class="game-wrap">
@@ -167,6 +167,13 @@
       <div class="qval small"></div>
     </div>
 
+    <div class="difficulty" id="g-modes">
+      <button class="diff active" type="button" data-mode="classic" aria-pressed="true">Plateau classique</button>
+      <button class="diff" type="button" data-mode="random" aria-pressed="false">10 États au hasard</button>
+    </div>
+    <div class="controls">
+      <button class="gbtn gold" id="g-start">Commencer</button>
+    </div>
     <div class="feedback" id="g-feedback">&nbsp;</div>
 
     <div class="match-grid">
@@ -174,75 +181,81 @@
       <div class="match-col" id="g-right"></div>
     </div>
 
-    <div class="controls">
-      <button class="gbtn gold" id="g-start">Commencer</button>
-    </div>
     <div class="result-card" id="g-result" style="display:none"></div>
+    <div class="gc-share-wrap"><span>Profs : partage ce jeu avec ta classe.</span><a class="gc-share" href="https://classroom.google.com/share?url=https%3A%2F%2Fstatedoku.com%2Ffr%2Fplay%2Fstate-capitals-match%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l2.5 3H14l-2-2.4L10 20H7.5L10 17H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4zm3 2h6v1.6H7V8zm0 3h10v1.6H7V11z"/></svg>Partager sur Google Classroom</a></div>
   </div>
 
   <script>
   (function(){
     
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function stars(s,t){const p=s/t;return p>=0.9?3:p>=0.6?2:p>=0.3?1:0;}
-function persistResult(slug,score,total,st){try{const k='sds_play_'+slug;const today=new Date().toISOString().slice(0,10);const prev=JSON.parse(localStorage.getItem(k)||'{}');const y=new Date(Date.now()-86400000).toISOString().slice(0,10);const streak=(prev.lastPlayed===today)?(prev.streak||0):(prev.lastPlayed===y)?((prev.streak||0)+1):1;localStorage.setItem(k,JSON.stringify({lastPlayed:today,streak:streak,best:Math.max(prev.best||0,score)}));if(window.gtag)window.gtag('event','play_complete',{game:slug,score:score,total:total,stars:st});}catch(e){}}
-async function shareResult(txt){try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){}try{await navigator.clipboard.writeText(txt);alert("Copié");}catch(e){alert(txt);}}
-function renderResult(rootEl,score,total,T_,slug,sharePrefix){if(rootEl._done)return;rootEl._done=true;document.querySelectorAll('.ab-choice,.order-controls button,#g-input,#g-submit,#g-skip').forEach(function(el){el.disabled=true;});const st=stars(score,total);const filled='★'.repeat(st);const off='☆'.repeat(3-st);rootEl.style.display='block';rootEl.innerHTML='<h2>'+(score>=total*.3?T_.wellDone:T_.gameOver)+'</h2>'+'<div style="font-size:1.05rem;margin-bottom:6px"><strong>'+score+'/'+total+'</strong> ('+Math.round(score/total*100)+'%)</div>'+'<div class="stars"><span>'+filled+'</span><span class="off">'+off+'</span></div>'+'<div style="margin-top:10px"><button class="gbtn gold" onclick="window.location.reload()">'+T_.tryAgain+'</button> <button class="gbtn" id="_share">'+T_.share+'</button></div>';document.getElementById('_share').addEventListener('click',()=>shareResult(sharePrefix+' '+score+'/'+total+' '+('⭐'.repeat(st)+'⬜'.repeat(3-st))+' statedoku.com'+window.location.pathname));persistResult(slug,score,total,st);}
+function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:rootEl,score:score,total:total,T:T_,slug:slug,prefix:sharePrefix};if(extra)for(var k in extra)o[k]=extra[k];if(window.SDPlay){window.SDPlay.finish(o);return;}if(rootEl._done)return;rootEl._done=true;rootEl.style.display='block';rootEl.innerHTML='<h2>'+(score>=total*.3?T_.wellDone:T_.gameOver)+'</h2><div style="font-size:1.05rem;margin-bottom:6px"><strong>'+score+'/'+total+'</strong></div>'+'<div style="margin-top:10px"><button class="gbtn gold" onclick="window.location.reload()">'+T_.tryAgain+'</button></div>';}
 
-    const PAIRS = [{"k":"ID","left":"Idaho","right":"Boise"},{"k":"NC","left":"Caroline du Nord","right":"Raleigh"},{"k":"NE","left":"Nebraska","right":"Lincoln"},{"k":"MS","left":"Mississippi","right":"Jackson"},{"k":"NM","left":"Nouveau-Mexique","right":"Santa Fe"},{"k":"AZ","left":"Arizona","right":"Phoenix"},{"k":"MT","left":"Montana","right":"Helena"},{"k":"MN","left":"Minnesota","right":"Saint Paul"},{"k":"ND","left":"Dakota du Nord","right":"Bismarck"},{"k":"WY","left":"Wyoming","right":"Cheyenne"}];
+    const ALL = [{"k":"AL","left":"Alabama","right":"Montgomery"},{"k":"AK","left":"Alaska","right":"Juneau"},{"k":"AZ","left":"Arizona","right":"Phoenix"},{"k":"AR","left":"Arkansas","right":"Little Rock"},{"k":"CA","left":"Californie","right":"Sacramento"},{"k":"CO","left":"Colorado","right":"Denver"},{"k":"CT","left":"Connecticut","right":"Hartford"},{"k":"DE","left":"Delaware","right":"Dover"},{"k":"FL","left":"Floride","right":"Tallahassee"},{"k":"GA","left":"Géorgie","right":"Atlanta"},{"k":"HI","left":"Hawaï","right":"Honolulu"},{"k":"ID","left":"Idaho","right":"Boise"},{"k":"IL","left":"Illinois","right":"Springfield"},{"k":"IN","left":"Indiana","right":"Indianapolis"},{"k":"IA","left":"Iowa","right":"Des Moines"},{"k":"KS","left":"Kansas","right":"Topeka"},{"k":"KY","left":"Kentucky","right":"Frankfort"},{"k":"LA","left":"Louisiane","right":"Baton Rouge"},{"k":"ME","left":"Maine","right":"Augusta"},{"k":"MD","left":"Maryland","right":"Annapolis"},{"k":"MA","left":"Massachusetts","right":"Boston"},{"k":"MI","left":"Michigan","right":"Lansing"},{"k":"MN","left":"Minnesota","right":"Saint Paul"},{"k":"MS","left":"Mississippi","right":"Jackson"},{"k":"MO","left":"Missouri","right":"Jefferson City"},{"k":"MT","left":"Montana","right":"Helena"},{"k":"NE","left":"Nebraska","right":"Lincoln"},{"k":"NV","left":"Nevada","right":"Carson City"},{"k":"NH","left":"Nouveau-Hampshire","right":"Concord"},{"k":"NJ","left":"New Jersey","right":"Trenton"},{"k":"NM","left":"Nouveau-Mexique","right":"Santa Fe"},{"k":"NY","left":"New York","right":"Albany"},{"k":"NC","left":"Caroline du Nord","right":"Raleigh"},{"k":"ND","left":"Dakota du Nord","right":"Bismarck"},{"k":"OH","left":"Ohio","right":"Columbus"},{"k":"OK","left":"Oklahoma","right":"Oklahoma City"},{"k":"OR","left":"Oregon","right":"Salem"},{"k":"PA","left":"Pennsylvanie","right":"Harrisburg"},{"k":"RI","left":"Rhode Island","right":"Providence"},{"k":"SC","left":"Caroline du Sud","right":"Columbia"},{"k":"SD","left":"Dakota du Sud","right":"Pierre"},{"k":"TN","left":"Tennessee","right":"Nashville"},{"k":"TX","left":"Texas","right":"Austin"},{"k":"UT","left":"Utah","right":"Salt Lake City"},{"k":"VT","left":"Vermont","right":"Montpelier"},{"k":"VA","left":"Virginie","right":"Richmond"},{"k":"WA","left":"Washington","right":"Olympia"},{"k":"WV","left":"Virginie-Occidentale","right":"Charleston"},{"k":"WI","left":"Wisconsin","right":"Madison"},{"k":"WY","left":"Wyoming","right":"Cheyenne"}];
     const SHARE_PREFIX = "🏛️";
     const T_ = {"round":"Manche","score":"Score","lives":"Vies","start":"Commencer","tryAgain":"Rejouer","share":"Partager","wellDone":"Bravo !","gameOver":"Terminé","easy":"Facile","normal":"Normal","hard":"Difficile","submit":"Valider","skip":"Passer","categories":"Catégories","solved":"Résolu","mistakes":"Erreurs","pick4":"Choisis 4 États qui partagent une catégorie","placeholder":"Tape un nom d’État…"};
-    let solved=0, mistakes=0, selectedLeft=null;
+    const X_ = {"pickFirst": "Touche un État puis sa capitale (ou l'inverse)."};
+    // The classic board is the ten states the page describes; Random draws ten from the fifty.
+    const CLASSIC = ["ID","NC","NE","MS","NM","AZ","MT","MN","ND","WY"];
+    const N = 10;
+    let mode='classic', pairs=[], solved=0, mistakes=0, sel=null, missed=new Set();
     const $ = id => document.getElementById(id);
 
+    function deal(){
+      return mode==='random' ? shuffle(ALL).slice(0,N) : ALL.filter(p=>CLASSIC.includes(p.k));
+    }
+    function tile(p,side){
+      const b=document.createElement('div');
+      b.className='match-item'; b.textContent=side==='L'?p.left:p.right; b.dataset.k=p.k; b.dataset.side=side;
+      b.addEventListener('click',()=>pick(b));
+      return b;
+    }
     function start(){
-      solved=0; mistakes=0; selectedLeft=null;
-      $('g-solved').textContent='0/'+PAIRS.length;
+      pairs=deal(); solved=0; mistakes=0; sel=null; missed.clear();
+      $('g-solved').textContent='0/'+N;
       $('g-mistakes').textContent='0';
-      const lefts = shuffle(PAIRS);
-      const rights = shuffle(PAIRS);
-      const L=$('g-left'); const R=$('g-right');
+      const L=$('g-left'), R=$('g-right');
       L.innerHTML=''; R.innerHTML='';
-      lefts.forEach(p=>{
-        const b = document.createElement('div');
-        b.className='match-item'; b.textContent=p.left; b.dataset.k=p.k;
-        b.addEventListener('click',()=>pickLeft(b));
-        L.appendChild(b);
-      });
-      rights.forEach(p=>{
-        const b = document.createElement('div');
-        b.className='match-item'; b.textContent=p.right; b.dataset.k=p.k;
-        b.addEventListener('click',()=>pickRight(b));
-        R.appendChild(b);
-      });
+      shuffle(pairs).forEach(p=>L.appendChild(tile(p,'L')));
+      shuffle(pairs).forEach(p=>R.appendChild(tile(p,'R')));
       $('g-result').style.display='none'; $('g-start').style.display='none';
-      $('g-feedback').innerHTML='&nbsp;';
+      $('g-feedback').textContent=X_.pickFirst; $('g-feedback').className='feedback';
     }
-    function pickLeft(el){
-      if(el.classList.contains('paired'))return;
-      document.querySelectorAll('#g-left .match-item').forEach(x=>x.classList.remove('selected'));
-      el.classList.add('selected'); selectedLeft=el;
-    }
-    function pickRight(el){
-      if(el.classList.contains('paired'))return;
-      if(!selectedLeft){return;}
-      if(selectedLeft.dataset.k===el.dataset.k){
-        selectedLeft.classList.remove('selected'); selectedLeft.classList.add('paired');
-        el.classList.add('paired'); solved++;
-        $('g-solved').textContent=solved+'/'+PAIRS.length;
-        $('g-feedback').textContent='✅ '+T_.wellDone; $('g-feedback').className='feedback ok';
-        selectedLeft=null;
-        if(solved>=PAIRS.length)setTimeout(finish,600);
+    // Either column can be tapped first.
+    function pick(el){
+      if(el.classList.contains('paired')||el.classList.contains('error'))return;
+      if(!sel||sel.dataset.side===el.dataset.side){
+        if(sel)sel.classList.remove('selected');
+        if(sel===el){sel=null;return;}
+        el.classList.add('selected'); sel=el; return;
+      }
+      const a=sel, b=el; sel=null;
+      a.classList.remove('selected');
+      if(a.dataset.k===b.dataset.k){
+        a.classList.add('paired'); b.classList.add('paired'); solved++;
+        $('g-solved').textContent=solved+'/'+N;
+        const p=pairs.find(x=>x.k===a.dataset.k);
+        $('g-feedback').textContent='✅ '+p.left+', '+p.right; $('g-feedback').className='feedback ok';
+        if(solved>=N)setTimeout(finish,600);
       } else {
         mistakes++;
         $('g-mistakes').textContent=mistakes;
-        const sl=selectedLeft;
-        sl.classList.add('error'); el.classList.add('error');
+        const st=a.dataset.side==='L'?a:b, cap=a.dataset.side==='L'?b:a;
+        const p=pairs.find(x=>x.k===st.dataset.k);
+        if(!missed.has(p.k+cap.dataset.k)){missed.add(p.k+cap.dataset.k);if(window.SDPlay)SDPlay.miss({q:p.left,a:p.right,yours:cap.textContent});}
+        a.classList.add('error','shake'); b.classList.add('error','shake');
         $('g-feedback').textContent='❌'; $('g-feedback').className='feedback no';
-        setTimeout(()=>{sl.classList.remove('error','selected');el.classList.remove('error');selectedLeft=null;},700);
+        setTimeout(()=>{a.classList.remove('error','shake');b.classList.remove('error','shake');},700);
       }
     }
-    function finish(){const score=PAIRS.length-mistakes;renderResult($('g-result'),Math.max(0,score),PAIRS.length,T_,"state-capitals-match",SHARE_PREFIX);}
+    function finish(){renderResult($('g-result'),Math.max(0,N-mistakes),N,T_,"state-capitals-match",SHARE_PREFIX,{mode:mode==='random'?'random':'d',reviewTitle:'pairs',won:true});}
+    document.querySelectorAll('#g-modes .diff').forEach(b=>b.addEventListener('click',()=>{
+      mode=b.dataset.mode;
+      document.querySelectorAll('#g-modes .diff').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b?'true':'false');});
+      if(window.SDPlay)SDPlay.showBest(mode==='random'?'random':'d',N);
+      // A board already on screen is dealt again in the new mode.
+      if($('g-start').style.display==='none'&&$('g-result').style.display==='none')start();
+    }));
     $('g-start').addEventListener('click',start);
   })();
   </script>
@@ -283,7 +296,7 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix){if(rootEl._done)re
     </ul>
 
     <h2>La grille est toujours la même</h2>
-    <p>Cette grille tire dix États fixes, seul l'ordre d'affichage change d'une partie à l'autre. Les connaître par coeur transforme le jeu en exercice de vitesse. Et le choix n'a rien d'anodin: six des dix capitales ne sont pas la plus grande ville de leur État, ce qui est précisément la source d'erreur.</p>
+    <p>Le plateau classique tire dix États fixes, seul l'ordre d'affichage change d'une partie à l'autre. Le bouton 10 États au hasard en tire dix parmi les cinquante, avec son propre record. Les connaître par coeur transforme le jeu en exercice de vitesse. Et le choix n'a rien d'anodin: six des dix capitales ne sont pas la plus grande ville de leur État, ce qui est précisément la source d'erreur.</p>
     <ul>
       <li>Raleigh est la capitale de la Caroline du Nord, mais Charlotte est la plus grande ville.</li>
       <li>Lincoln est la capitale du Nebraska, Omaha est plus grande.</li>
@@ -386,6 +399,7 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix){if(rootEl._done)re
   });
 })();
 </script>
+<script src="/js/play-kit.js?v=1" defer></script>
 <script src="/js/play-a11y.js?v=2" defer></script>
 <script src="/js/feedback.js?v=1" defer></script>
 </body>

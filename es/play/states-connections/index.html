@@ -33,6 +33,7 @@
   <link rel="alternate" hreflang="x-default" href="https://statedoku.com/play/states-connections/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
   <link rel="stylesheet" href="/css/style.css?v=37">
+  <link rel="stylesheet" href="/css/play.css?v=1">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Conexiones de Estados">
   <meta property="og:description" content="Estilo Connections NYT: agrupa 16 estados en 4 categorías ocultas.">
@@ -148,12 +149,11 @@
   "image": "https://statedoku.com/og/og-play-states-connections-es.jpg"
 }</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo se juega Conexiones de Estados?","acceptedAnswer":{"@type":"Answer","text":"Estilo Connections NYT: agrupa 16 estados en 4 categorías ocultas. Puntuaciones guardadas localmente; racha conservada entre días."}},{"@type":"Question","name":"¿Es gratis?","acceptedAnswer":{"@type":"Answer","text":"Sí, 100% gratis, sin registro, sin anuncios."}},{"@type":"Question","name":"¿Funciona en móvil?","acceptedAnswer":{"@type":"Answer","text":"Sí, totalmente adaptado a teléfono, tableta y escritorio."}}]}</script>
-<main>
+<main class="sdp-page">
   <section class="hub-hero">
     <span class="hub-chip">CONNECTIONS</span>
     <h1>Conexiones de Estados</h1>
     <p class="sub">Estilo Connections NYT: agrupa 16 estados en 4 categorías ocultas.</p>
-    <div class="gc-share-wrap"><span>Profes: comparte este juego con tu clase.</span><a class="gc-share" href="https://classroom.google.com/share?url=https%3A%2F%2Fstatedoku.com%2Fes%2Fplay%2Fstates-connections%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l2.5 3H14l-2-2.4L10 20H7.5L10 17H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4zm3 2h6v1.6H7V8zm0 3h10v1.6H7V11z"/></svg>Compartir en Google Classroom</a></div>
   </section>
 
   <div class="game-wrap">
@@ -174,79 +174,116 @@
     <div class="controls">
       <button class="gbtn gold" id="g-start">Empezar</button>
       <button class="gbtn" id="g-submit" style="display:none">Enviar</button>
+      <button class="gbtn" id="g-shuffle" type="button" style="display:none;background:#fff;color:#0F2147;border:2px solid #0F2147">Mezclar</button>
+      <button class="gbtn" id="g-clear" type="button" style="display:none;background:#fff;color:#0F2147;border:2px solid #0F2147">Deseleccionar todo</button>
     </div>
     <div class="result-card" id="g-result" style="display:none"></div>
+    <div class="gc-share-wrap"><span>Profes: comparte este juego con tu clase.</span><a class="gc-share" href="https://classroom.google.com/share?url=https%3A%2F%2Fstatedoku.com%2Fes%2Fplay%2Fstates-connections%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l2.5 3H14l-2-2.4L10 20H7.5L10 17H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4zm3 2h6v1.6H7V8zm0 3h10v1.6H7V11z"/></svg>Compartir en Google Classroom</a></div>
   </div>
 
   <script>
   (function(){
     
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function stars(s,t){const p=s/t;return p>=0.9?3:p>=0.6?2:p>=0.3?1:0;}
-function persistResult(slug,score,total,st){try{const k='sds_play_'+slug;const today=new Date().toISOString().slice(0,10);const prev=JSON.parse(localStorage.getItem(k)||'{}');const y=new Date(Date.now()-86400000).toISOString().slice(0,10);const streak=(prev.lastPlayed===today)?(prev.streak||0):(prev.lastPlayed===y)?((prev.streak||0)+1):1;localStorage.setItem(k,JSON.stringify({lastPlayed:today,streak:streak,best:Math.max(prev.best||0,score)}));if(window.gtag)window.gtag('event','play_complete',{game:slug,score:score,total:total,stars:st});}catch(e){}}
-async function shareResult(txt){try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){}try{await navigator.clipboard.writeText(txt);alert("Copiado");}catch(e){alert(txt);}}
-function renderResult(rootEl,score,total,T_,slug,sharePrefix){if(rootEl._done)return;rootEl._done=true;document.querySelectorAll('.ab-choice,.order-controls button,#g-input,#g-submit,#g-skip').forEach(function(el){el.disabled=true;});const st=stars(score,total);const filled='★'.repeat(st);const off='☆'.repeat(3-st);rootEl.style.display='block';rootEl.innerHTML='<h2>'+(score>=total*.3?T_.wellDone:T_.gameOver)+'</h2>'+'<div style="font-size:1.05rem;margin-bottom:6px"><strong>'+score+'/'+total+'</strong> ('+Math.round(score/total*100)+'%)</div>'+'<div class="stars"><span>'+filled+'</span><span class="off">'+off+'</span></div>'+'<div style="margin-top:10px"><button class="gbtn gold" onclick="window.location.reload()">'+T_.tryAgain+'</button> <button class="gbtn" id="_share">'+T_.share+'</button></div>';document.getElementById('_share').addEventListener('click',()=>shareResult(sharePrefix+' '+score+'/'+total+' '+('⭐'.repeat(st)+'⬜'.repeat(3-st))+' statedoku.com'+window.location.pathname));persistResult(slug,score,total,st);}
+function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:rootEl,score:score,total:total,T:T_,slug:slug,prefix:sharePrefix};if(extra)for(var k in extra)o[k]=extra[k];if(window.SDPlay){window.SDPlay.finish(o);return;}if(rootEl._done)return;rootEl._done=true;rootEl.style.display='block';rootEl.innerHTML='<h2>'+(score>=total*.3?T_.wellDone:T_.gameOver)+'</h2><div style="font-size:1.05rem;margin-bottom:6px"><strong>'+score+'/'+total+'</strong></div>'+'<div style="margin-top:10px"><button class="gbtn gold" onclick="window.location.reload()">'+T_.tryAgain+'</button></div>';}
 
-    const PUZZLES = [{"categories": [{"label": "Frontera con Canadá", "states": ["ND", "ID", "VT", "MN"]}, {"label": "Sin impuesto sobre la renta", "states": ["SD", "NV", "WY", "WA"]}, {"label": "Estados confederados", "states": ["AL", "AR", "MS", "LA"]}, {"label": "13 colonias originales", "states": ["CT", "VA", "NC", "MD"]}]}, {"categories": [{"label": "Frontera con México", "states": ["AZ", "NM", "TX", "CA"]}, {"label": "Costa Pacífica", "states": ["OR", "WA", "AK", "HI"]}, {"label": "A orillas del Misisipi", "states": ["IA", "MO", "KY", "WI"]}, {"label": "Costa del Golfo", "states": ["AL", "MS", "LA", "FL"]}]}, {"categories": [{"label": "Estados bisagra 2024", "states": ["GA", "MI", "PA", "NV"]}, {"label": "Sin salida al mar", "states": ["KS", "NE", "MT", "SD"]}, {"label": "Sin impuesto estatal a las ventas", "states": ["DE", "NH", "OR", "AK"]}, {"label": "Capital = ciudad más grande", "states": ["MA", "RI", "HI", "OK"]}]}];
+    const PUZZLES = [{"categories": [{"label": "Frontera con Canadá", "states": ["ND", "ID", "VT", "MN"]}, {"label": "Sin impuesto sobre la renta", "states": ["SD", "NV", "WY", "WA"]}, {"label": "Estados confederados", "states": ["AL", "AR", "MS", "LA"]}, {"label": "13 colonias originales", "states": ["CT", "VA", "NC", "MD"]}]}, {"categories": [{"label": "Frontera con México", "states": ["AZ", "NM", "TX", "CA"]}, {"label": "Costa Pacífica", "states": ["OR", "WA", "AK", "HI"]}, {"label": "A orillas del Misisipi", "states": ["IA", "MO", "KY", "WI"]}, {"label": "Costa del Golfo", "states": ["AL", "MS", "LA", "FL"]}]}, {"categories": [{"label": "Estados bisagra 2024", "states": ["GA", "MI", "PA", "NV"]}, {"label": "Sin salida al mar", "states": ["KS", "NE", "MT", "SD"]}, {"label": "Sin impuesto estatal a las ventas", "states": ["DE", "NH", "OR", "AK"]}, {"label": "Capital = ciudad más grande", "states": ["MA", "RI", "HI", "OK"]}]}, {"categories": [{"label": "Frontera con México", "states": ["AZ", "TX", "CA", "NM"]}, {"label": "Costa Pacífica", "states": ["WA", "HI", "OR", "AK"]}, {"label": "Sin salida al mar", "states": ["KY", "SD", "CO", "MT"]}, {"label": "Estados confederados", "states": ["GA", "AL", "AR", "NC"]}]}, {"categories": [{"label": "Sin impuesto sobre la renta", "states": ["NV", "SD", "AK", "WY"]}, {"label": "Costa del Golfo", "states": ["MS", "LA", "TX", "FL"]}, {"label": "13 colonias originales", "states": ["NC", "DE", "NH", "CT"]}, {"label": "Sin salida al mar", "states": ["OK", "CO", "UT", "AZ"]}]}, {"categories": [{"label": "Capital = ciudad más grande", "states": ["IA", "CO", "OH", "WV"]}, {"label": "Frontera con México", "states": ["TX", "NM", "CA", "AZ"]}, {"label": "Estados confederados", "states": ["LA", "MS", "FL", "VA"]}, {"label": "Frontera con Canadá", "states": ["ND", "MN", "NH", "MI"]}]}, {"categories": [{"label": "Costa Pacífica", "states": ["OR", "CA", "HI", "WA"]}, {"label": "A orillas del Misisipi", "states": ["MO", "LA", "IA", "TN"]}, {"label": "Estados bisagra 2024", "states": ["MI", "AZ", "NV", "WI"]}, {"label": "Sin impuesto sobre la renta", "states": ["SD", "TX", "FL", "NH"]}]}, {"categories": [{"label": "Sin impuesto estatal a las ventas", "states": ["AK", "OR", "DE", "MT"]}, {"label": "Estados bisagra 2024", "states": ["AZ", "NC", "MI", "WI"]}, {"label": "Frontera con Canadá", "states": ["ND", "ME", "ID", "MN"]}, {"label": "Capital = ciudad más grande", "states": ["WY", "MS", "IA", "MA"]}]}, {"categories": [{"label": "Estados bisagra 2024", "states": ["WI", "NC", "AZ", "NV"]}, {"label": "A orillas del Misisipi", "states": ["AR", "LA", "MN", "MS"]}, {"label": "Sin impuesto estatal a las ventas", "states": ["OR", "DE", "MT", "AK"]}, {"label": "13 colonias originales", "states": ["NJ", "MA", "NY", "CT"]}]}, {"categories": [{"label": "Frontera con México", "states": ["NM", "CA", "TX", "AZ"]}, {"label": "Frontera con Canadá", "states": ["MT", "OH", "MI", "MN"]}, {"label": "Estados bisagra 2024", "states": ["GA", "NV", "WI", "NC"]}, {"label": "Costa del Golfo", "states": ["LA", "AL", "MS", "FL"]}]}, {"categories": [{"label": "Costa del Golfo", "states": ["LA", "MS", "TX", "AL"]}, {"label": "Sin impuesto estatal a las ventas", "states": ["DE", "AK", "NH", "MT"]}, {"label": "A orillas del Misisipi", "states": ["IA", "TN", "KY", "MO"]}, {"label": "Sin salida al mar", "states": ["WY", "SD", "CO", "WV"]}]}, {"categories": [{"label": "13 colonias originales", "states": ["GA", "PA", "NY", "VA"]}, {"label": "Frontera con Canadá", "states": ["WA", "OH", "MT", "VT"]}, {"label": "Capital = ciudad más grande", "states": ["IN", "AZ", "MS", "WV"]}, {"label": "A orillas del Misisipi", "states": ["MO", "IL", "WI", "LA"]}]}, {"categories": [{"label": "Frontera con México", "states": ["NM", "TX", "CA", "AZ"]}, {"label": "A orillas del Misisipi", "states": ["MO", "IL", "KY", "LA"]}, {"label": "Costa Pacífica", "states": ["HI", "OR", "AK", "WA"]}, {"label": "Estados confederados", "states": ["AL", "SC", "FL", "VA"]}]}, {"categories": [{"label": "Frontera con México", "states": ["TX", "AZ", "CA", "NM"]}, {"label": "Costa Pacífica", "states": ["HI", "OR", "WA", "AK"]}, {"label": "Estados confederados", "states": ["AL", "SC", "VA", "NC"]}, {"label": "Sin impuesto sobre la renta", "states": ["FL", "TN", "WY", "NV"]}]}, {"categories": [{"label": "Sin impuesto estatal a las ventas", "states": ["NH", "DE", "OR", "AK"]}, {"label": "Costa del Golfo", "states": ["AL", "TX", "MS", "LA"]}, {"label": "Capital = ciudad más grande", "states": ["IN", "HI", "MA", "AR"]}, {"label": "Sin impuesto sobre la renta", "states": ["NV", "SD", "WY", "WA"]}]}, {"categories": [{"label": "A orillas del Misisipi", "states": ["IA", "MO", "AR", "KY"]}, {"label": "Sin salida al mar", "states": ["WV", "NM", "MT", "VT"]}, {"label": "13 colonias originales", "states": ["NH", "NJ", "MD", "CT"]}, {"label": "Costa Pacífica", "states": ["OR", "CA", "WA", "AK"]}]}, {"categories": [{"label": "Frontera con México", "states": ["AZ", "CA", "NM", "TX"]}, {"label": "13 colonias originales", "states": ["MA", "DE", "GA", "VA"]}, {"label": "Estados confederados", "states": ["TN", "LA", "AR", "AL"]}, {"label": "Sin impuesto sobre la renta", "states": ["WY", "WA", "SD", "NV"]}]}, {"categories": [{"label": "13 colonias originales", "states": ["VA", "DE", "NC", "NY"]}, {"label": "Costa del Golfo", "states": ["AL", "FL", "MS", "TX"]}, {"label": "Sin salida al mar", "states": ["NV", "AZ", "IA", "WY"]}, {"label": "Frontera con Canadá", "states": ["VT", "WA", "ID", "OH"]}]}, {"categories": [{"label": "Estados bisagra 2024", "states": ["GA", "AZ", "NV", "WI"]}, {"label": "Sin impuesto estatal a las ventas", "states": ["OR", "MT", "AK", "DE"]}, {"label": "Sin salida al mar", "states": ["AR", "KY", "WV", "WY"]}, {"label": "Costa del Golfo", "states": ["FL", "TX", "MS", "LA"]}]}, {"categories": [{"label": "Capital = ciudad más grande", "states": ["MA", "IA", "RI", "UT"]}, {"label": "Costa del Golfo", "states": ["LA", "FL", "MS", "AL"]}, {"label": "Costa Pacífica", "states": ["AK", "HI", "OR", "WA"]}, {"label": "Frontera con México", "states": ["AZ", "NM", "TX", "CA"]}]}, {"categories": [{"label": "Sin impuesto estatal a las ventas", "states": ["MT", "DE", "AK", "NH"]}, {"label": "Frontera con México", "states": ["TX", "NM", "AZ", "CA"]}, {"label": "Capital = ciudad más grande", "states": ["OH", "AR", "CO", "UT"]}, {"label": "Frontera con Canadá", "states": ["VT", "NY", "MI", "PA"]}]}, {"categories": [{"label": "Sin salida al mar", "states": ["ID", "ND", "OK", "KS"]}, {"label": "Sin impuesto estatal a las ventas", "states": ["AK", "MT", "DE", "NH"]}, {"label": "Estados confederados", "states": ["SC", "LA", "AL", "VA"]}, {"label": "Sin impuesto sobre la renta", "states": ["TX", "WA", "WY", "FL"]}]}, {"categories": [{"label": "A orillas del Misisipi", "states": ["IA", "TN", "WI", "MN"]}, {"label": "Frontera con Canadá", "states": ["NY", "ME", "VT", "MT"]}, {"label": "Estados bisagra 2024", "states": ["NC", "GA", "NV", "MI"]}, {"label": "Sin impuesto sobre la renta", "states": ["FL", "AK", "SD", "NH"]}]}, {"categories": [{"label": "Frontera con México", "states": ["CA", "TX", "AZ", "NM"]}, {"label": "Estados bisagra 2024", "states": ["WI", "NV", "MI", "NC"]}, {"label": "Costa Pacífica", "states": ["WA", "HI", "AK", "OR"]}, {"label": "Costa del Golfo", "states": ["FL", "LA", "AL", "MS"]}]}];
     const NAMES = {"AL":"Alabama","AK":"Alaska","AZ":"Arizona","AR":"Arkansas","CA":"California","CO":"Colorado","CT":"Connecticut","DE":"Delaware","FL":"Florida","GA":"Georgia","HI":"Hawái","ID":"Idaho","IL":"Illinois","IN":"Indiana","IA":"Iowa","KS":"Kansas","KY":"Kentucky","LA":"Luisiana","ME":"Maine","MD":"Maryland","MA":"Massachusetts","MI":"Michigan","MN":"Minnesota","MS":"Misisipi","MO":"Misuri","MT":"Montana","NE":"Nebraska","NV":"Nevada","NH":"Nuevo Hampshire","NJ":"Nueva Jersey","NM":"Nuevo México","NY":"Nueva York","NC":"Carolina del Norte","ND":"Dakota del Norte","OH":"Ohio","OK":"Oklahoma","OR":"Oregón","PA":"Pensilvania","RI":"Rhode Island","SC":"Carolina del Sur","SD":"Dakota del Sur","TN":"Tennessee","TX":"Texas","UT":"Utah","VT":"Vermont","VA":"Virginia","WA":"Washington","WV":"Virginia Occidental","WI":"Wisconsin","WY":"Wyoming"};
     const SHARE_PREFIX = "🎯";
     const T_ = {"round":"Ronda","score":"Puntuación","lives":"Vidas","start":"Empezar","tryAgain":"Volver a jugar","share":"Compartir","wellDone":"¡Bien!","gameOver":"Juego terminado","easy":"Fácil","normal":"Normal","hard":"Difícil","submit":"Enviar","skip":"Pasar","categories":"Categorías","solved":"Resuelto","mistakes":"Errores","pick4":"Elige 4 estados que compartan una categoría","placeholder":"Escribe un nombre de estado…"};
-    let puzzle=null, mistakes=0, solvedCount=0, selected=new Set(), solvedKeys=new Set();
+    const X_ = {"oneAway": "Casi: tres de estos cuatro van juntos.", "tried": "Ya lo probaste, elige otros cuatro.", "pick": "Elige 4 estados y pulsa Enviar.", "wrongGroup": "No es un grupo."};
+    let puzzle=null, mistakes=0, solvedCount=0, selected=new Set(), solvedLabels=new Set(), tried=new Set(), __over=false;
     const $ = id => document.getElementById(id);
+    const KEY_SEEN='sds_conn_seen';
 
-    function pickPuzzle(){return PUZZLES[Math.floor(Math.random()*PUZZLES.length)];}
-    function start(){
-      puzzle = pickPuzzle();
-      mistakes=0; solvedCount=0; __over=false; selected.clear(); solvedKeys.clear();
-      $('g-solved').textContent='0/4'; $('g-mistakes').textContent='0/4';
-      $('g-solved-cats').innerHTML='';
-      $('g-result').style.display='none'; $('g-start').style.display='none'; $('g-submit').style.display='inline-block';
-      $('g-feedback').innerHTML='&nbsp;';
-      const tiles = shuffle(puzzle.categories.flatMap(c => c.states));
-      const grid = $('g-grid'); grid.innerHTML='';
-      tiles.forEach(id => {
-        const c = document.createElement('div');
-        c.className='conn-cell'; c.textContent=NAMES[id]; c.dataset.id=id;
+    // A board is not dealt again until every board has been seen.
+    function pickPuzzle(){
+      let seen=[];
+      try{seen=JSON.parse(localStorage.getItem(KEY_SEEN)||'[]');}catch(e){}
+      if(!Array.isArray(seen))seen=[];
+      seen=seen.filter(i=>Number.isInteger(i)&&i>=0&&i<PUZZLES.length);
+      let left=PUZZLES.map((p,i)=>i).filter(i=>!seen.includes(i));
+      if(!left.length){seen=[];left=PUZZLES.map((p,i)=>i);}
+      const i=left[Math.floor(Math.random()*left.length)];
+      seen.push(i);
+      try{localStorage.setItem(KEY_SEEN,JSON.stringify(seen));}catch(e){}
+      return PUZZLES[i];
+    }
+    function say(txt,cls){$('g-feedback').textContent=txt;$('g-feedback').className='feedback'+(cls?' '+cls:'');}
+    function drawGrid(ids){
+      const grid=$('g-grid'); grid.innerHTML='';
+      ids.forEach(id=>{
+        const c=document.createElement('div');
+        c.className='conn-cell'+(selected.has(id)?' selected':''); c.textContent=NAMES[id]; c.dataset.id=id;
         c.addEventListener('click',()=>toggle(c));
         grid.appendChild(c);
       });
     }
-    // After the fourth mistake or the fourth group the board is closed: before
-    // this, more submissions kept scoring and ended the game again.
-    let __over=false;
+    function leftIds(){return Array.from(document.querySelectorAll('#g-grid .conn-cell')).map(c=>c.dataset.id);}
+    function showGroup(cat,n){
+      const el=document.createElement('div');
+      el.className='conn-cat cat-'+n;
+      el.appendChild(document.createTextNode(cat.label));
+      const sm=document.createElement('small'); sm.textContent=cat.states.map(s=>NAMES[s]).join(', ');
+      el.appendChild(sm);
+      $('g-solved-cats').appendChild(el);
+    }
+    function start(){
+      puzzle=pickPuzzle();
+      mistakes=0; solvedCount=0; __over=false; selected.clear(); solvedLabels.clear(); tried.clear();
+      $('g-solved').textContent='0/4'; $('g-mistakes').textContent='0/4';
+      $('g-solved-cats').innerHTML='';
+      $('g-result').style.display='none'; $('g-start').style.display='none';
+      ['g-submit','g-shuffle','g-clear'].forEach(id=>{$(id).style.display='inline-block';$(id).disabled=false;});
+      say(' ');
+      drawGrid(shuffle(puzzle.categories.flatMap(c=>c.states)));
+    }
     function toggle(c){
       if(__over)return;
-      if(c.classList.contains('solved-1')||c.classList.contains('solved-2')||c.classList.contains('solved-3')||c.classList.contains('solved-4'))return;
-      if(c.classList.contains('selected')){c.classList.remove('selected');selected.delete(c.dataset.id);return;}
+      const id=c.dataset.id;
+      if(selected.has(id)){selected.delete(id);c.classList.remove('selected');return;}
       if(selected.size>=4)return;
-      c.classList.add('selected'); selected.add(c.dataset.id);
+      selected.add(id); c.classList.add('selected');
     }
     function submit(){
-      if(__over||selected.size!==4){return;}
-      const chosen = Array.from(selected);
-      const cat = puzzle.categories.find(c => c.states.every(s => chosen.includes(s)) && chosen.every(s => c.states.includes(s)));
+      if(__over)return;
+      if(selected.size!==4){say(X_.pick,'no');return;}
+      const chosen=Array.from(selected).sort();
+      const cat=puzzle.categories.find(c=>!solvedLabels.has(c.label)&&c.states.every(s=>selected.has(s)));
       if(cat){
-        solvedCount++; solvedKeys.add(cat.label);
+        solvedCount++; solvedLabels.add(cat.label);
         $('g-solved').textContent=solvedCount+'/4';
-        const catEl = document.createElement('div');
-        catEl.className='conn-cat cat-'+solvedCount; catEl.textContent=cat.label;
-        $('g-solved-cats').appendChild(catEl);
-        Array.from(document.querySelectorAll('.conn-cell.selected')).forEach(x=>{x.classList.remove('selected');x.classList.add('solved-'+solvedCount);});
+        showGroup(cat,solvedCount);
         selected.clear();
-        $('g-feedback').textContent='✅ '+cat.label; $('g-feedback').className='feedback ok';
-        if(solvedCount>=4){__over=true;setTimeout(finish,600);return;}
-      } else {
-        mistakes++;
-        $('g-mistakes').textContent=mistakes+'/4';
-        Array.from(document.querySelectorAll('.conn-cell.selected')).forEach(x=>{x.classList.remove('selected');});
-        selected.clear();
-        $('g-feedback').textContent='❌'; $('g-feedback').className='feedback no';
-        if(mistakes>=4){__over=true;setTimeout(finish,600);return;}
+        drawGrid(leftIds().filter(id=>!cat.states.includes(id)));
+        say('✅ '+cat.label,'ok');
+        if(solvedCount>=4){__over=true;setTimeout(finish,600);}
+        return;
       }
+      const key=chosen.join(',');
+      // The same four states twice cost nothing the second time.
+      if(tried.has(key)){say(X_.tried,'no');return;}
+      tried.add(key);
+      mistakes++;
+      $('g-mistakes').textContent=mistakes+'/4';
+      const near=puzzle.categories.some(c=>!solvedLabels.has(c.label)&&c.states.filter(s=>selected.has(s)).length===3);
+      document.querySelectorAll('#g-grid .conn-cell.selected').forEach(x=>{x.classList.remove('selected');x.classList.add('shake');setTimeout(()=>x.classList.remove('shake'),400);});
+      selected.clear();
+      say('❌ '+(near?X_.oneAway:X_.wrongGroup),'no');
+      if(mistakes>=4){__over=true;setTimeout(finish,900);}
     }
-    function finish(){renderResult($('g-result'),solvedCount,4,T_,"states-connections",SHARE_PREFIX);}
+    function finish(){
+      // A lost board shows the groups that were not found.
+      let n=solvedCount;
+      puzzle.categories.forEach(c=>{if(!solvedLabels.has(c.label)){n++;showGroup(c,n);}});
+      if(solvedCount<4)$('g-grid').innerHTML='';
+      ['g-submit','g-shuffle','g-clear'].forEach(id=>{$(id).style.display='none';});
+      renderResult($('g-result'),solvedCount,4,T_,"states-connections",SHARE_PREFIX,{won:solvedCount>=4});
+    }
     $('g-start').addEventListener('click',start);
     $('g-submit').addEventListener('click',submit);
+    $('g-shuffle').addEventListener('click',()=>{if(!__over)drawGrid(shuffle(leftIds()));});
+    $('g-clear').addEventListener('click',()=>{selected.clear();document.querySelectorAll('#g-grid .conn-cell.selected').forEach(x=>x.classList.remove('selected'));});
   })();
   </script>
 
@@ -278,7 +315,7 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix){if(rootEl._done)re
       <li>Tienes 4 errores. Al cuarto la partida termina con las categorías que hayas resuelto.</li>
       <li>El panel superior lleva dos contadores: categorías resueltas sobre 4 y errores sobre 4.</li>
       <li>Estrellas: las cuatro categorías dan 3 estrellas, tres dan 2 y dos dan 1.</li>
-      <li>El juego sortea uno de sus tres tableros al empezar, y cada tablero tiene una sola forma de repartir sus 16 estados en cuatro grupos.</li>
+      <li>El juego sortea uno de sus 24 tableros al empezar, sin repetir ninguno hasta haberlos mostrado todos, y cada tablero tiene una sola forma de repartir sus 16 estados en cuatro grupos.</li>
     </ul>
     <h2>Empieza por las categorías más cortas</h2>
     <p>Todas las categorías son listas cerradas, y algunas son muy cortas. Cuanto menos miembros tiene una categoría en todo el país, menos sitio tiene para esconderse en un tablero de dieciséis.</p>
@@ -370,6 +407,7 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix){if(rootEl._done)re
   });
 })();
 </script>
+<script src="/js/play-kit.js?v=1" defer></script>
 <script src="/js/play-a11y.js?v=2" defer></script>
 <script src="/js/feedback.js?v=1" defer></script>
 </body>
