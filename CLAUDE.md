@@ -983,6 +983,14 @@ purpose: a red cross every week stops being read.
 ### What to look at, in this order
 
 - **Pages entering or leaving the index.** A page leaving is urgent.
+- **Stale verdicts.** `python3 scripts/seo/reindex-list.py` (7 December 2026)
+  writes `seo-snapshots/reindex-requests-<date>.md`: the hubs Google has not
+  crawled and every page refused on a crawl older than its last text change
+  (101 on 5 December, 71 of them last crawled between May and August, before
+  the rewrites; Google crawls about 28 of 662 pages a week). The owner
+  requests indexing by hand, about ten a day; run it each Saturday and put
+  the count in the weekly email. `collect-gsc.mjs` also records the sitemap's
+  status (`sitemaps`: last read, errors, URLs found) from that date.
 - **query x page.** Which page is served, is it the right one, are two pages
   fighting over one query.
 - **Queries between position 8 and 20.** The only band where work on a page
