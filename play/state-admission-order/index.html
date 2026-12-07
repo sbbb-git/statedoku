@@ -189,7 +189,8 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
     const SHARE_PREFIX = "⏳";
     const T_ = {"round":"Round","score":"Score","lives":"Lives","start":"Start","tryAgain":"Play again","share":"Share result","wellDone":"Well done!","gameOver":"Game over","easy":"Easy","normal":"Normal","hard":"Hard","submit":"Submit","skip":"Skip","categories":"Categories","solved":"Solved","mistakes":"Mistakes","pick4":"Pick 4 states that share a category","placeholder":"Type a state name…"};
     const N = 8;
-    let order=[];
+    // n: 8 states in a game; in a retry round the states that sat at the wrong rank.
+    let order=[], n=N;
     const $ = id => document.getElementById(id);
 
     function pickList(){
@@ -217,24 +218,28 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
       const correctOrder = sample.slice().sort((a,b)=>a.value-b.value).map(s=>s.id);
       let score = 0;
       const yearOf={};sample.forEach(x=>{yearOf[x.id]=x.value;});
-      order.forEach((id,i)=>{if(yearOf[correctOrder[i]]===yearOf[id])score++;});
+      order.forEach((id,i)=>{if(yearOf[correctOrder[i]]===yearOf[id])score++;else if(window.SDPlay)SDPlay.miss({k:id});});
       $('g-submit').disabled=true;document.querySelectorAll('.order-controls button').forEach(b=>{b.disabled=true;});
       // Each row shows its year and whether it sits at the right rank.
       Array.from(document.querySelectorAll('#g-list .order-item')).forEach((row,i)=>{const id=order[i];row.classList.add(yearOf[correctOrder[i]]===yearOf[id]?'ok':'no');const y=document.createElement('span');y.className='order-year';y.textContent=yearOf[id];row.insertBefore(y,row.querySelector('.order-controls'));});
       const rows=correctOrder.map(id=>({t:NAMES[id],note:String(yearOf[id]),inline:true}));
-      $('g-feedback').textContent = score===N ? '✅ '+T_.wellDone : '❌ '+score+'/'+N;
-      $('g-feedback').className = score===N?'feedback ok':'feedback no';
-      $('g-score').textContent=score+'/'+N;
+      $('g-feedback').textContent = score===n ? '✅ '+T_.wellDone : '❌ '+score+'/'+n;
+      $('g-feedback').className = score===n?'feedback ok':'feedback no';
+      $('g-score').textContent=score+'/'+n;
       setTimeout(()=>{
-        renderResult($('g-result'),score,N,T_,"state-admission-order",SHARE_PREFIX,{rows:rows,rowsTitle:'order',won:score>=N*.3});
+        renderResult($('g-result'),score,n,T_,"state-admission-order",SHARE_PREFIX,{rows:rows,rowsTitle:'order',won:score>=n*.3,retry:begin});
       }, 800);
     }
-    $('g-start').addEventListener('click',()=>{
-      pickList();
+    // keys: a retry round, the states that sat at the wrong rank, to order among themselves.
+    function begin(keys){
+      if(keys){order=shuffle(keys.filter(k=>NAMES[k]));}else pickList();
+      n=order.length;
       $('g-submit').disabled=false;$('g-score').textContent='0';
       $('g-result').style.display='none'; $('g-start').style.display='none'; $('g-submit').style.display='inline-block';
+      $('g-feedback').innerHTML='&nbsp;'; $('g-feedback').className='feedback';
       render();
-    });
+    }
+    $('g-start').addEventListener('click',()=>begin());
     $('g-submit').addEventListener('click',submit);
   })();
   </script>

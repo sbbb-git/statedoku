@@ -191,7 +191,8 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
     const SHARE_PREFIX = "🗳️";
     const T_ = {"round":"Round","score":"Score","lives":"Lives","start":"Start","tryAgain":"Play again","share":"Share result","wellDone":"Well done!","gameOver":"Game over","easy":"Easy","normal":"Normal","hard":"Hard","submit":"Submit","skip":"Skip","categories":"Categories","solved":"Solved","mistakes":"Mistakes","pick4":"Pick 4 states that share a category","placeholder":"Type a number…"};
     const TOTAL = 15;
-    let queue=[],round=0,score=0,lives=3;
+    // total: 15 in a game; in a retry round (rt) the questions missed, and no lives.
+    let queue=[],round=0,score=0,lives=3,total=TOTAL,rt=false,cur=null;
     const $ = id => document.getElementById(id);
 
     function normalize(s){return (s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'').trim();}
@@ -200,10 +201,10 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
     let busy=false;
     function nextRound(){
       busy=false;
-      if(round>=TOTAL||queue.length===0)return finish();
+      if(round>=total||queue.length===0)return finish();
       round++;
-      const it = queue.shift();
-      $('g-round').textContent = round+'/'+TOTAL;
+      const it = cur = queue.shift();
+      $('g-round').textContent = round+'/'+total;
       $('g-prompt').textContent = it.prompt;
       $('g-prompt').dataset.answer = it.answer;
       $('g-prompt').dataset.altAnswers = JSON.stringify(it.alt||[]);
@@ -223,8 +224,8 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
       if(ok){
         score++; $('g-feedback').textContent='✅ '+correct; $('g-feedback').className='feedback ok';
       } else {
-        lives--;
-        if(window.SDPlay)SDPlay.miss({q:$('g-prompt').textContent,a:correct,yours:v});
+        if(!rt)lives--;
+        if(window.SDPlay)SDPlay.miss({k:ITEMS.indexOf(cur),q:$('g-prompt').textContent,a:correct,yours:v});
         $('g-feedback').textContent='❌ → '+correct;
         $('g-feedback').className='feedback no';
         $('g-lives').textContent='❤️'.repeat(Math.max(0,lives))+'\u{1F90D}'.repeat(3-lives);
@@ -233,15 +234,18 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
       $('g-score').textContent=score;
       setTimeout(nextRound,ok?700:1700);
     }
-    function skip(){if(busy)return;busy=true;lives--;if(window.SDPlay)SDPlay.miss({q:$('g-prompt').textContent,a:$('g-prompt').dataset.answer,yours:null});$('g-feedback').textContent='⏭ → '+$('g-prompt').dataset.answer;$('g-feedback').className='feedback no';$('g-lives').textContent='❤️'.repeat(Math.max(0,lives))+'\u{1F90D}'.repeat(3-lives);if(lives<=0){setTimeout(finish,1400);return;}setTimeout(nextRound,1700);}
-    function finish(){renderResult($('g-result'),score,TOTAL,T_,"electoral-college",SHARE_PREFIX,{won:lives>0});}
-    $('g-start').addEventListener('click',()=>{
-      queue=pickQueue(); round=0; score=0; lives=3;
+    function skip(){if(busy)return;busy=true;if(!rt)lives--;if(window.SDPlay)SDPlay.miss({k:ITEMS.indexOf(cur),q:$('g-prompt').textContent,a:$('g-prompt').dataset.answer,yours:null});$('g-feedback').textContent='⏭ → '+$('g-prompt').dataset.answer;$('g-feedback').className='feedback no';$('g-lives').textContent='❤️'.repeat(Math.max(0,lives))+'\u{1F90D}'.repeat(3-lives);if(lives<=0){setTimeout(finish,1400);return;}setTimeout(nextRound,1700);}
+    function finish(){renderResult($('g-result'),score,total,T_,"electoral-college",SHARE_PREFIX,{won:rt||lives>0,retry:begin});}
+    // keys: a retry round, made of the questions missed or skipped (their index in ITEMS).
+    function begin(keys){
+      rt=!!keys;
+      queue=rt?shuffle(keys.map(k=>ITEMS[k]).filter(Boolean)):pickQueue(); total=queue.length; round=0; score=0; lives=3;
       $('g-lives').textContent='❤️❤️❤️';
       $('g-score').textContent='0'; $('g-result').style.display='none';
       $('g-start').style.display='none'; $('g-submit').style.display='inline-block'; $('g-skip').style.display='inline-block';
       nextRound();
-    });
+    }
+    $('g-start').addEventListener('click',()=>begin());
     $('g-submit').addEventListener('click',submit);
     $('g-skip').addEventListener('click',skip);
     $('g-input').addEventListener('keypress',e=>{if(e.key==='Enter')submit();});

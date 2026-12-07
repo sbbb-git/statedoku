@@ -261,6 +261,7 @@ function __bootGame(){
   let score = 0;
   let lives = 3;
   let answered = false;
+  let rt = false;   // a retry round: the states missed, and no lives
   const $ = id => document.getElementById(id);
   const svgRoot = document.querySelector('#pts-map-wrap svg');
   const paths = svgRoot ? Array.from(svgRoot.querySelectorAll('path.state, [data-usps]')) : [];
@@ -330,8 +331,8 @@ function __bootGame(){
       $('pts-feedback').className = 'pts-feedback ok';
     } else {
       p.classList.add('wrong');
-      lives--;
-      if (window.SDPlay) SDPlay.miss({q: (STATES.find(x => x.id === targetId) || {}).name, yours: (STATES.find(x => x.id === usps) || {}).name || usps, clicked: true});
+      if (!rt) lives--;
+      if (window.SDPlay) SDPlay.miss({k: targetId, q: (STATES.find(x => x.id === targetId) || {}).name, yours: (STATES.find(x => x.id === usps) || {}).name || usps, clicked: true});
       const correctP = pathByUSPS[targetId];
       if (correctP) correctP.classList.add('target-reveal');
       const s = STATES.find(x => x.id === targetId);
@@ -354,7 +355,7 @@ function __bootGame(){
     over = true;
     $('pts-target').dataset.target = '';
     if (!window.SDPlay) { $('pts-result').style.display = 'block'; $('pts-result').textContent = score + '/' + total; return; }
-    SDPlay.finish({root: $('pts-result'), score: score, total: total, T: T, slug: 'place-the-state', prefix: '🗺️', mode: diff, won: lives > 0});
+    SDPlay.finish({root: $('pts-result'), score: score, total: total, T: T, slug: 'place-the-state', prefix: '🗺️', mode: diff, won: rt || lives > 0, retry: begin});
   }
   // Before Start the gold box says what the chosen level holds.
   function ready() {
@@ -364,8 +365,10 @@ function __bootGame(){
     maxLives = lives = LIVES[diff]; renderLives();
   }
 
-  $('pts-start').addEventListener('click', () => {
-    queue = pickQueue(diff);
+  // keys: a retry round, made of the states missed.
+  function begin(keys) {
+    rt = !!keys;
+    queue = rt ? shuffle(keys.filter(k => pathByUSPS[k])) : pickQueue(diff);
     total = queue.length;
     round = 0;
     score = 0;
@@ -378,7 +381,8 @@ function __bootGame(){
     $('pts-start').style.display = 'none';
     paths.forEach(x => x.classList.remove('correct','wrong','target-reveal'));
     nextRound();
-  });
+  }
+  $('pts-start').addEventListener('click', () => begin());
 
   ready();
 }

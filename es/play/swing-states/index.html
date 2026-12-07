@@ -194,9 +194,15 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
     const MAX_MISTAKES = 5;
     let found = 0, mistakes = 0;
     const targetSet = new Set(TARGETS);
+    // need: the states to find in this round. All the targets in a game; in a
+    // retry round (rt) only the ones missed, the others already shown green.
+    let need = targetSet, total = TOTAL, rt = false;
     const $ = id => document.getElementById(id);
     const svg = document.querySelector('#pts-map-wrap svg');
     const paths = svg ? Array.from(svg.querySelectorAll('path.state, [data-usps]')) : [];
+    // Here a state's name is not the answer: play-a11y.js names the states for
+    // screen readers and adds a list of the fifty to play from.
+    if(svg)svg.__sdNames=NAMES;
 
     // Once a game is won or lost the map stops counting clicks: before this,
     // each later click scored another mistake and ended the game again.
@@ -209,19 +215,19 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
       if(!usps || p.classList.contains('correct') || p.classList.contains('wrong'))return;
       if(targetSet.has(usps)){
         p.classList.add('correct'); found++;
-        $('g-solved').textContent = found+'/'+TOTAL;
-        $('g-feedback').textContent = '✅ '+(NAMES[usps]||usps);
+        $('g-solved').textContent = found+'/'+total;
+        $('g-feedback').textContent = '✅ '+(NAMES[usps]||usps)+' · '+T_.solved+' '+found+'/'+total;
         $('g-feedback').className='feedback ok';
-        if(found>=TOTAL){__over=true;setTimeout(finish,400);return;}
+        if(found>=total){__over=true;setTimeout(finish,400);return;}
       } else {
         p.classList.add('wrong'); mistakes++;
         $('g-mistakes').textContent = mistakes+'/'+MAX_MISTAKES;
-        $('g-feedback').textContent='❌ '+(NAMES[usps]||usps);
+        $('g-feedback').textContent='❌ '+(NAMES[usps]||usps)+' · '+T_.mistakes+' '+mistakes+'/'+MAX_MISTAKES;
         $('g-feedback').className='feedback no';
         if(mistakes>=MAX_MISTAKES){
           __over=true;
           // Reveal missing targets
-          paths.forEach(x=>{const k=x.getAttribute('data-usps')||x.id.replace(/^us-/,'');if(targetSet.has(k)&&!x.classList.contains('correct'))x.classList.add('target-reveal');});
+          paths.forEach(x=>{const k=x.getAttribute('data-usps')||x.id.replace(/^us-/,'');if(need.has(k)&&!x.classList.contains('correct'))x.classList.add('target-reveal');});
           setTimeout(finish,1200);return;
         }
       }
@@ -230,18 +236,23 @@ function renderResult(rootEl,score,total,T_,slug,sharePrefix,extra){var o={root:
 
     function finish(){
       if(window.SDPlay)paths.forEach(x=>{const k=x.getAttribute('data-usps')||(x.id||'').replace(/^us-/,'');
-        if(targetSet.has(k)&&!x.classList.contains('correct'))SDPlay.miss({group:'missed',a:NAMES[k]||k});
+        if(need.has(k)&&!x.classList.contains('correct'))SDPlay.miss({group:'missed',k:k,a:NAMES[k]||k});
         else if(x.classList.contains('wrong'))SDPlay.miss({group:'extra',a:NAMES[k]||k});});
-      renderResult($('g-result'),found,TOTAL,T_,"swing-states",SHARE_PREFIX,{won:found>=TOTAL});
+      renderResult($('g-result'),found,total,T_,"swing-states",SHARE_PREFIX,{won:found>=total,retry:begin});
     }
-    $('g-start').addEventListener('click',()=>{
+    // keys: a retry round, the states of the list that were not found.
+    function begin(keys){
+      rt=!!keys; need=rt?new Set(keys.filter(k=>targetSet.has(k))):targetSet; total=need.size;
       found=0; mistakes=0; __over=false;
-      $('g-solved').textContent='0/'+TOTAL;
+      $('g-solved').textContent='0/'+total;
       $('g-mistakes').textContent='0/'+MAX_MISTAKES;
       $('g-result').style.display='none'; $('g-start').style.display='none';
-      paths.forEach(x=>x.classList.remove('correct','wrong','target-reveal'));
+      paths.forEach(x=>{x.classList.remove('correct','wrong','target-reveal');
+        const k=x.getAttribute('data-usps')||(x.id||'').replace(/^us-/,'');
+        if(rt&&targetSet.has(k)&&!need.has(k))x.classList.add('correct');});
       $('g-feedback').innerHTML='&nbsp;';
-    });
+    }
+    $('g-start').addEventListener('click',()=>begin());
   }
 var __wrap=document.getElementById('pts-map-wrap');
 if(!__wrap){__bootGame();return;}
