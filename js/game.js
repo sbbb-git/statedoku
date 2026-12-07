@@ -120,6 +120,8 @@ const Game = (() => {
   // What other players placed in each cell (/api/picks), once the game is over.
   let _picks = null;
   let _picksAsked = false;
+  let _picksWaiting = false;
+  let _noSync = false;      // dev panel "Solve": a state that is not saved
   let _completed = null;   // the answers shown in the empty cells after a loss
   const MIN_PLAYERS = 5;   // below this a percentage says nothing
   const FIRST_GRID = '2026-06-01';
@@ -1395,6 +1397,13 @@ const Game = (() => {
   // identifies it), or just reads the counts when they were already sent.
   async function _loadPicks() {
     if (_picksAsked || !_picksEligible() || typeof fetch !== 'function') return;
+    // Offline: nothing is marked as sent, and the request leaves when the
+    // connection is back (the picks of a grid finished without network were
+    // marked sent, never sent, and the card stayed without its shares).
+    if (navigator.onLine === false) {
+      if (!_picksWaiting) { _picksWaiting = true; window.addEventListener('online', () => { _picksWaiting = false; _loadPicks(); }, { once: true }); }
+      return;
+    }
     _picksAsked = true;
     const KEY = CONFIG.STORAGE_KEY + '_picks_sent';
     let sent = [];
@@ -2369,7 +2378,7 @@ const Game = (() => {
   // on the next move in the other, and a tab left behind could write an
   // unfinished grid over a solved one.
   function _syncFromStorage() {
-    if (!_puzzle || !_started) return;
+    if (!_puzzle || !_started || _noSync) return;
     const d = Store.json(_progressKey(), null);
     if (!d || typeof d !== 'object') return;
     if (_wrongFlash) {
@@ -2455,6 +2464,7 @@ const Game = (() => {
     if (!_puzzle) return;
     _grid = _puzzle.solution.map(r => r.slice());
     _solved = true; _gameOver = false; _errors = 0;
+    _noSync = true;
     // NOTE: do NOT call _saveProgress(), dev solves should not pollute the
     // player's localStorage. On reload, the grid will be blank again.
     _renderCells(); _updateScore();
@@ -2825,6 +2835,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }[langFromPath || 'en'];
   const loading = document.getElementById('loading');
   let booting = false;
+  let missingScript = false;   // puzzle.js, i18n.js or config.js did not arrive: only a reload can fetch it
   async function boot(manual) {
     if (booting || Game.isReady()) return;
     booting = true;
@@ -2837,6 +2848,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         booting = false;
         return;
       } catch (e) {
+        missingScript = e instanceof ReferenceError;
+        if (missingScript) break;
         if (i < tries - 1) await new Promise(r => setTimeout(r, 800 * (i + 1)));
       }
     }
@@ -2850,10 +2863,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     btn.type = 'button';
     btn.className = 'load-retry';
     btn.textContent = FAIL[1];
-    btn.addEventListener('click', () => boot(true));
+    btn.addEventListener('click', () => { if (missingScript) location.reload(); else boot(true); });
     loading.append(p, btn);
   }
-  window.addEventListener('online', () => { if (!Game.isReady()) boot(true); });
+  window.addEventListener('online', () => { if (!Game.isReady() && !missingScript) boot(true); });
   // The buttons and dialogs below do not wait for the game: they are wired
   // first, so the rules can be read and closed while the grid loads, and
   // still work when it does not.
