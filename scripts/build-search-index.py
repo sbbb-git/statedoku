@@ -29,7 +29,7 @@ BASE = 'https://statedoku.com'
 SKIP = {'node_modules', '.git', 'tmp', 'marketing', 'scripts', 'admin', 'seo-snapshots',
         'audience-snapshots', 'bot', 'email-worker', 'widgets', '.claude', 'logos'}
 STATES = json.loads((ROOT / 'data' / 'states.json').read_text(encoding='utf-8'))
-DASHES = re.compile('[‐-―−]')
+DASHES = re.compile('[' + chr(0x2010) + '-' + chr(0x2015) + chr(0x2212) + ']')
 DESC_MAX = 110
 
 
