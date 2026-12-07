@@ -67,7 +67,7 @@
     .print-row button { background: var(--navy); color: #fff; border: none; padding: 11px 20px; border-radius: 999px; font-weight: 800; font-size: .95rem; cursor: pointer; }
     .print-row button:hover { background: var(--navy-soft); }
     .map-section { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin: 18px 0; }
-    .map-section h3 { margin: 0 0 4px; color: var(--navy); }
+    .map-section h2 { margin: 0 0 4px; color: var(--navy); font-size: 1.05rem; font-weight: 700; }
     .map-section .label { font-size: .82rem; color: var(--text-3); margin-bottom: 12px; }
     .blank-map svg, .labeled-map svg { width: 100%; height: auto; display: block; max-width: 720px; margin: 0 auto; }
     .blank-map .state { fill: #fff; stroke: #0F2147; stroke-width: 1.2; }
@@ -86,7 +86,7 @@
       .pr-hero h1 { font-size: 18pt !important; margin-bottom: 4px !important; }
       .pr-main { max-width: 100% !important; padding: 0 !important; }
       .map-section { page-break-after: always; border: none !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; }
-      .map-section h3 { font-size: 14pt !important; margin: 0 0 8px !important; }
+      .map-section h2 { font-size: 14pt !important; margin: 0 0 8px !important; }
       .map-section .label { font-size: 9pt !important; color: #555 !important; }
       .map-section:last-child { page-break-after: avoid; }
       @page { margin: 12mm; size: letter portrait; }
@@ -126,19 +126,19 @@
     </div>
 
     <div class="map-section blank-map" id="map-blank">
-      <h3 class="print-section">Blank US states map</h3>
+      <h2 class="print-section">Blank US states map</h2>
       <p class="label">For quizzes, worksheets, fill-in-the-blank exercises. State outlines only, no labels.</p>
       <div data-us-map-blank></div>
     </div>
 
     <div class="map-section labeled-map" id="map-labeled">
-      <h3 class="print-section">Labeled US states map</h3>
+      <h2 class="print-section">Labeled US states map</h2>
       <p class="label">For reference. Each state shows its 2-letter abbreviation. Use for studying or as an answer key.</p>
       <div data-us-map-labeled></div>
     </div>
 
     <div class="map-section" id="map-table">
-      <h3 class="print-section">All 50 US states & capitals</h3>
+      <h2 class="print-section">All 50 US states & capitals</h2>
       <p class="label">Alphabetical reference table.</p>
       <table class="sc">
         <thead><tr><th>State</th><th>Code</th><th>Capital</th><th>Admitted</th></tr></thead>
