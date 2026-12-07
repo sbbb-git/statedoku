@@ -40,6 +40,13 @@
     .nf-grid a { display: block; padding: 14px 16px; border: 1px solid var(--border, #E2E8F0); border-radius: 10px; background: #fff; color: var(--navy, #0F2147); text-decoration: none; font-weight: 700; font-size: .95rem; }
     .nf-grid a span { display: block; font-weight: 500; font-size: .82rem; color: var(--text-2, #475569); margin-top: 3px; }
     .nf-grid a:hover { border-color: var(--navy, #0F2147); background: #F8FAFC; }
+    .nf-search { max-width: 480px; margin: 0 auto 30px; text-align: left; }
+    .nf-search label { display: block; font-weight: 700; font-size: .92rem; color: var(--navy, #0F2147); margin-bottom: 6px; }
+    .nf-search input { width: 100%; box-sizing: border-box; font: 500 1rem/1.3 Inter, system-ui, sans-serif; padding: 12px 14px; border: 2px solid var(--navy, #0F2147); border-radius: 8px; background: #fff; color: #0A0A0A; }
+    .nf-search input:focus-visible { outline: 3px solid var(--gold, #F59E0B); outline-offset: 2px; }
+    .nf-search .sd-s-status { padding: 12px 2px 2px; }
+    .nf-search .sd-s-list { padding: 0; border: 1px solid var(--border, #E2E8F0); border-radius: 10px; background: #fff; }
+    .nf-search .sd-s-list:empty { display: none; }
     .nf-cta { display: inline-block; background: var(--gold, #F59E0B); color: var(--navy, #0F2147); padding: 12px 28px; border-radius: 999px; font-weight: 800; text-decoration: none; font-size: 1rem; margin-bottom: 34px; }
     .nf-langs { margin-top: 30px; font-size: .88rem; color: var(--text-3, #94A3B8); }
     .nf-langs a { color: var(--text-2, #475569); font-weight: 700; text-decoration: none; margin: 0 6px; }
@@ -57,6 +64,13 @@
     <p class="nf-code">4<em>0</em>4</p>
     <h1 class="nf-title">Esta página no existe</h1>
     <p class="nf-sub">Puede que el enlace sea antiguo o que la dirección tenga una errata. Todo lo de abajo funciona.</p>
+
+    <div class="nf-search" role="search">
+      <label for="nf-q">Buscar en el sitio</label>
+      <input id="nf-q" type="text" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Un estado, una capital, un tema">
+      <p id="nf-status" class="sd-s-status" role="status"></p>
+      <ul id="nf-results" class="sd-s-list"></ul>
+    </div>
 
     <a class="nf-cta" href="/es/">Jugar el puzzle de hoy</a>
 
@@ -81,5 +95,21 @@
 </footer>
 
 <script src="/config.js?v=17"></script>
+<script src="/js/search.js?v=1"></script>
+<script>
+  // The search box, filled with the words of the address that was not found
+  // ("/states/texas/food/" becomes "texas food"), so the nearest pages show
+  // without typing.
+  (function () {
+    var input = document.getElementById('nf-q');
+    if (!input || !window.SiteSearch) return;
+    var box = SiteSearch.mount(input, document.getElementById('nf-results'), document.getElementById('nf-status'), { suggest: false });
+    var path = location.pathname;
+    try { path = decodeURIComponent(path); } catch (e) {}
+    var words = path.replace(/\.html?$/, '').split('/')
+      .filter(function (s) { return s && !/^(fr|es|index|404|learn|play)$/.test(s); }).slice(-2).join(' ').replace(/[-_+]+/g, ' ').trim();
+    if (words && words.length < 80) { input.value = words; box.refresh(); }
+  })();
+</script>
 </body>
 </html>
