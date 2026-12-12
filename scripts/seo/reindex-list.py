@@ -12,6 +12,14 @@ May and August, before the August and October rewrites.
 
   python3 scripts/seo/reindex-list.py     # writes seo-snapshots/reindex-requests-<date>.md
 
+From 12 December 2026 the list opens with the pages that left the index since
+the previous reading (8 that week, /states/alaska/ among them, all "crawled,
+not indexed"): a page leaving is urgent, and one judged on an old version is
+the request most likely to bring it back (Virginia and Missouri symbols, near
+the top of the 5 December list, were indexed a week later). A leaver crawled
+after its last change was judged on the current text: a request will not
+help, it needs work on the page, so it is listed apart.
+
 The owner makes the requests by hand (about ten a day): there is no API for
 it, and the Indexing API is for job and livestream pages only.
 """
@@ -28,25 +36,40 @@ def main():
         sys.exit('reindex-list: no gsc-index reading')
     src = pathlib.Path(files[-1])
     rows = json.loads(src.read_text())['rows']
+    prev = json.loads(pathlib.Path(files[-2]).read_text())['rows'] if len(files) > 1 else []
+    was_in = {r['url'] for r in prev if r.get('verdict') == 'PASS'}
     lm = dict(re.findall(r'"(/[^"]*)": "(\d{4}-\d{2}-\d{2})"', (ROOT / 'functions' / '_sitemap-lastmod.js').read_text()))
     path = lambda r: r['url'].replace('https://statedoku.com', '')
     hubs = [r for r in rows if path(r) in HUBS and not r['coverageState'].startswith('Submitted')]
     stale = [r for r in rows if r['coverageState'].startswith(('Crawled', 'Excluded'))
              and (r.get('lastCrawlTime') or '')[:10] < lm.get(path(r), '')]
     stale.sort(key=lambda r: (0 if r['coverageState'].startswith('Excluded') else 1, r.get('lastCrawlTime') or ''))
+    left = [r for r in rows if r['url'] in was_in and r.get('verdict') != 'PASS']
+    left_stale = [r for r in left if r in stale]
+    left_fresh = [r for r in left if r not in stale]
+    stale = [r for r in stale if r not in left_stale]
+    line = lambda r: (f'- [ ] https://statedoku.com{path(r)}  ({r["coverageState"]}, last crawl '
+                      f'{(r.get("lastCrawlTime") or "never")[:10]}, text changed {lm.get(path(r), "?")})')
     date = src.stem.replace('gsc-index-', '')
     out = [f'# Pages to request indexing for, by hand, in Search Console (reading of {date})', '',
            f'From `{src.name}`: {len(rows)} sitemap URLs read. Each page below was last crawled before its text last',
            'changed, so its refusal is a verdict on an old version. Search Console, URL inspection, paste the',
-           'address, Request indexing; about ten a day is the quota.', '',
-           f'## First: the hubs Google has not crawled ({len(hubs)})', '']
+           'address, Request indexing; about ten a day is the quota.', '']
+    if prev:
+        out += [f'## First: left the index since {pathlib.Path(files[-2]).stem.replace("gsc-index-", "")}, '
+                f'judged on an old version ({len(left_stale)})', '']
+        out += [line(r) for r in left_stale] or ['None.']
+        out += ['', f'Also left, but crawled after their last change, so a request will not help; the page needs work ({len(left_fresh)}):', '']
+        out += [line(r).replace('- [ ] ', '- ') for r in left_fresh] or ['None.']
+        out += ['']
+    out += [f'## Next: the hubs Google has not crawled ({len(hubs)})', '']
     out += [f'- [ ] https://statedoku.com{path(r)}  ({r["coverageState"]})' for r in hubs]
     out += ['', f'## Then: {len(stale)} pages judged on an old version, noindex leftovers and oldest verdicts first', '']
     out += [f'- [ ] https://statedoku.com{path(r)}  (last crawl {(r.get("lastCrawlTime") or "never")[:10]}, text changed {lm[path(r)]})'
             for r in stale]
     dest = ROOT / 'seo-snapshots' / f'reindex-requests-{date}.md'
     dest.write_text('\n'.join(out) + '\n')
-    print(f'reindex-list: {len(rows)} URLs read, {len(hubs)} hubs and {len(stale)} stale verdicts written to {dest.name}')
+    print(f'reindex-list: {len(rows)} URLs read ({len(prev)} in the previous reading), {len(left)} left the index, {len(hubs)} hubs and {len(stale)} stale verdicts written to {dest.name}')
 
 
 if __name__ == '__main__':
