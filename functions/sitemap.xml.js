@@ -64,6 +64,8 @@ export async function onRequestGet({ request }) {
     [`${BASE}/careers/education-partnerships-intern/`, { priority: 0.6, changefreq: 'weekly' }],
     [`${BASE}/careers/marketing-growth-intern/`, { priority: 0.6, changefreq: 'weekly' }],
     [`${BASE}/careers/web-developer-intern/`, { priority: 0.6, changefreq: 'weekly' }],
+    [`${BASE}/careers/seo-geo-intern/`, { priority: 0.6, changefreq: 'weekly' }],
+    [`${BASE}/careers/seo-geo-specialist/`, { priority: 0.6, changefreq: 'weekly' }],
     [`${BASE}/how-to-play/`, { priority: 0.8, alternates: [['en', `${BASE}/how-to-play/`], ['fr', `${BASE}/fr/how-to-play/`], ['es', `${BASE}/es/how-to-play/`]] }],
     [`${BASE}/fr/how-to-play/`, { priority: 0.7 }],
     [`${BASE}/es/how-to-play/`, { priority: 0.7 }],

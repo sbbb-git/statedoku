@@ -282,6 +282,26 @@ most with consent. Paying interns is very likely a professional activity, so
 the LCEN 1-1, I legal notice details asked for on 19 November are needed
 anyway.
 
+**Two SEO and GEO openings, from 14 December 2026** (owner: "offre de stage
+seo geo intern avec comme demande pour candidater : quick win à réaliser par
+vous", then "et une offre de cdi pour le même poste"). `seo-geo-intern`: the
+same terms as the other internships, applications until 10 January 2027.
+`seo-geo-specialist`: the owner's choices of that day, a full-time, permanent
+job through Deel as employer of record (a CDI is French law; the candidates
+live in New York State), $65,000 to $80,000 a year (New York law asks a
+good-faith pay range on every posting for work in the state), start March
+2027, applications until 31 January 2027, JobPosting `FULL_TIME` with a
+yearly `baseSalary` range. Both ask, as their five lines, for one SEO or GEO
+quick win on the site: the page, the exact change, why it helps. Each opening
+now carries its own `deadline` (and `posted`), `careers-roles.js` exports
+`DEADLINES` per role, `/api/apply` refuses a role past its day (503) and
+`GET /api/apply?role=` answers for that role only, so the form disappears
+from a closed page while the others stay open. `--check` fails per opening
+past its day, and the meta description is held to 70 to 160 characters there.
+The privacy policies (1.7) cover jobs as well as internships since that day.
+The four first internships close on 20 December 2026: from the 21st the
+deploy fails until they are removed (or extended by the owner).
+
 ## SEO invariants
 
 Re-check these after any bulk edit, and after every change to the script that

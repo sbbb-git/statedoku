@@ -1,4 +1,4 @@
-// Statedoku, the application form of the internship pages (22 November 2026).
+// Statedoku, the application form of the job and internship pages (22 November 2026).
 // Asks /api/apply whether it can send; if so, draws the form, otherwise tells
 // the candidate to email the application. The résumé is read in the browser
 // and sent as base64 inside JSON (the endpoint takes JSON only). Nothing is
@@ -110,7 +110,7 @@
     box.appendChild(f);
   }
 
-  fetch('/api/apply', { headers: { accept: 'application/json' } })
+  fetch('/api/apply?role=' + encodeURIComponent(role || ''), { headers: { accept: 'application/json' } })
     .then(function (r) { return r.ok ? r.json() : { ready: false }; })
     .then(function (j) { if (j && j.ready) draw(); else fallback(); })
     .catch(function () { fallback(); });

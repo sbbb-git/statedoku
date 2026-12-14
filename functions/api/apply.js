@@ -1,6 +1,6 @@
 // Statedoku, /api/apply (22 November 2026)
 //
-// The application form of the internship pages (careers/<slug>/, built by
+// The application form of the job and internship pages (careers/<slug>/, built by
 // scripts/careers/build-careers.py, which also writes the list of open roles
 // into functions/_shared/careers-roles.js).
 //
@@ -19,7 +19,7 @@
 // Error bodies are generic codes, never an exception's message.
 
 import { rateLimit, getClientIp } from '../_shared/ratelimit.js';
-import { ROLES, DEADLINE } from '../_shared/careers-roles.js';
+import { ROLES, DEADLINES } from '../_shared/careers-roles.js';
 
 const MAX_BODY = 6_000_000;            // a 4 MB PDF in base64, plus the fields
 const MAX_PDF = 4 * 1024 * 1024;
@@ -32,10 +32,13 @@ const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
 });
 
-function _open() {
-  // Open until the end of the deadline day in New York (UTC-5).
+// Each opening has its own last day (14 December 2026: the SEO and GEO roles
+// close later than the first four internships). A role is open until the end
+// of its day in New York (UTC-5); with no role named, any open role will do.
+function _open(role) {
   const todayNY = new Date(Date.now() - 5 * 3600_000).toISOString().slice(0, 10);
-  return Object.keys(ROLES).length > 0 && todayNY <= DEADLINE;
+  const roles = role ? [role] : Object.keys(ROLES);
+  return roles.some((r) => Object.prototype.hasOwnProperty.call(DEADLINES, r) && todayNY <= DEADLINES[r]);
 }
 
 function _line(v, max) {
@@ -48,8 +51,11 @@ function _text(v, max) {
   return v.replace(CONTROL, '').replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, max);
 }
 
-export async function onRequestGet({ env }) {
-  return json({ ready: Boolean(env.RESEND_API_KEY) && _open(), deadline: DEADLINE });
+export async function onRequestGet({ request, env }) {
+  const asked = new URL(request.url).searchParams.get('role');
+  const role = asked && Object.prototype.hasOwnProperty.call(ROLES, asked) ? asked : null;
+  if (asked && !role) return json({ ready: false });
+  return json({ ready: Boolean(env.RESEND_API_KEY) && _open(role), deadline: role ? DEADLINES[role] : null });
 }
 
 export async function onRequestPost({ request, env, waitUntil }) {
@@ -79,6 +85,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
   const role = typeof b.role === 'string' && Object.prototype.hasOwnProperty.call(ROLES, b.role) ? b.role : null;
   if (!role) return json({ ok: false, error: 'role' }, 400);
+  if (!_open(role)) return json({ ok: false, error: 'unavailable' }, 503);
   const title = ROLES[role];
   const name = _line(b.name, 100);
   if (name.length < 2) return json({ ok: false, error: 'name' }, 400);
