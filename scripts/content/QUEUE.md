@@ -77,6 +77,9 @@ C1. `running` **2026 midterm elections**, `/learn/2026-midterm-elections/`,
     171 R, 7 uncalled (Al Jazeera citing AP; NYT via WRAL). AP's own feeds
     refuse automated reads. Left: the last House calls (Louisiana 5 and 6 go to
     a 12 December runoff), certification in December, then C3.
+    Update 23 December: final. House 260 D, 175 R (Louisiana 5 and 6 to the
+    Republicans on 12 December, Minnesota 1 to the Democrats after a recount),
+    Senate 56 to 44, governors 24 and 12 of the 36 races. Left: C3 on 3 January.
 C2. `done 2026-12-23` (rankings EN, FR, ES, two new pages, 100 state pages; scripts/population/) (late December 2026) **Census Bureau state population estimates
     (Vintage 2026)**: update the population rankings on
     `/learn/states-by-population/` and its translations

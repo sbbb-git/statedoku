@@ -1,6 +1,6 @@
 {
- "as_of_utc": "2026-11-18T09:15:00Z",
- "note": "Only AP race calls count as called; every called row is cross-checked with at least one other outlet (sources). Update with scripts/content/DAILY.md, Current events. Checked by a second, independent pass at 08:27 UTC on 4 November (118 claims). Updated with data read at 09:18 UTC on 4 November: Nebraska Senate (AP call 3:27 a.m. EST) and Oregon governor (AP call 3:49 a.m. EST), each read in AP's own wire copy and confirmed by CNN and NBC News; House tally unchanged from 08:27 UTC, no AP count readable. Second pass: 19 claims, 17 confirmed, 2 unverifiable (Alaska Senate and governor still uncalled, kept not_called). Updated with data read at 09:15 UTC on 5 November: Nevada governor (Ford, D, a flip; AP call 4:46 a.m. EST on 4 November) from AP's wire copy, confirmed by CNN and NPR; AP's list of uncalled races (4 p.m. ET, 4 November) still names Alaska and Mississippi Senate and Alaska and Kansas governor. House tally still from 08:27 UTC on 4 November: AP gave 59 uncalled House races where party control of the seat is at stake (AP wording) at 4 p.m. ET, with no party split. Second pass: 21 claims, 0 wrong. Updated with data read at 09:15 UTC on 12 November: Mississippi Senate (Colom, D, a flip from R; AP call on 11 November) per NPR's report of the AP race call, confirmed by CNN's feed and CNBC. Alaska Senate and governor and Kansas governor still uncalled on CNN; House tally unchanged from 08:27 UTC on 4 November. Updated with data read at 09:15 UTC on 13 November: Kansas governor (Holscher, D, seat kept; AP call on 12 November) from AP's wire copy, confirmed by NPR and CNN's feed. Alaska governor: CNN and one aggregator show a call, Alaska Public Media reported no AP call on 12 November: kept uncalled. Alaska Senate uncalled. Updated with data read at 09:15 UTC on 15 November: Alaska governor (Kreiss-Tomkins, D, a flip from R; AP call on 13 November) per Alaska Public Media and NPR reporting the AP race call, CNN agreeing. Alaska Senate still uncalled (ranked-choice tabulation if no one passes 50%). Updated with data read at 09:15 UTC on 18 November: Alaska Senate (Peltola, D, a flip from R; AP call on 17 November, above 50% of first choices, no ranked-choice tabulation) per Alaska Public Media (the same story ran on NPR) reporting the AP call, CNN agreeing. Every Senate and governor race is now called; House tally unchanged from 08:27 UTC on 4 November.",
+ "as_of_utc": "2026-12-23T01:45:00Z",
+ "note": "Only AP race calls count as called; every called row is cross-checked with at least one other outlet (sources). Update with scripts/content/DAILY.md, Current events. Checked by a second, independent pass at 08:27 UTC on 4 November (118 claims). Updated with data read at 09:18 UTC on 4 November: Nebraska Senate (AP call 3:27 a.m. EST) and Oregon governor (AP call 3:49 a.m. EST), each read in AP's own wire copy and confirmed by CNN and NBC News; House tally unchanged from 08:27 UTC, no AP count readable. Second pass: 19 claims, 17 confirmed, 2 unverifiable (Alaska Senate and governor still uncalled, kept not_called). Updated with data read at 09:15 UTC on 5 November: Nevada governor (Ford, D, a flip; AP call 4:46 a.m. EST on 4 November) from AP's wire copy, confirmed by CNN and NPR; AP's list of uncalled races (4 p.m. ET, 4 November) still names Alaska and Mississippi Senate and Alaska and Kansas governor. House tally still from 08:27 UTC on 4 November: AP gave 59 uncalled House races where party control of the seat is at stake (AP wording) at 4 p.m. ET, with no party split. Second pass: 21 claims, 0 wrong. Updated with data read at 09:15 UTC on 12 November: Mississippi Senate (Colom, D, a flip from R; AP call on 11 November) per NPR's report of the AP race call, confirmed by CNN's feed and CNBC. Alaska Senate and governor and Kansas governor still uncalled on CNN; House tally unchanged from 08:27 UTC on 4 November. Updated with data read at 09:15 UTC on 13 November: Kansas governor (Holscher, D, seat kept; AP call on 12 November) from AP's wire copy, confirmed by NPR and CNN's feed. Alaska governor: CNN and one aggregator show a call, Alaska Public Media reported no AP call on 12 November: kept uncalled. Alaska Senate uncalled. Updated with data read at 09:15 UTC on 15 November: Alaska governor (Kreiss-Tomkins, D, a flip from R; AP call on 13 November) per Alaska Public Media and NPR reporting the AP race call, CNN agreeing. Alaska Senate still uncalled (ranked-choice tabulation if no one passes 50%). Updated with data read at 09:15 UTC on 18 November: Alaska Senate (Peltola, D, a flip from R; AP call on 17 November, above 50% of first choices, no ranked-choice tabulation) per Alaska Public Media (the same story ran on NPR) reporting the AP call, CNN agreeing. Every Senate and governor race is now called; House tally unchanged from 08:27 UTC on 4 November. Final update, data read on 23 December: House 260 D, 175 R, 0 uncalled (AP on 3 December: 260 D with the two Louisiana runoffs left; NBC News and Roll Call after the runoffs: 260 to 175). No Senate or governor winner changed (NBC News for the Senate, 56 to 44; Stateside for the governors, 24 to 12 and 6 flips). Certification checked for Georgia, Alaska, Minnesota and California only, not for all 50 states.",
  "senate_before": {
   "R": 53,
   "D": 45,
@@ -28,11 +28,17 @@
   "party": "D",
   "called_by": "AP",
   "seats_called": {
-   "D": 257,
-   "R": 171
+   "D": 260,
+   "R": 175
   },
-  "uncalled": 7,
+  "uncalled": 0,
   "sources": [
+   "https://www.nbcnews.com/politics/2026-elections/house-results",
+   "https://rollcall.com/2026/12/12/louisiana-republicans-runoff-elections-miguez-firment",
+   "https://ktar.com/national-news/democrat-jake-johnson-wins-minnesota-us-house-seat-following-recount",
+   "https://mprnews.org/story/2026/12/08/jake-johnsons-upset-close-legislative-races-go-before-minnesota-canvassing-board",
+   "https://www.nbcnews.com/politics/2026-election/republicans-win-two-house-runoffs-louisiana-rcna613304",
+   "https://www.wafb.com/2026/12/13/blake-miguez-wins-louisianas-6th-congressional-district-runoff/",
    "https://www.aljazeera.com/news/2026/11/18/how-the-us-house-of-representatives-chooses-its-leaders-a-visual-guide",
    "https://www.wral.com/news/nccapitol/elections-recounts-house-races-north-carolina-minnesota-november-2026/",
    "https://interactives.apelections.org/election-results/data-live/2026-11-03/miniblog.json",
@@ -45,7 +51,7 @@
    "https://pressgallery.house.gov/member-data/party-breakdown",
    "https://clerk.house.gov/xml/lists/MemberData.xml"
   ],
-  "as_of_date": "2026-11-18"
+  "as_of_date": "2026-12-23"
  },
  "senate": [
   {
@@ -1275,5 +1281,10 @@
     "https://politics.api.cnn.io/results/national-races/2026-GG.json"
    ]
   }
+ ],
+ "certification_sources": [
+  "https://alaskapublic.org/news/politics/elections/2026-11-23/alaska-certifies-midterm-election-starting-the-clock-for-challenges-and-recounts",
+  "https://www.adn.com/politics/2026/11/23/division-of-elections-certifies-alaska-election-results/",
+  "https://www.sos.ca.gov/administration/news-releases-and-advisories/2026-news-releases-and-advisories/california-secretary-state-shirley-n-weber-phd-has-certified-results-november-3-2026-general-election"
  ]
 }
