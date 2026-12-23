@@ -42,7 +42,7 @@ for p, html in docs.items():
     if a: declared[url_of(p)] = a
 
 by_url = {url_of(p): p for p in docs}
-FILE_EXT = re.compile(r'\.(png|jpg|jpeg|svg|xml|json|txt|css|js|webp|ico|pdf|csv)$', re.I)
+FILE_EXT = re.compile(r'\.(png|jpg|jpeg|svg|xml|json|txt|css|js|webp|ico|pdf|csv|xlsx)$', re.I)
 def norm(u):
     if not u.startswith('http'): return u
     return u if FILE_EXT.search(u) else u.rstrip('/') + '/'
