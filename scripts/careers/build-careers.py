@@ -114,71 +114,9 @@ def process(o):
             'An answer within a week of the call, and a start in January 2027.']
 
 OPENINGS = [
-    {
-        'slug': 'business-development-intern',
-        'title': 'Business Development Intern',
-        'meta': 'Paid remote business development internship in New York with Statedoku, a daily geography puzzle: $20 an hour, 20 hours a week, January to June 2027.',
-        'lead': 'Find the partners who will put Statedoku in front of new players: education publishers, newsletters, puzzle sites, libraries and museums.',
-        'missions': [
-            ('Build the list', 'Find organizations that could feature or sponsor the daily puzzle: education publishers, newsletters, puzzle and trivia sites, game portals, libraries, museums.'),
-            ('Reach out', 'Write and send personal emails, follow up, and book calls with the right people.'),
-            ('Prepare offers', 'With the founder, draft partnership proposals: a sponsored puzzle, a co-branded quiz, a version for a classroom platform.'),
-            ('Keep the pipeline', 'Track every contact in a shared spreadsheet and report each week on what moved and what did not.'),
-            ('Study the market', 'Map the other geography games and learning tools, what they charge and who uses them.'),
-        ],
-        'profile': ['You study business, marketing, communications or a related field.',
-                    'You are at ease writing to people you do not know, and you take a no without taking it personally.'],
-        'learn': 'How a small live product finds partners, from the first cold email to a signed deal, and how to measure which approach works.',
-        'prompt': 'Name one organization that should feature Statedoku, and say how you would approach it.',
-    },
-    {
-        'slug': 'education-partnerships-intern',
-        'title': 'Education Partnerships Intern',
-        'meta': 'Paid remote education partnerships internship in New York with Statedoku: bring a free geography puzzle to teachers. $20 an hour, January to June 2027.',
-        'lead': 'Bring Statedoku to teachers, schools, libraries and homeschool groups as a free way to learn the 50 states.',
-        'missions': [
-            ('Reach educators', 'Contact social studies and geography teachers, school librarians, homeschool groups and geography clubs, and present Statedoku as a free classroom resource.'),
-            ('Build a teacher kit', 'With the founder, write a short kit: lesson ideas that use the daily puzzle and the mini-games, and how to share them with a class.'),
-            ('Listen', 'Collect what teachers and students say, and turn it into clear requests for the game and the articles.'),
-            ('Join the communities', 'Take part in online teacher communities and events, and keep a list of the ones worth our time.'),
-        ],
-        'profile': ['You study education, geography, history, social studies or a related field.',
-                    'Teaching, tutoring or camp experience is a plus.'],
-        'learn': 'How schools and teachers choose the tools they use, and how to get a free educational product adopted in classrooms.',
-        'prompt': 'Tell us how a teacher you know could use Statedoku with a class.',
-    },
-    {
-        'slug': 'marketing-growth-intern',
-        'title': 'Marketing and Growth Intern',
-        'meta': 'Paid remote marketing internship in New York with Statedoku, a daily US geography puzzle: social video, press and SEO. $20 an hour, January to June 2027.',
-        'lead': 'Help more people find the daily puzzle: short videos, social posts, press and search.',
-        'missions': [
-            ('Social and video', 'Plan and write posts for TikTok, YouTube Shorts and X, where Statedoku already posts short videos, and for its Reddit community, and suggest new formats.'),
-            ('Press', 'Find journalists, bloggers and newsletters who write about geography, puzzles and education, and pitch them stories.'),
-            ('Search', 'Research what people search about the 50 states and help improve the articles that answer it. Every fact is checked against a source before it goes online.'),
-            ('Measure', 'Read the site and social statistics each week and say what brought players and what did not.'),
-        ],
-        'profile': ['You study marketing, communications, journalism or a related field.',
-                    'You know how TikTok and YouTube Shorts work from the inside, and you write short, clear copy.'],
-        'learn': 'How a small site grows without an ad budget, and how to test an idea in a week and keep only what works.',
-        'prompt': 'Send one idea for a short video or post about US geography, with the first line you would write.',
-    },
-    {
-        'slug': 'web-developer-intern',
-        'title': 'Web Developer Intern',
-        'meta': 'Paid remote web developer internship in New York with Statedoku: JavaScript, HTML and CSS on a daily puzzle and 21 games. $20 an hour, January to June 2027.',
-        'lead': 'Work on the code of the daily puzzle and the 21 mini-games, played on phones, tablets and school computers.',
-        'missions': [
-            ('Maintain', 'Fix bugs reported by players, keep the games fast on phones and school computers, and keep them usable with a keyboard.'),
-            ('Build', 'With the founder, add features and new mini-games in plain JavaScript, HTML and CSS.'),
-            ('Test', 'Write tests for the puzzle and the games, and run the site checks before each release.'),
-            ('Ship', 'The site is static, hosted on Cloudflare Pages with a few Pages Functions, and deployed from git. You will review and ship your own changes.'),
-        ],
-        'profile': ['You study computer science or a related field, or you taught yourself and can show your code.',
-                    'You write JavaScript and use git. Python is a plus.'],
-        'learn': 'How a live product used every day is built, tested and released, and how to keep a codebase simple.',
-        'prompt': 'Link to code you wrote (GitHub or similar) and tell us about one bug you fixed.',
-    },
+    # The four internships of 22 November 2026 (business development, education
+    # partnerships, marketing and growth, web developer) closed on 20 December
+    # and came off on the 23rd; their text is in git history if they reopen.
     {
         # Owner, 14 December 2026: "offre de stage seo geo intern avec comme
         # demande pour candidater : quick win à réaliser par vous".
@@ -318,7 +256,7 @@ def tail():
 
 {FOOTER}
 
-<script src="/config.js?v=19"></script>
+<script src="/config.js?v=20"></script>
 </body>
 </html>
 """
@@ -402,7 +340,7 @@ def job_page(o):
     out += (f'    <p class="legal-meta"><a href="/careers/">Careers</a></p>\n'
             f'    <h1>{E(o["title"])}</h1>\n    {body}\n    {apply_box(o)}\n'
             '    <p class="legal-back"><a href="/careers/">All open positions</a></p>\n')
-    out += tail().replace('<script src="/config.js?v=19"></script>\n', '<script src="/config.js?v=19"></script>\n<script src="/js/apply.js?v=2" defer></script>\n')
+    out += tail().replace('<script src="/config.js?v=20"></script>\n', '<script src="/config.js?v=20"></script>\n<script src="/js/apply.js?v=2" defer></script>\n')
     return path, out
 
 
@@ -417,7 +355,7 @@ def hub_page():
         said.append('a full-time ' + jobs[0]['title'].replace(' Specialist', ' specialist') if len(jobs) == 1
                     else f'{words[len(jobs)]} full-time roles')
     if interns:
-        said.append(f'{words[len(interns)]} paid interns for January to June 2027 at $20 an hour')
+        said.append(f'{words[len(interns)]} paid intern{"s" if len(interns) > 1 else ""} for January to June 2027 at $20 an hour')
     short = [x.replace(' at $20 an hour', '').replace(' for January to June 2027', ' for 2027') for x in said]
     desc = ('Statedoku, a free daily US geography puzzle, is hiring remotely in New York State: '
             + ' and '.join(short) + '.' if OPENINGS else
@@ -436,7 +374,7 @@ def hub_page():
                    f'    <ul class="job-list">{items(jobs)}</ul>\n')
     if interns:
         offers += (f'    <h2>Open internships</h2>\n'
-                   f'    <p>We are hiring {len(interns)} paid interns for January to June 2027. '
+                   f'    <p>We are hiring {len(interns)} paid intern{"s" if len(interns) > 1 else ""} for January to June 2027. '
                    'The internships are fully remote, for students and recent graduates living in New York State.</p>\n'
                    f'    {terms_table(INTERN_TERMS)}\n'
                    f'    <ul class="job-list">{items(interns)}</ul>\n')

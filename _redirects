@@ -923,6 +923,16 @@
 /states/wyoming/sports/ /states/wyoming/ 301
 /states/wyoming/sports /states/wyoming/ 301
 
+# Internships closed on 20 December 2026.
+/careers/business-development-intern/ /careers/ 301
+/careers/business-development-intern /careers/ 301
+/careers/education-partnerships-intern/ /careers/ 301
+/careers/education-partnerships-intern /careers/ 301
+/careers/marketing-growth-intern/ /careers/ 301
+/careers/marketing-growth-intern /careers/ 301
+/careers/web-developer-intern/ /careers/ 301
+/careers/web-developer-intern /careers/ 301
+
 # Pattern rules for the 1,000 pages deleted on 17 November 2026. They MUST stay at the
 # end of the file: Cloudflare counts every rule that follows a dynamic one as dynamic,
 # and stops at 100 dynamic rules. With these first, 822 later rules were skipped and
