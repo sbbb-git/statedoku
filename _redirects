@@ -14,6 +14,9 @@
 /launch/ / 301
 /launch / 301
 
+# 23 December 2026: the time zone map is now drawn on the county lines.
+/img/maps/us-time-zones.svg /img/maps/us/us-time-zone-map-en.svg 301
+
 # 17 November 2026: thin noindexed pages folded into their best indexable equivalent
 # (scripts/consolidate-thin-pages.py). Both spellings, with and without the trailing slash.
 /cities/albuquerque/ /states/new-mexico/ 301

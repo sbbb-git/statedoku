@@ -225,7 +225,7 @@ def head(title, desc, path, extra_ld):
 
   <link rel="canonical" href="{url}">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
-  <link rel="stylesheet" href="/css/style.css?v=39">
+  <link rel="stylesheet" href="/css/style.css?v=40">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="{E(title)}">

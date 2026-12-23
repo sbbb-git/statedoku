@@ -1,7 +1,7 @@
 # Content queue
 
 Read by the daily content session (`scripts/content/DAILY.md`), first `todo`
-first. Evidence is Bing (weekly impressions from `bing-keywords-2026-10-31.json`,
+first. Evidence is Bing (impressions over 90 days, not a week, from `bing-keywords-2026-10-31.json`,
 page figures from `bing-2026-10-31.json`), the only engine sending traffic:
 Bing, Yahoo, DuckDuckGo and Ecosia, all on Bing's index, made 4,120 of the
 4,509 organic sessions in the 28 days to 30 October; Google made 57.
@@ -88,8 +88,9 @@ C3. `todo` (3 January 2027) **The 120th Congress**: the House and Senate
     delegations by state as sworn in, on the midterms pages.
 C4. `todo` (January 2027) **New governors take office**: inauguration dates
     by state on the midterms pages.
-C5. `todo` (before 14 March 2027) **Daylight saving time starts**: the states
-    and territories that do not change, on the time zone pages.
+C5. `done 2026-12-23` (dates 2027 to 2031, the states that do not change and the
+    bill before Congress, on the three time zone pages; before 14 March 2027
+    check whether the Senate has voted).
 
 Refill this section from the calendar: a dated official release or event
 about the states, two to four weeks ahead, one at a time.

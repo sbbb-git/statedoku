@@ -3146,3 +3146,7 @@ body:has(.modal.open) #consent { display: none; }
 .sp-sname { min-width: 0; overflow-wrap: anywhere; }
 .sp-item { flex-wrap: wrap; row-gap: 2px; }
 .sp-note { margin-left: auto; }
+/* Space between paragraphs, lists and tables of a reading page. The reset at
+   the top removes every margin and 332 pages never set one back, so their
+   paragraphs ran together. No specificity: any rule of a page still wins. */
+:where(.lt-main, .hp-main, .code-main, .ans-main, .hub-main, .ss-main, .state-main) > :where(p, ul, ol, table, .tbl-scroll) + :where(p, ul, ol, table, .tbl-scroll) { margin-top: 14px; }

@@ -566,6 +566,25 @@ rebuilds them and the source links, then commit and run
 - **`/learn/list-of-us-states/`** (`scripts/build-state-list-page.py`): the
   list to copy or download (CSV, Excel, JSON in `data/us-states.*`), made for
   developers and teachers to link to.
+- **Time zones**: `scripts/timezones/build-time-zone-maps.py` (National Weather
+  Service county zones and the Department of Transportation's polygons, both
+  public domain, in a folder given as argument) draws the country map on the
+  real line, a county map of the 12 states it cuts, and
+  `scripts/data/time-zones.json`; `add-time-zones.py` writes the time section,
+  quick stat and FAQ answer of the 100 EN and ES state pages, and the clocks,
+  city table and clock-change dates of the three time zone pages. `js/local-time.js`
+  fills the live time; without it the UTC offsets stay. When Congress changes
+  daylight saving time (the House passed a bill in July 2026) or a county
+  moves (49 CFR part 71), edit there. The dates table covers 2027 to 2031.
+- **Abbreviations**: `scripts/add-abbreviations.py`, from the USPS Historian's
+  table (`scripts/data/state-abbreviations.json`, 1831 to 1963): the three
+  list pages, the 18 `learn/what-state-is-*` pages, the state pages' answer.
+`rebuild-articles.sh` runs both. PNG and PDF of a country map:
+`node scripts/maps/render-us-maps.cjs <part of the name>`, then quantize to
+128 colours.
+**A keyword reading (`bing-keywords-*.json`) covers 90 days, not a week**: until
+23 December 2026 the queue and the journal called its figures weekly, 13 times
+too high.
 A reading page's `.tbl-scroll` no longer scrolls on a phone (config.js): the
 table itself does, or its first column was cut off.
 

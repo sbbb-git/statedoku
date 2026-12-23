@@ -125,8 +125,8 @@ A green tick is not a verification.
 
 - In `QUEUE.md`: the item becomes `done YYYY-MM-DD <commit>`, or `dropped`
   with the reason. When fewer than five `todo` items remain, add new ones from
-  the latest keyword reading: on-topic terms of 5,000 weekly impressions or
-  more with no page covering them, and pages already ranking 5 to 15 on Bing
+  the latest keyword reading: on-topic terms of 5,000 impressions or more over
+  the 90 days a keyword reading covers with no page covering them, and pages already ranking 5 to 15 on Bing
   whose title promises something the page lacks. Write the evidence on the
   line.
 - One line in `seo-snapshots/JOURNAL.md`, tagged `(daily content)`: what

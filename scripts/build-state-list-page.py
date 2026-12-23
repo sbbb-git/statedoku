@@ -28,7 +28,9 @@ try:
     for r in R: ws.append(list(r.values()))
     for i, w_ in enumerate([18, 13, 16, 11, 20, 10, 7, 16, 22, 24]): ws.column_dimensions['ABCDEFGHIJ'[i]].width = w_
     for c in ws[1]: c.font = openpyxl.styles.Font(bold=True)
-    ws.freeze_panes = 'A2'; wb.save(ROOT / 'data/us-states.xlsx')
+    ws.freeze_panes = 'A2'; out = ROOT / 'data/us-states.xlsx'
+    rows = lambda w: [[c for c in r] for r in w.active.iter_rows(values_only=True)]
+    if not out.exists() or rows(openpyxl.load_workbook(out)) != rows(wb): wb.save(out)   # the file carries its save time: written only when a cell changes
 except ImportError: print('openpyxl missing: us-states.xlsx left as it was')
 N = [r['state'] for r in R]; A = [r['abbreviation'] for r in R]; e = html.escape
 F = [('names', 'State names, one per line', '\n'.join(N)), ('names-comma', 'State names, comma separated', ', '.join(N)),
