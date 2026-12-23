@@ -1,0 +1,7077 @@
+{
+"AL": {
+"counties": 67,
+"kinds": {
+"county": 67
+},
+"county_names": [
+"Autauga",
+"Baldwin",
+"Barbour",
+"Bibb",
+"Blount",
+"Bullock",
+"Butler",
+"Calhoun",
+"Chambers",
+"Cherokee",
+"Chilton",
+"Choctaw",
+"Clarke",
+"Clay",
+"Cleburne",
+"Coffee",
+"Colbert",
+"Conecuh",
+"Coosa",
+"Covington",
+"Crenshaw",
+"Cullman",
+"Dale",
+"Dallas",
+"DeKalb",
+"Elmore",
+"Escambia",
+"Etowah",
+"Fayette",
+"Franklin",
+"Geneva",
+"Greene",
+"Hale",
+"Henry",
+"Houston",
+"Jackson",
+"Jefferson",
+"Lamar",
+"Lauderdale",
+"Lawrence",
+"Lee",
+"Limestone",
+"Lowndes",
+"Macon",
+"Madison",
+"Marengo",
+"Marion",
+"Marshall",
+"Mobile",
+"Monroe",
+"Montgomery",
+"Morgan",
+"Perry",
+"Pickens",
+"Pike",
+"Randolph",
+"Russell",
+"Shelby",
+"St. Clair",
+"Sumter",
+"Talladega",
+"Tallapoosa",
+"Tuscaloosa",
+"Walker",
+"Washington",
+"Wilcox",
+"Winston"
+],
+"top_counties": [
+[
+"Jefferson County",
+665742
+],
+[
+"Madison County",
+433516
+],
+[
+"Mobile County",
+411658
+],
+[
+"Baldwin County",
+267761
+],
+[
+"Tuscaloosa County",
+241368
+]
+],
+"small_county": [
+"Greene County",
+7067
+],
+"cities": [
+[
+"Huntsville",
+233627
+],
+[
+"Mobile",
+200824
+],
+[
+"Birmingham",
+195893
+],
+[
+"Montgomery",
+195300
+],
+[
+"Tuscaloosa",
+114316
+],
+[
+"Hoover",
+93550
+],
+[
+"Auburn",
+85113
+],
+[
+"Dothan",
+72060
+],
+[
+"Madison",
+67968
+],
+[
+"Decatur",
+58056
+]
+],
+"n_places": 463,
+"key": []
+},
+"AK": {
+"counties": 30,
+"kinds": {
+"census area": 11,
+"city and borough": 4,
+"borough": 13,
+"municipality": 2
+},
+"county_names": [
+"Aleutians East",
+"Aleutians West",
+"Anchorage",
+"Bethel",
+"Bristol Bay",
+"Chugach",
+"Copper River",
+"Denali",
+"Dillingham",
+"Fairbanks North Star",
+"Haines",
+"Hoonah-Angoon",
+"Juneau",
+"Kenai Peninsula",
+"Ketchikan Gateway",
+"Kodiak Island",
+"Kusilvak",
+"Lake and Peninsula",
+"Matanuska-Susitna",
+"Nome",
+"North Slope",
+"Northwest Arctic",
+"Petersburg",
+"Prince of Wales-Hyder",
+"Sitka",
+"Skagway",
+"Southeast Fairbanks",
+"Wrangell",
+"Yakutat",
+"Yukon-Koyukuk"
+],
+"top_counties": [
+[
+"Anchorage Municipality",
+287155
+],
+[
+"Matanuska-Susitna Borough",
+118666
+],
+[
+"Fairbanks North Star Borough",
+93972
+],
+[
+"Kenai Peninsula Borough",
+61951
+],
+[
+"Juneau City and Borough",
+31609
+]
+],
+"small_county": [
+"Yakutat City and Borough",
+672
+],
+"cities": [
+[
+"Anchorage",
+287155
+],
+[
+"Juneau",
+31609
+],
+[
+"Fairbanks",
+31468
+],
+[
+"Wasilla",
+10556
+],
+[
+"Sitka",
+8319
+],
+[
+"Ketchikan",
+7939
+],
+[
+"Kenai",
+7924
+],
+[
+"Palmer",
+6710
+],
+[
+"Bethel",
+6626
+],
+[
+"Homer",
+6331
+]
+],
+"n_places": 149,
+"key": [
+"1 Aleutians East",
+"2 Aleutians West",
+"3 Bristol Bay",
+"4 Ketchikan Gateway",
+"5 Petersburg",
+"6 Prince of Wales-Hyder",
+"7 Skagway"
+]
+},
+"AZ": {
+"counties": 15,
+"kinds": {
+"county": 15
+},
+"county_names": [
+"Apache",
+"Cochise",
+"Coconino",
+"Gila",
+"Graham",
+"Greenlee",
+"La Paz",
+"Maricopa",
+"Mohave",
+"Navajo",
+"Pima",
+"Pinal",
+"Santa Cruz",
+"Yavapai",
+"Yuma"
+],
+"top_counties": [
+[
+"Maricopa County",
+4689558
+],
+[
+"Pima County",
+1074685
+],
+[
+"Pinal County",
+539380
+],
+[
+"Yavapai County",
+252552
+],
+[
+"Mohave County",
+228102
+]
+],
+"small_county": [
+"Greenlee County",
+9312
+],
+"cities": [
+[
+"Phoenix",
+1665481
+],
+[
+"Tucson",
+548371
+],
+[
+"Mesa",
+513656
+],
+[
+"Gilbert",
+287285
+],
+[
+"Chandler",
+278748
+],
+[
+"Glendale",
+260572
+],
+[
+"Scottsdale",
+243006
+],
+[
+"Peoria",
+200881
+],
+[
+"Tempe",
+190571
+],
+[
+"Surprise",
+175304
+]
+],
+"n_places": 91,
+"key": []
+},
+"AR": {
+"counties": 75,
+"kinds": {
+"county": 75
+},
+"county_names": [
+"Arkansas",
+"Ashley",
+"Baxter",
+"Benton",
+"Boone",
+"Bradley",
+"Calhoun",
+"Carroll",
+"Chicot",
+"Clark",
+"Clay",
+"Cleburne",
+"Cleveland",
+"Columbia",
+"Conway",
+"Craighead",
+"Crawford",
+"Crittenden",
+"Cross",
+"Dallas",
+"Desha",
+"Drew",
+"Faulkner",
+"Franklin",
+"Fulton",
+"Garland",
+"Grant",
+"Greene",
+"Hempstead",
+"Hot Spring",
+"Howard",
+"Independence",
+"Izard",
+"Jackson",
+"Jefferson",
+"Johnson",
+"Lafayette",
+"Lawrence",
+"Lee",
+"Lincoln",
+"Little River",
+"Logan",
+"Lonoke",
+"Madison",
+"Marion",
+"Miller",
+"Mississippi",
+"Monroe",
+"Montgomery",
+"Nevada",
+"Newton",
+"Ouachita",
+"Perry",
+"Phillips",
+"Pike",
+"Poinsett",
+"Polk",
+"Pope",
+"Prairie",
+"Pulaski",
+"Randolph",
+"Saline",
+"Scott",
+"Searcy",
+"Sebastian",
+"Sevier",
+"Sharp",
+"St. Francis",
+"Stone",
+"Union",
+"Van Buren",
+"Washington",
+"White",
+"Woodruff",
+"Yell"
+],
+"top_counties": [
+[
+"Pulaski County",
+404611
+],
+[
+"Benton County",
+332554
+],
+[
+"Washington County",
+271213
+],
+[
+"Faulkner County",
+133979
+],
+[
+"Saline County",
+133288
+]
+],
+"small_county": [
+"Calhoun County",
+4632
+],
+"cities": [
+[
+"Little Rock",
+206427
+],
+[
+"Fayetteville",
+106623
+],
+[
+"Fort Smith",
+90855
+],
+[
+"Springdale",
+90685
+],
+[
+"Jonesboro",
+83296
+],
+[
+"Rogers",
+76956
+],
+[
+"Conway",
+72328
+],
+[
+"North Little Rock",
+65120
+],
+[
+"Bentonville",
+63057
+],
+[
+"Benton",
+38898
+]
+],
+"n_places": 501,
+"key": []
+},
+"CA": {
+"counties": 58,
+"kinds": {
+"county": 58
+},
+"county_names": [
+"Alameda",
+"Alpine",
+"Amador",
+"Butte",
+"Calaveras",
+"Colusa",
+"Contra Costa",
+"Del Norte",
+"El Dorado",
+"Fresno",
+"Glenn",
+"Humboldt",
+"Imperial",
+"Inyo",
+"Kern",
+"Kings",
+"Lake",
+"Lassen",
+"Los Angeles",
+"Madera",
+"Marin",
+"Mariposa",
+"Mendocino",
+"Merced",
+"Modoc",
+"Mono",
+"Monterey",
+"Napa",
+"Nevada",
+"Orange",
+"Placer",
+"Plumas",
+"Riverside",
+"Sacramento",
+"San Benito",
+"San Bernardino",
+"San Diego",
+"San Francisco",
+"San Joaquin",
+"San Luis Obispo",
+"San Mateo",
+"Santa Barbara",
+"Santa Clara",
+"Santa Cruz",
+"Shasta",
+"Sierra",
+"Siskiyou",
+"Solano",
+"Sonoma",
+"Stanislaus",
+"Sutter",
+"Tehama",
+"Trinity",
+"Tulare",
+"Tuolumne",
+"Ventura",
+"Yolo",
+"Yuba"
+],
+"top_counties": [
+[
+"Los Angeles County",
+9694934
+],
+[
+"San Diego County",
+3282248
+],
+[
+"Orange County",
+3149507
+],
+[
+"Riverside County",
+2544916
+],
+[
+"San Bernardino County",
+2224091
+]
+],
+"small_county": [
+"Alpine County",
+1043
+],
+"cities": [
+[
+"Los Angeles",
+3869089
+],
+[
+"San Diego",
+1406106
+],
+[
+"San Jose",
+989814
+],
+[
+"San Francisco",
+826079
+],
+[
+"Fresno",
+555549
+],
+[
+"Sacramento",
+536449
+],
+[
+"Long Beach",
+450469
+],
+[
+"Oakland",
+440838
+],
+[
+"Bakersfield",
+422165
+],
+[
+"Anaheim",
+341008
+]
+],
+"n_places": 483,
+"key": [
+"1 San Francisco"
+]
+},
+"CO": {
+"counties": 64,
+"kinds": {
+"county": 64
+},
+"county_names": [
+"Adams",
+"Alamosa",
+"Arapahoe",
+"Archuleta",
+"Baca",
+"Bent",
+"Boulder",
+"Broomfield",
+"Chaffee",
+"Cheyenne",
+"Clear Creek",
+"Conejos",
+"Costilla",
+"Crowley",
+"Custer",
+"Delta",
+"Denver",
+"Dolores",
+"Douglas",
+"Eagle",
+"El Paso",
+"Elbert",
+"Fremont",
+"Garfield",
+"Gilpin",
+"Grand",
+"Gunnison",
+"Hinsdale",
+"Huerfano",
+"Jackson",
+"Jefferson",
+"Kiowa",
+"Kit Carson",
+"La Plata",
+"Lake",
+"Larimer",
+"Las Animas",
+"Lincoln",
+"Logan",
+"Mesa",
+"Mineral",
+"Moffat",
+"Montezuma",
+"Montrose",
+"Morgan",
+"Otero",
+"Ouray",
+"Park",
+"Phillips",
+"Pitkin",
+"Prowers",
+"Pueblo",
+"Rio Blanco",
+"Rio Grande",
+"Routt",
+"Saguache",
+"San Juan",
+"San Miguel",
+"Sedgwick",
+"Summit",
+"Teller",
+"Washington",
+"Weld",
+"Yuma"
+],
+"top_counties": [
+[
+"El Paso County",
+757040
+],
+[
+"Denver County",
+740613
+],
+[
+"Arapahoe County",
+673820
+],
+[
+"Jefferson County",
+580451
+],
+[
+"Adams County",
+554668
+]
+],
+"small_county": [
+"Hinsdale County",
+753
+],
+"cities": [
+[
+"Denver",
+740613
+],
+[
+"Colorado Springs",
+494743
+],
+[
+"Aurora",
+410053
+],
+[
+"Fort Collins",
+171500
+],
+[
+"Lakewood",
+156927
+],
+[
+"Thornton",
+147766
+],
+[
+"Arvada",
+122901
+],
+[
+"Westminster",
+116182
+],
+[
+"Greeley",
+115073
+],
+[
+"Pueblo",
+110404
+]
+],
+"n_places": 272,
+"key": [
+"1 Broomfield"
+]
+},
+"CT": {
+"counties": 9,
+"kinds": {
+"planning region": 9
+},
+"county_names": [
+"Capitol",
+"Greater Bridgeport",
+"Lower Connecticut River Valley",
+"Naugatuck Valley",
+"Northeastern Connecticut",
+"Northwest Hills",
+"South Central Connecticut",
+"Southeastern Connecticut",
+"Western Connecticut"
+],
+"top_counties": [
+[
+"Capitol Planning Region",
+994115
+],
+[
+"Western Connecticut Planning Region",
+640482
+],
+[
+"South Central Connecticut Planning Region",
+578741
+],
+[
+"Naugatuck Valley Planning Region",
+463349
+],
+[
+"Greater Bridgeport Planning Region",
+337697
+]
+],
+"small_county": [
+"Northeastern Connecticut Planning Region",
+98096
+],
+"cities": [
+[
+"Bridgeport",
+152273
+],
+[
+"Stamford",
+139535
+],
+[
+"New Haven",
+138774
+],
+[
+"Hartford",
+121981
+],
+[
+"Waterbury",
+115771
+],
+[
+"Norwalk",
+94508
+],
+[
+"Danbury",
+89033
+],
+[
+"New Britain",
+76286
+],
+[
+"Bristol",
+62341
+],
+[
+"Meriden",
+60810
+]
+],
+"n_places": 30,
+"key": []
+},
+"DE": {
+"counties": 3,
+"kinds": {
+"county": 3
+},
+"county_names": [
+"Kent",
+"New Castle",
+"Sussex"
+],
+"top_counties": [
+[
+"New Castle County",
+588026
+],
+[
+"Sussex County",
+277140
+],
+[
+"Kent County",
+194786
+]
+],
+"small_county": [
+"Kent County",
+194786
+],
+"cities": [
+[
+"Wilmington",
+73512
+],
+[
+"Dover",
+40592
+],
+[
+"Newark",
+30359
+],
+[
+"Middletown",
+25798
+],
+[
+"Milford",
+14723
+],
+[
+"Smyrna",
+13340
+],
+[
+"Seaford",
+9165
+],
+[
+"Georgetown",
+8291
+],
+[
+"Millsboro",
+7890
+],
+[
+"Elsmere",
+6196
+]
+],
+"n_places": 57,
+"key": []
+},
+"FL": {
+"counties": 67,
+"kinds": {
+"county": 67
+},
+"county_names": [
+"Alachua",
+"Baker",
+"Bay",
+"Bradford",
+"Brevard",
+"Broward",
+"Calhoun",
+"Charlotte",
+"Citrus",
+"Clay",
+"Collier",
+"Columbia",
+"DeSoto",
+"Dixie",
+"Duval",
+"Escambia",
+"Flagler",
+"Franklin",
+"Gadsden",
+"Gilchrist",
+"Glades",
+"Gulf",
+"Hamilton",
+"Hardee",
+"Hendry",
+"Hernando",
+"Highlands",
+"Hillsborough",
+"Holmes",
+"Indian River",
+"Jackson",
+"Jefferson",
+"Lafayette",
+"Lake",
+"Lee",
+"Leon",
+"Levy",
+"Liberty",
+"Madison",
+"Manatee",
+"Marion",
+"Martin",
+"Miami-Dade",
+"Monroe",
+"Nassau",
+"Okaloosa",
+"Okeechobee",
+"Orange",
+"Osceola",
+"Palm Beach",
+"Pasco",
+"Pinellas",
+"Polk",
+"Putnam",
+"Santa Rosa",
+"Sarasota",
+"Seminole",
+"St. Johns",
+"St. Lucie",
+"Sumter",
+"Suwannee",
+"Taylor",
+"Union",
+"Volusia",
+"Wakulla",
+"Walton",
+"Washington"
+],
+"top_counties": [
+[
+"Miami-Dade County",
+2802029
+],
+[
+"Broward County",
+2013317
+],
+[
+"Palm Beach County",
+1575726
+],
+[
+"Hillsborough County",
+1574115
+],
+[
+"Orange County",
+1528002
+]
+],
+"small_county": [
+"Liberty County",
+8035
+],
+"cities": [
+[
+"Jacksonville",
+1017689
+],
+[
+"Miami",
+489812
+],
+[
+"Tampa",
+413554
+],
+[
+"Orlando",
+333888
+],
+[
+"Port St. Lucie",
+268062
+],
+[
+"St. Petersburg",
+264033
+],
+[
+"Cape Coral",
+236264
+],
+[
+"Hialeah",
+230968
+],
+[
+"Tallahassee",
+204902
+],
+[
+"Fort Lauderdale",
+188677
+]
+],
+"n_places": 411,
+"key": []
+},
+"GA": {
+"counties": 159,
+"kinds": {
+"county": 159
+},
+"county_names": [
+"Appling",
+"Atkinson",
+"Bacon",
+"Baker",
+"Baldwin",
+"Banks",
+"Barrow",
+"Bartow",
+"Ben Hill",
+"Berrien",
+"Bibb",
+"Bleckley",
+"Brantley",
+"Brooks",
+"Bryan",
+"Bulloch",
+"Burke",
+"Butts",
+"Calhoun",
+"Camden",
+"Candler",
+"Carroll",
+"Catoosa",
+"Charlton",
+"Chatham",
+"Chattahoochee",
+"Chattooga",
+"Cherokee",
+"Clarke",
+"Clay",
+"Clayton",
+"Clinch",
+"Cobb",
+"Coffee",
+"Colquitt",
+"Columbia",
+"Cook",
+"Coweta",
+"Crawford",
+"Crisp",
+"Dade",
+"Dawson",
+"DeKalb",
+"Decatur",
+"Dodge",
+"Dooly",
+"Dougherty",
+"Douglas",
+"Early",
+"Echols",
+"Effingham",
+"Elbert",
+"Emanuel",
+"Evans",
+"Fannin",
+"Fayette",
+"Floyd",
+"Forsyth",
+"Franklin",
+"Fulton",
+"Gilmer",
+"Glascock",
+"Glynn",
+"Gordon",
+"Grady",
+"Greene",
+"Gwinnett",
+"Habersham",
+"Hall",
+"Hancock",
+"Haralson",
+"Harris",
+"Hart",
+"Heard",
+"Henry",
+"Houston",
+"Irwin",
+"Jackson",
+"Jasper",
+"Jeff Davis",
+"Jefferson",
+"Jenkins",
+"Johnson",
+"Jones",
+"Lamar",
+"Lanier",
+"Laurens",
+"Lee",
+"Liberty",
+"Lincoln",
+"Long",
+"Lowndes",
+"Lumpkin",
+"Macon",
+"Madison",
+"Marion",
+"McDuffie",
+"McIntosh",
+"Meriwether",
+"Miller",
+"Mitchell",
+"Monroe",
+"Montgomery",
+"Morgan",
+"Murray",
+"Muscogee",
+"Newton",
+"Oconee",
+"Oglethorpe",
+"Paulding",
+"Peach",
+"Pickens",
+"Pierce",
+"Pike",
+"Polk",
+"Pulaski",
+"Putnam",
+"Quitman",
+"Rabun",
+"Randolph",
+"Richmond",
+"Rockdale",
+"Schley",
+"Screven",
+"Seminole",
+"Spalding",
+"Stephens",
+"Stewart",
+"Sumter",
+"Talbot",
+"Taliaferro",
+"Tattnall",
+"Taylor",
+"Telfair",
+"Terrell",
+"Thomas",
+"Tift",
+"Toombs",
+"Towns",
+"Treutlen",
+"Troup",
+"Turner",
+"Twiggs",
+"Union",
+"Upson",
+"Walker",
+"Walton",
+"Ware",
+"Warren",
+"Washington",
+"Wayne",
+"Webster",
+"Wheeler",
+"White",
+"Whitfield",
+"Wilcox",
+"Wilkes",
+"Wilkinson",
+"Worth"
+],
+"top_counties": [
+[
+"Fulton County",
+1098791
+],
+[
+"Gwinnett County",
+1018099
+],
+[
+"Cobb County",
+793345
+],
+[
+"DeKalb County",
+774394
+],
+[
+"Chatham County",
+311855
+]
+],
+"small_county": [
+"Taliaferro County",
+1662
+],
+"cities": [
+[
+"Atlanta",
+529110
+],
+[
+"Columbus",
+202171
+],
+[
+"Augusta",
+201999
+],
+[
+"Macon",
+157556
+],
+[
+"Savannah",
+149440
+],
+[
+"Athens",
+128612
+],
+[
+"South Fulton",
+112820
+],
+[
+"Sandy Springs",
+105013
+],
+[
+"Roswell",
+91505
+],
+[
+"Warner Robins",
+87761
+]
+],
+"n_places": 538,
+"key": []
+},
+"HI": {
+"counties": 5,
+"kinds": {
+"county": 5
+},
+"county_names": [
+"Hawaii",
+"Honolulu",
+"Kalawao",
+"Kauai",
+"Maui"
+],
+"top_counties": [
+[
+"Honolulu County",
+988703
+],
+[
+"Hawaii County",
+210043
+],
+[
+"Maui County",
+160592
+],
+[
+"Kauai County",
+73400
+],
+[
+"Kalawao County",
+82
+]
+],
+"small_county": [
+"Kalawao County",
+82
+],
+"cities": [
+[
+"Honolulu",
+341868
+]
+],
+"n_places": 1,
+"key": [
+"1 Kalawao"
+]
+},
+"ID": {
+"counties": 44,
+"kinds": {
+"county": 44
+},
+"county_names": [
+"Ada",
+"Adams",
+"Bannock",
+"Bear Lake",
+"Benewah",
+"Bingham",
+"Blaine",
+"Boise",
+"Bonner",
+"Bonneville",
+"Boundary",
+"Butte",
+"Camas",
+"Canyon",
+"Caribou",
+"Cassia",
+"Clark",
+"Clearwater",
+"Custer",
+"Elmore",
+"Franklin",
+"Fremont",
+"Gem",
+"Gooding",
+"Idaho",
+"Jefferson",
+"Jerome",
+"Kootenai",
+"Latah",
+"Lemhi",
+"Lewis",
+"Lincoln",
+"Madison",
+"Minidoka",
+"Nez Perce",
+"Oneida",
+"Owyhee",
+"Payette",
+"Power",
+"Shoshone",
+"Teton",
+"Twin Falls",
+"Valley",
+"Washington"
+],
+"top_counties": [
+[
+"Ada County",
+546141
+],
+[
+"Canyon County",
+275123
+],
+[
+"Kootenai County",
+191864
+],
+[
+"Bonneville County",
+135771
+],
+[
+"Twin Falls County",
+97539
+]
+],
+"small_county": [
+"Clark County",
+783
+],
+"cities": [
+[
+"Boise",
+238429
+],
+[
+"Meridian",
+142988
+],
+[
+"Nampa",
+120384
+],
+[
+"Caldwell",
+76629
+],
+[
+"Idaho Falls",
+71785
+],
+[
+"Pocatello",
+58771
+],
+[
+"Coeur d'Alene",
+58179
+],
+[
+"Twin Falls",
+56216
+],
+[
+"Post Falls",
+46715
+],
+[
+"Rexburg",
+40334
+]
+],
+"n_places": 198,
+"key": []
+},
+"IL": {
+"counties": 102,
+"kinds": {
+"county": 102
+},
+"county_names": [
+"Adams",
+"Alexander",
+"Bond",
+"Boone",
+"Brown",
+"Bureau",
+"Calhoun",
+"Carroll",
+"Cass",
+"Champaign",
+"Christian",
+"Clark",
+"Clay",
+"Clinton",
+"Coles",
+"Cook",
+"Crawford",
+"Cumberland",
+"De Witt",
+"DeKalb",
+"Douglas",
+"DuPage",
+"Edgar",
+"Edwards",
+"Effingham",
+"Fayette",
+"Ford",
+"Franklin",
+"Fulton",
+"Gallatin",
+"Greene",
+"Grundy",
+"Hamilton",
+"Hancock",
+"Hardin",
+"Henderson",
+"Henry",
+"Iroquois",
+"Jackson",
+"Jasper",
+"Jefferson",
+"Jersey",
+"Jo Daviess",
+"Johnson",
+"Kane",
+"Kankakee",
+"Kendall",
+"Knox",
+"LaSalle",
+"Lake",
+"Lawrence",
+"Lee",
+"Livingston",
+"Logan",
+"Macon",
+"Macoupin",
+"Madison",
+"Marion",
+"Marshall",
+"Mason",
+"Massac",
+"McDonough",
+"McHenry",
+"McLean",
+"Menard",
+"Mercer",
+"Monroe",
+"Montgomery",
+"Morgan",
+"Moultrie",
+"Ogle",
+"Peoria",
+"Perry",
+"Piatt",
+"Pike",
+"Pope",
+"Pulaski",
+"Putnam",
+"Randolph",
+"Richland",
+"Rock Island",
+"Saline",
+"Sangamon",
+"Schuyler",
+"Scott",
+"Shelby",
+"St. Clair",
+"Stark",
+"Stephenson",
+"Tazewell",
+"Union",
+"Vermilion",
+"Wabash",
+"Warren",
+"Washington",
+"Wayne",
+"White",
+"Whiteside",
+"Will",
+"Williamson",
+"Winnebago",
+"Woodford"
+],
+"top_counties": [
+[
+"Cook County",
+5194625
+],
+[
+"DuPage County",
+934298
+],
+[
+"Lake County",
+719339
+],
+[
+"Will County",
+712253
+],
+[
+"Kane County",
+525757
+]
+],
+"small_county": [
+"Hardin County",
+3588
+],
+"cities": [
+[
+"Chicago",
+2731585
+],
+[
+"Aurora",
+181505
+],
+[
+"Naperville",
+153114
+],
+[
+"Joliet",
+152241
+],
+[
+"Rockford",
+147384
+],
+[
+"Elgin",
+115476
+],
+[
+"Springfield",
+112989
+],
+[
+"Peoria",
+110920
+],
+[
+"Champaign",
+91195
+],
+[
+"Waukegan",
+87940
+]
+],
+"n_places": 1294,
+"key": [
+"1 Alexander",
+"2 Calhoun"
+]
+},
+"IN": {
+"counties": 92,
+"kinds": {
+"county": 92
+},
+"county_names": [
+"Adams",
+"Allen",
+"Bartholomew",
+"Benton",
+"Blackford",
+"Boone",
+"Brown",
+"Carroll",
+"Cass",
+"Clark",
+"Clay",
+"Clinton",
+"Crawford",
+"Daviess",
+"DeKalb",
+"Dearborn",
+"Decatur",
+"Delaware",
+"Dubois",
+"Elkhart",
+"Fayette",
+"Floyd",
+"Fountain",
+"Franklin",
+"Fulton",
+"Gibson",
+"Grant",
+"Greene",
+"Hamilton",
+"Hancock",
+"Harrison",
+"Hendricks",
+"Henry",
+"Howard",
+"Huntington",
+"Jackson",
+"Jasper",
+"Jay",
+"Jefferson",
+"Jennings",
+"Johnson",
+"Knox",
+"Kosciusko",
+"LaGrange",
+"LaPorte",
+"Lake",
+"Lawrence",
+"Madison",
+"Marion",
+"Marshall",
+"Martin",
+"Miami",
+"Monroe",
+"Montgomery",
+"Morgan",
+"Newton",
+"Noble",
+"Ohio",
+"Orange",
+"Owen",
+"Parke",
+"Perry",
+"Pike",
+"Porter",
+"Posey",
+"Pulaski",
+"Putnam",
+"Randolph",
+"Ripley",
+"Rush",
+"Scott",
+"Shelby",
+"Spencer",
+"St. Joseph",
+"Starke",
+"Steuben",
+"Sullivan",
+"Switzerland",
+"Tippecanoe",
+"Tipton",
+"Union",
+"Vanderburgh",
+"Vermillion",
+"Vigo",
+"Wabash",
+"Warren",
+"Warrick",
+"Washington",
+"Wayne",
+"Wells",
+"White",
+"Whitley"
+],
+"top_counties": [
+[
+"Marion County",
+992196
+],
+[
+"Lake County",
+504612
+],
+[
+"Allen County",
+402329
+],
+[
+"Hamilton County",
+387036
+],
+[
+"St. Joseph County",
+272861
+]
+],
+"small_county": [
+"Ohio County",
+5994
+],
+"cities": [
+[
+"Indianapolis",
+901116
+],
+[
+"Fort Wayne",
+275203
+],
+[
+"Evansville",
+116176
+],
+[
+"Carmel",
+105634
+],
+[
+"Fishers",
+104812
+],
+[
+"South Bend",
+103201
+],
+[
+"Bloomington",
+83307
+],
+[
+"Noblesville",
+76111
+],
+[
+"Hammond",
+75712
+],
+[
+"Lafayette",
+71238
+]
+],
+"n_places": 566,
+"key": [
+"1 Vermillion"
+]
+},
+"IA": {
+"counties": 99,
+"kinds": {
+"county": 99
+},
+"county_names": [
+"Adair",
+"Adams",
+"Allamakee",
+"Appanoose",
+"Audubon",
+"Benton",
+"Black Hawk",
+"Boone",
+"Bremer",
+"Buchanan",
+"Buena Vista",
+"Butler",
+"Calhoun",
+"Carroll",
+"Cass",
+"Cedar",
+"Cerro Gordo",
+"Cherokee",
+"Chickasaw",
+"Clarke",
+"Clay",
+"Clayton",
+"Clinton",
+"Crawford",
+"Dallas",
+"Davis",
+"Decatur",
+"Delaware",
+"Des Moines",
+"Dickinson",
+"Dubuque",
+"Emmet",
+"Fayette",
+"Floyd",
+"Franklin",
+"Fremont",
+"Greene",
+"Grundy",
+"Guthrie",
+"Hamilton",
+"Hancock",
+"Hardin",
+"Harrison",
+"Henry",
+"Howard",
+"Humboldt",
+"Ida",
+"Iowa",
+"Jackson",
+"Jasper",
+"Jefferson",
+"Johnson",
+"Jones",
+"Keokuk",
+"Kossuth",
+"Lee",
+"Linn",
+"Louisa",
+"Lucas",
+"Lyon",
+"Madison",
+"Mahaska",
+"Marion",
+"Marshall",
+"Mills",
+"Mitchell",
+"Monona",
+"Monroe",
+"Montgomery",
+"Muscatine",
+"O'Brien",
+"Osceola",
+"Page",
+"Palo Alto",
+"Plymouth",
+"Pocahontas",
+"Polk",
+"Pottawattamie",
+"Poweshiek",
+"Ringgold",
+"Sac",
+"Scott",
+"Shelby",
+"Sioux",
+"Story",
+"Tama",
+"Taylor",
+"Union",
+"Van Buren",
+"Wapello",
+"Warren",
+"Washington",
+"Wayne",
+"Webster",
+"Winnebago",
+"Winneshiek",
+"Woodbury",
+"Worth",
+"Wright"
+],
+"top_counties": [
+[
+"Polk County",
+516546
+],
+[
+"Linn County",
+232028
+],
+[
+"Scott County",
+175259
+],
+[
+"Johnson County",
+160044
+],
+[
+"Black Hawk County",
+131532
+]
+],
+"small_county": [
+"Adams County",
+3617
+],
+"cities": [
+[
+"Des Moines",
+212086
+],
+[
+"Cedar Rapids",
+137935
+],
+[
+"Davenport",
+100358
+],
+[
+"Sioux City",
+86356
+],
+[
+"Ankeny",
+77833
+],
+[
+"Iowa City",
+76229
+],
+[
+"West Des Moines",
+74224
+],
+[
+"Ames",
+68220
+],
+[
+"Waterloo",
+66919
+],
+[
+"Council Bluffs",
+62680
+]
+],
+"n_places": 939,
+"key": []
+},
+"KS": {
+"counties": 105,
+"kinds": {
+"county": 105
+},
+"county_names": [
+"Allen",
+"Anderson",
+"Atchison",
+"Barber",
+"Barton",
+"Bourbon",
+"Brown",
+"Butler",
+"Chase",
+"Chautauqua",
+"Cherokee",
+"Cheyenne",
+"Clark",
+"Clay",
+"Cloud",
+"Coffey",
+"Comanche",
+"Cowley",
+"Crawford",
+"Decatur",
+"Dickinson",
+"Doniphan",
+"Douglas",
+"Edwards",
+"Elk",
+"Ellis",
+"Ellsworth",
+"Finney",
+"Ford",
+"Franklin",
+"Geary",
+"Gove",
+"Graham",
+"Grant",
+"Gray",
+"Greeley",
+"Greenwood",
+"Hamilton",
+"Harper",
+"Harvey",
+"Haskell",
+"Hodgeman",
+"Jackson",
+"Jefferson",
+"Jewell",
+"Johnson",
+"Kearny",
+"Kingman",
+"Kiowa",
+"Labette",
+"Lane",
+"Leavenworth",
+"Lincoln",
+"Linn",
+"Logan",
+"Lyon",
+"Marion",
+"Marshall",
+"McPherson",
+"Meade",
+"Miami",
+"Mitchell",
+"Montgomery",
+"Morris",
+"Morton",
+"Nemaha",
+"Neosho",
+"Ness",
+"Norton",
+"Osage",
+"Osborne",
+"Ottawa",
+"Pawnee",
+"Phillips",
+"Pottawatomie",
+"Pratt",
+"Rawlins",
+"Reno",
+"Republic",
+"Rice",
+"Riley",
+"Rooks",
+"Rush",
+"Russell",
+"Saline",
+"Scott",
+"Sedgwick",
+"Seward",
+"Shawnee",
+"Sheridan",
+"Sherman",
+"Smith",
+"Stafford",
+"Stanton",
+"Stevens",
+"Sumner",
+"Thomas",
+"Trego",
+"Wabaunsee",
+"Wallace",
+"Washington",
+"Wichita",
+"Wilson",
+"Woodson",
+"Wyandotte"
+],
+"top_counties": [
+[
+"Johnson County",
+636906
+],
+[
+"Sedgwick County",
+538433
+],
+[
+"Shawnee County",
+178607
+],
+[
+"Wyandotte County",
+170597
+],
+[
+"Douglas County",
+120920
+]
+],
+"small_county": [
+"Greeley County",
+1182
+],
+"cities": [
+[
+"Wichita",
+400987
+],
+[
+"Overland Park",
+203677
+],
+[
+"Kansas City",
+157805
+],
+[
+"Olathe",
+150025
+],
+[
+"Topeka",
+125795
+],
+[
+"Lawrence",
+96367
+],
+[
+"Shawnee",
+69848
+],
+[
+"Lenexa",
+60506
+],
+[
+"Manhattan",
+54673
+],
+[
+"Salina",
+46094
+]
+],
+"n_places": 625,
+"key": []
+},
+"KY": {
+"counties": 120,
+"kinds": {
+"county": 120
+},
+"county_names": [
+"Adair",
+"Allen",
+"Anderson",
+"Ballard",
+"Barren",
+"Bath",
+"Bell",
+"Boone",
+"Bourbon",
+"Boyd",
+"Boyle",
+"Bracken",
+"Breathitt",
+"Breckinridge",
+"Bullitt",
+"Butler",
+"Caldwell",
+"Calloway",
+"Campbell",
+"Carlisle",
+"Carroll",
+"Carter",
+"Casey",
+"Christian",
+"Clark",
+"Clay",
+"Clinton",
+"Crittenden",
+"Cumberland",
+"Daviess",
+"Edmonson",
+"Elliott",
+"Estill",
+"Fayette",
+"Fleming",
+"Floyd",
+"Franklin",
+"Fulton",
+"Gallatin",
+"Garrard",
+"Grant",
+"Graves",
+"Grayson",
+"Green",
+"Greenup",
+"Hancock",
+"Hardin",
+"Harlan",
+"Harrison",
+"Hart",
+"Henderson",
+"Henry",
+"Hickman",
+"Hopkins",
+"Jackson",
+"Jefferson",
+"Jessamine",
+"Johnson",
+"Kenton",
+"Knott",
+"Knox",
+"Larue",
+"Laurel",
+"Lawrence",
+"Lee",
+"Leslie",
+"Letcher",
+"Lewis",
+"Lincoln",
+"Livingston",
+"Logan",
+"Lyon",
+"Madison",
+"Magoffin",
+"Marion",
+"Marshall",
+"Martin",
+"Mason",
+"McCracken",
+"McCreary",
+"McLean",
+"Meade",
+"Menifee",
+"Mercer",
+"Metcalfe",
+"Monroe",
+"Montgomery",
+"Morgan",
+"Muhlenberg",
+"Nelson",
+"Nicholas",
+"Ohio",
+"Oldham",
+"Owen",
+"Owsley",
+"Pendleton",
+"Perry",
+"Pike",
+"Powell",
+"Pulaski",
+"Robertson",
+"Rockcastle",
+"Rowan",
+"Russell",
+"Scott",
+"Shelby",
+"Simpson",
+"Spencer",
+"Taylor",
+"Todd",
+"Trigg",
+"Trimble",
+"Union",
+"Warren",
+"Washington",
+"Wayne",
+"Webster",
+"Whitley",
+"Wolfe",
+"Woodford"
+],
+"top_counties": [
+[
+"Jefferson County",
+795222
+],
+[
+"Fayette County",
+329751
+],
+[
+"Kenton County",
+175779
+],
+[
+"Warren County",
+149375
+],
+[
+"Boone County",
+145316
+]
+],
+"small_county": [
+"Robertson County",
+2325
+],
+"cities": [
+[
+"Louisville",
+641962
+],
+[
+"Lexington",
+329751
+],
+[
+"Bowling Green",
+78505
+],
+[
+"Owensboro",
+60892
+],
+[
+"Covington",
+41847
+],
+[
+"Georgetown",
+40883
+],
+[
+"Richmond",
+40663
+],
+[
+"Elizabethtown",
+35448
+],
+[
+"Florence",
+34018
+],
+[
+"Nicholasville",
+33857
+]
+],
+"n_places": 418,
+"key": []
+},
+"LA": {
+"counties": 64,
+"kinds": {
+"parish": 64
+},
+"county_names": [
+"Acadia",
+"Allen",
+"Ascension",
+"Assumption",
+"Avoyelles",
+"Beauregard",
+"Bienville",
+"Bossier",
+"Caddo",
+"Calcasieu",
+"Caldwell",
+"Cameron",
+"Catahoula",
+"Claiborne",
+"Concordia",
+"De Soto",
+"East Baton Rouge",
+"East Carroll",
+"East Feliciana",
+"Evangeline",
+"Franklin",
+"Grant",
+"Iberia",
+"Iberville",
+"Jackson",
+"Jefferson",
+"Jefferson Davis",
+"LaSalle",
+"Lafayette",
+"Lafourche",
+"Lincoln",
+"Livingston",
+"Madison",
+"Morehouse",
+"Natchitoches",
+"Orleans",
+"Ouachita",
+"Plaquemines",
+"Pointe Coupee",
+"Rapides",
+"Red River",
+"Richland",
+"Sabine",
+"St. Bernard",
+"St. Charles",
+"St. Helena",
+"St. James",
+"St. John the Baptist",
+"St. Landry",
+"St. Martin",
+"St. Mary",
+"St. Tammany",
+"Tangipahoa",
+"Tensas",
+"Terrebonne",
+"Union",
+"Vermilion",
+"Vernon",
+"Washington",
+"Webster",
+"West Baton Rouge",
+"West Carroll",
+"West Feliciana",
+"Winn"
+],
+"top_counties": [
+[
+"East Baton Rouge Parish",
+456180
+],
+[
+"Jefferson Parish",
+431398
+],
+[
+"Orleans Parish",
+362154
+],
+[
+"St. Tammany Parish",
+279108
+],
+[
+"Lafayette Parish",
+257949
+]
+],
+"small_county": [
+"Tensas Parish",
+3700
+],
+"cities": [
+[
+"New Orleans",
+362154
+],
+[
+"Baton Rouge",
+222795
+],
+[
+"Shreveport",
+175902
+],
+[
+"Lafayette",
+123311
+],
+[
+"Lake Charles",
+82676
+],
+[
+"St. George",
+78536
+],
+[
+"Kenner",
+65136
+],
+[
+"Bossier City",
+63259
+],
+[
+"Monroe",
+46860
+],
+[
+"Alexandria",
+42938
+]
+],
+"n_places": 305,
+"key": []
+},
+"ME": {
+"counties": 16,
+"kinds": {
+"county": 16
+},
+"county_names": [
+"Androscoggin",
+"Aroostook",
+"Cumberland",
+"Franklin",
+"Hancock",
+"Kennebec",
+"Knox",
+"Lincoln",
+"Oxford",
+"Penobscot",
+"Piscataquis",
+"Sagadahoc",
+"Somerset",
+"Waldo",
+"Washington",
+"York"
+],
+"top_counties": [
+[
+"Cumberland County",
+317222
+],
+[
+"York County",
+222434
+],
+[
+"Penobscot County",
+157967
+],
+[
+"Kennebec County",
+129067
+],
+[
+"Androscoggin County",
+116487
+]
+],
+"small_county": [
+"Piscataquis County",
+17409
+],
+"cities": [
+[
+"Portland",
+69911
+],
+[
+"Lewiston",
+38866
+],
+[
+"Bangor",
+32518
+],
+[
+"South Portland",
+27007
+],
+[
+"Auburn",
+25441
+],
+[
+"Sanford",
+22663
+],
+[
+"Biddeford",
+22399
+],
+[
+"Westbrook",
+21565
+],
+[
+"Saco",
+21159
+],
+[
+"Augusta",
+19155
+]
+],
+"n_places": 23,
+"key": []
+},
+"MD": {
+"counties": 24,
+"kinds": {
+"county": 23,
+"city": 1
+},
+"county_names": [
+"Allegany",
+"Anne Arundel",
+"Baltimore",
+"Baltimore city",
+"Calvert",
+"Caroline",
+"Carroll",
+"Cecil",
+"Charles",
+"Dorchester",
+"Frederick",
+"Garrett",
+"Harford",
+"Howard",
+"Kent",
+"Montgomery",
+"Prince George's",
+"Queen Anne's",
+"Somerset",
+"St. Mary's",
+"Talbot",
+"Washington",
+"Wicomico",
+"Worcester"
+],
+"top_counties": [
+[
+"Montgomery County",
+1074582
+],
+[
+"Prince George's County",
+970374
+],
+[
+"Baltimore County",
+847650
+],
+[
+"Anne Arundel County",
+603380
+],
+[
+"Baltimore city",
+569997
+]
+],
+"small_county": [
+"Kent County",
+19565
+],
+"cities": [
+[
+"Baltimore",
+569997
+],
+[
+"Frederick",
+92059
+],
+[
+"Gaithersburg",
+71113
+],
+[
+"Rockville",
+67563
+],
+[
+"Bowie",
+58383
+],
+[
+"Hagerstown",
+44228
+],
+[
+"Annapolis",
+40634
+],
+[
+"College Park",
+35418
+],
+[
+"Salisbury",
+33845
+],
+[
+"Laurel",
+30254
+]
+],
+"n_places": 157,
+"key": []
+},
+"MA": {
+"counties": 14,
+"kinds": {
+"county": 14
+},
+"county_names": [
+"Barnstable",
+"Berkshire",
+"Bristol",
+"Dukes",
+"Essex",
+"Franklin",
+"Hampden",
+"Hampshire",
+"Middlesex",
+"Nantucket",
+"Norfolk",
+"Plymouth",
+"Suffolk",
+"Worcester"
+],
+"top_counties": [
+[
+"Middlesex County",
+1669979
+],
+[
+"Worcester County",
+888502
+],
+[
+"Essex County",
+826653
+],
+[
+"Suffolk County",
+791891
+],
+[
+"Norfolk County",
+739749
+]
+],
+"small_county": [
+"Nantucket County",
+14758
+],
+"cities": [
+[
+"Boston",
+672973
+],
+[
+"Worcester",
+213862
+],
+[
+"Springfield",
+154702
+],
+[
+"Cambridge",
+122588
+],
+[
+"Lowell",
+119971
+],
+[
+"Brockton",
+106134
+],
+[
+"Lynn",
+104236
+],
+[
+"Quincy",
+103173
+],
+[
+"New Bedford",
+101834
+],
+[
+"Fall River",
+95298
+]
+],
+"n_places": 58,
+"key": []
+},
+"MI": {
+"counties": 83,
+"kinds": {
+"county": 83
+},
+"county_names": [
+"Alcona",
+"Alger",
+"Allegan",
+"Alpena",
+"Antrim",
+"Arenac",
+"Baraga",
+"Barry",
+"Bay",
+"Benzie",
+"Berrien",
+"Branch",
+"Calhoun",
+"Cass",
+"Charlevoix",
+"Cheboygan",
+"Chippewa",
+"Clare",
+"Clinton",
+"Crawford",
+"Delta",
+"Dickinson",
+"Eaton",
+"Emmet",
+"Genesee",
+"Gladwin",
+"Gogebic",
+"Grand Traverse",
+"Gratiot",
+"Hillsdale",
+"Houghton",
+"Huron",
+"Ingham",
+"Ionia",
+"Iosco",
+"Iron",
+"Isabella",
+"Jackson",
+"Kalamazoo",
+"Kalkaska",
+"Kent",
+"Keweenaw",
+"Lake",
+"Lapeer",
+"Leelanau",
+"Lenawee",
+"Livingston",
+"Luce",
+"Mackinac",
+"Macomb",
+"Manistee",
+"Marquette",
+"Mason",
+"Mecosta",
+"Menominee",
+"Midland",
+"Missaukee",
+"Monroe",
+"Montcalm",
+"Montmorency",
+"Muskegon",
+"Newaygo",
+"Oakland",
+"Oceana",
+"Ogemaw",
+"Ontonagon",
+"Osceola",
+"Oscoda",
+"Otsego",
+"Ottawa",
+"Presque Isle",
+"Roscommon",
+"Saginaw",
+"Sanilac",
+"Schoolcraft",
+"Shiawassee",
+"St. Clair",
+"St. Joseph",
+"Tuscola",
+"Van Buren",
+"Washtenaw",
+"Wayne",
+"Wexford"
+],
+"top_counties": [
+[
+"Wayne County",
+1769038
+],
+[
+"Oakland County",
+1288337
+],
+[
+"Macomb County",
+886221
+],
+[
+"Kent County",
+675232
+],
+[
+"Genesee County",
+401093
+]
+],
+"small_county": [
+"Keweenaw County",
+2186
+],
+"cities": [
+[
+"Detroit",
+649095
+],
+[
+"Grand Rapids",
+201183
+],
+[
+"Warren",
+137138
+],
+[
+"Sterling Heights",
+133931
+],
+[
+"Ann Arbor",
+122233
+],
+[
+"Lansing",
+113884
+],
+[
+"Dearborn",
+105611
+],
+[
+"Livonia",
+92603
+],
+[
+"Troy",
+88733
+],
+[
+"Farmington Hills",
+83291
+]
+],
+"n_places": 533,
+"key": [
+"1 Leelanau"
+]
+},
+"MN": {
+"counties": 87,
+"kinds": {
+"county": 87
+},
+"county_names": [
+"Aitkin",
+"Anoka",
+"Becker",
+"Beltrami",
+"Benton",
+"Big Stone",
+"Blue Earth",
+"Brown",
+"Carlton",
+"Carver",
+"Cass",
+"Chippewa",
+"Chisago",
+"Clay",
+"Clearwater",
+"Cook",
+"Cottonwood",
+"Crow Wing",
+"Dakota",
+"Dodge",
+"Douglas",
+"Faribault",
+"Fillmore",
+"Freeborn",
+"Goodhue",
+"Grant",
+"Hennepin",
+"Houston",
+"Hubbard",
+"Isanti",
+"Itasca",
+"Jackson",
+"Kanabec",
+"Kandiyohi",
+"Kittson",
+"Koochiching",
+"Lac qui Parle",
+"Lake",
+"Lake of the Woods",
+"Le Sueur",
+"Lincoln",
+"Lyon",
+"Mahnomen",
+"Marshall",
+"Martin",
+"McLeod",
+"Meeker",
+"Mille Lacs",
+"Morrison",
+"Mower",
+"Murray",
+"Nicollet",
+"Nobles",
+"Norman",
+"Olmsted",
+"Otter Tail",
+"Pennington",
+"Pine",
+"Pipestone",
+"Polk",
+"Pope",
+"Ramsey",
+"Red Lake",
+"Redwood",
+"Renville",
+"Rice",
+"Rock",
+"Roseau",
+"Scott",
+"Sherburne",
+"Sibley",
+"St. Louis",
+"Stearns",
+"Steele",
+"Stevens",
+"Swift",
+"Todd",
+"Traverse",
+"Wabasha",
+"Wadena",
+"Waseca",
+"Washington",
+"Watonwan",
+"Wilkin",
+"Winona",
+"Wright",
+"Yellow Medicine"
+],
+"top_counties": [
+[
+"Hennepin County",
+1284784
+],
+[
+"Ramsey County",
+541623
+],
+[
+"Dakota County",
+457710
+],
+[
+"Anoka County",
+381605
+],
+[
+"Washington County",
+286895
+]
+],
+"small_county": [
+"Traverse County",
+3130
+],
+"cities": [
+[
+"Minneapolis",
+430324
+],
+[
+"St. Paul",
+306684
+],
+[
+"Rochester",
+124292
+],
+[
+"Bloomington",
+89034
+],
+[
+"Duluth",
+88330
+],
+[
+"Brooklyn Park",
+83543
+],
+[
+"Woodbury",
+81558
+],
+[
+"Lakeville",
+79270
+],
+[
+"Plymouth",
+78942
+],
+[
+"Blaine",
+76603
+]
+],
+"n_places": 856,
+"key": [
+"1 Washington"
+]
+},
+"MS": {
+"counties": 82,
+"kinds": {
+"county": 82
+},
+"county_names": [
+"Adams",
+"Alcorn",
+"Amite",
+"Attala",
+"Benton",
+"Bolivar",
+"Calhoun",
+"Carroll",
+"Chickasaw",
+"Choctaw",
+"Claiborne",
+"Clarke",
+"Clay",
+"Coahoma",
+"Copiah",
+"Covington",
+"DeSoto",
+"Forrest",
+"Franklin",
+"George",
+"Greene",
+"Grenada",
+"Hancock",
+"Harrison",
+"Hinds",
+"Holmes",
+"Humphreys",
+"Issaquena",
+"Itawamba",
+"Jackson",
+"Jasper",
+"Jefferson",
+"Jefferson Davis",
+"Jones",
+"Kemper",
+"Lafayette",
+"Lamar",
+"Lauderdale",
+"Lawrence",
+"Leake",
+"Lee",
+"Leflore",
+"Lincoln",
+"Lowndes",
+"Madison",
+"Marion",
+"Marshall",
+"Monroe",
+"Montgomery",
+"Neshoba",
+"Newton",
+"Noxubee",
+"Oktibbeha",
+"Panola",
+"Pearl River",
+"Perry",
+"Pike",
+"Pontotoc",
+"Prentiss",
+"Quitman",
+"Rankin",
+"Scott",
+"Sharkey",
+"Simpson",
+"Smith",
+"Stone",
+"Sunflower",
+"Tallahatchie",
+"Tate",
+"Tippah",
+"Tishomingo",
+"Tunica",
+"Union",
+"Walthall",
+"Warren",
+"Washington",
+"Wayne",
+"Webster",
+"Wilkinson",
+"Winston",
+"Yalobusha",
+"Yazoo"
+],
+"top_counties": [
+[
+"Harrison County",
+217136
+],
+[
+"Hinds County",
+211888
+],
+[
+"DeSoto County",
+197918
+],
+[
+"Rankin County",
+162181
+],
+[
+"Jackson County",
+147666
+]
+],
+"small_county": [
+"Issaquena County",
+1263
+],
+"cities": [
+[
+"Jackson",
+141196
+],
+[
+"Gulfport",
+76506
+],
+[
+"Southaven",
+57819
+],
+[
+"Hattiesburg",
+48802
+],
+[
+"Biloxi",
+48516
+],
+[
+"Olive Branch",
+47563
+],
+[
+"Tupelo",
+38087
+],
+[
+"Meridian",
+33370
+],
+[
+"Pearl",
+28864
+],
+[
+"Madison",
+28575
+]
+],
+"n_places": 299,
+"key": []
+},
+"MO": {
+"counties": 115,
+"kinds": {
+"county": 114,
+"city": 1
+},
+"county_names": [
+"Adair",
+"Andrew",
+"Atchison",
+"Audrain",
+"Barry",
+"Barton",
+"Bates",
+"Benton",
+"Bollinger",
+"Boone",
+"Buchanan",
+"Butler",
+"Caldwell",
+"Callaway",
+"Camden",
+"Cape Girardeau",
+"Carroll",
+"Carter",
+"Cass",
+"Cedar",
+"Chariton",
+"Christian",
+"Clark",
+"Clay",
+"Clinton",
+"Cole",
+"Cooper",
+"Crawford",
+"Dade",
+"Dallas",
+"Daviess",
+"DeKalb",
+"Dent",
+"Douglas",
+"Dunklin",
+"Franklin",
+"Gasconade",
+"Gentry",
+"Greene",
+"Grundy",
+"Harrison",
+"Henry",
+"Hickory",
+"Holt",
+"Howard",
+"Howell",
+"Iron",
+"Jackson",
+"Jasper",
+"Jefferson",
+"Johnson",
+"Knox",
+"Laclede",
+"Lafayette",
+"Lawrence",
+"Lewis",
+"Lincoln",
+"Linn",
+"Livingston",
+"Macon",
+"Madison",
+"Maries",
+"Marion",
+"McDonald",
+"Mercer",
+"Miller",
+"Mississippi",
+"Moniteau",
+"Monroe",
+"Montgomery",
+"Morgan",
+"New Madrid",
+"Newton",
+"Nodaway",
+"Oregon",
+"Osage",
+"Ozark",
+"Pemiscot",
+"Perry",
+"Pettis",
+"Phelps",
+"Pike",
+"Platte",
+"Polk",
+"Pulaski",
+"Putnam",
+"Ralls",
+"Randolph",
+"Ray",
+"Reynolds",
+"Ripley",
+"Saline",
+"Schuyler",
+"Scotland",
+"Scott",
+"Shannon",
+"Shelby",
+"St. Charles",
+"St. Clair",
+"St. Francois",
+"St. Louis",
+"St. Louis city",
+"Ste. Genevieve",
+"Stoddard",
+"Stone",
+"Sullivan",
+"Taney",
+"Texas",
+"Vernon",
+"Warren",
+"Washington",
+"Wayne",
+"Webster",
+"Worth",
+"Wright"
+],
+"top_counties": [
+[
+"St. Louis County",
+990911
+],
+[
+"Jackson County",
+732994
+],
+[
+"St. Charles County",
+426499
+],
+[
+"Greene County",
+309286
+],
+[
+"St. Louis city",
+278144
+]
+],
+"small_county": [
+"Worth County",
+1914
+],
+"cities": [
+[
+"Kansas City",
+521220
+],
+[
+"St. Louis",
+278144
+],
+[
+"Springfield",
+169847
+],
+[
+"Columbia",
+130851
+],
+[
+"Independence",
+121675
+],
+[
+"Lee's Summit",
+107514
+],
+[
+"O'Fallon",
+96101
+],
+[
+"St. Charles",
+72561
+],
+[
+"St. Joseph",
+71001
+],
+[
+"Blue Springs",
+61632
+]
+],
+"n_places": 936,
+"key": []
+},
+"MT": {
+"counties": 56,
+"kinds": {
+"county": 56
+},
+"county_names": [
+"Beaverhead",
+"Big Horn",
+"Blaine",
+"Broadwater",
+"Carbon",
+"Carter",
+"Cascade",
+"Chouteau",
+"Custer",
+"Daniels",
+"Dawson",
+"Deer Lodge",
+"Fallon",
+"Fergus",
+"Flathead",
+"Gallatin",
+"Garfield",
+"Glacier",
+"Golden Valley",
+"Granite",
+"Hill",
+"Jefferson",
+"Judith Basin",
+"Lake",
+"Lewis and Clark",
+"Liberty",
+"Lincoln",
+"Madison",
+"McCone",
+"Meagher",
+"Mineral",
+"Missoula",
+"Musselshell",
+"Park",
+"Petroleum",
+"Phillips",
+"Pondera",
+"Powder River",
+"Powell",
+"Prairie",
+"Ravalli",
+"Richland",
+"Roosevelt",
+"Rosebud",
+"Sanders",
+"Sheridan",
+"Silver Bow",
+"Stillwater",
+"Sweet Grass",
+"Teton",
+"Toole",
+"Treasure",
+"Valley",
+"Wheatland",
+"Wibaux",
+"Yellowstone"
+],
+"top_counties": [
+[
+"Yellowstone County",
+172692
+],
+[
+"Gallatin County",
+128740
+],
+[
+"Missoula County",
+123513
+],
+[
+"Flathead County",
+115429
+],
+[
+"Cascade County",
+85029
+]
+],
+"small_county": [
+"Petroleum County",
+548
+],
+"cities": [
+[
+"Billings",
+121239
+],
+[
+"Missoula",
+78903
+],
+[
+"Great Falls",
+60208
+],
+[
+"Bozeman",
+58814
+],
+[
+"Butte",
+35469
+],
+[
+"Helena",
+35138
+],
+[
+"Kalispell",
+31851
+],
+[
+"Belgrade",
+13107
+],
+[
+"Anaconda",
+9709
+],
+[
+"Whitefish",
+9358
+]
+],
+"n_places": 127,
+"key": []
+},
+"NE": {
+"counties": 93,
+"kinds": {
+"county": 93
+},
+"county_names": [
+"Adams",
+"Antelope",
+"Arthur",
+"Banner",
+"Blaine",
+"Boone",
+"Box Butte",
+"Boyd",
+"Brown",
+"Buffalo",
+"Burt",
+"Butler",
+"Cass",
+"Cedar",
+"Chase",
+"Cherry",
+"Cheyenne",
+"Clay",
+"Colfax",
+"Cuming",
+"Custer",
+"Dakota",
+"Dawes",
+"Dawson",
+"Deuel",
+"Dixon",
+"Dodge",
+"Douglas",
+"Dundy",
+"Fillmore",
+"Franklin",
+"Frontier",
+"Furnas",
+"Gage",
+"Garden",
+"Garfield",
+"Gosper",
+"Grant",
+"Greeley",
+"Hall",
+"Hamilton",
+"Harlan",
+"Hayes",
+"Hitchcock",
+"Holt",
+"Hooker",
+"Howard",
+"Jefferson",
+"Johnson",
+"Kearney",
+"Keith",
+"Keya Paha",
+"Kimball",
+"Knox",
+"Lancaster",
+"Lincoln",
+"Logan",
+"Loup",
+"Madison",
+"McPherson",
+"Merrick",
+"Morrill",
+"Nance",
+"Nemaha",
+"Nuckolls",
+"Otoe",
+"Pawnee",
+"Perkins",
+"Phelps",
+"Pierce",
+"Platte",
+"Polk",
+"Red Willow",
+"Richardson",
+"Rock",
+"Saline",
+"Sarpy",
+"Saunders",
+"Scotts Bluff",
+"Seward",
+"Sheridan",
+"Sherman",
+"Sioux",
+"Stanton",
+"Thayer",
+"Thomas",
+"Thurston",
+"Valley",
+"Washington",
+"Wayne",
+"Webster",
+"Wheeler",
+"York"
+],
+"top_counties": [
+[
+"Douglas County",
+606460
+],
+[
+"Lancaster County",
+334049
+],
+[
+"Sarpy County",
+208303
+],
+[
+"Hall County",
+63633
+],
+[
+"Buffalo County",
+51172
+]
+],
+"small_county": [
+"McPherson County",
+369
+],
+"cities": [
+[
+"Omaha",
+488797
+],
+[
+"Lincoln",
+301522
+],
+[
+"Bellevue",
+64863
+],
+[
+"Grand Island",
+53943
+],
+[
+"Kearney",
+34782
+],
+[
+"Fremont",
+28350
+],
+[
+"Norfolk",
+26677
+],
+[
+"Columbus",
+25248
+],
+[
+"Papillion",
+25127
+],
+[
+"Hastings",
+25121
+]
+],
+"n_places": 528,
+"key": []
+},
+"NV": {
+"counties": 17,
+"kinds": {
+"county": 17
+},
+"county_names": [
+"Carson City",
+"Churchill",
+"Clark",
+"Douglas",
+"Elko",
+"Esmeralda",
+"Eureka",
+"Humboldt",
+"Lander",
+"Lincoln",
+"Lyon",
+"Mineral",
+"Nye",
+"Pershing",
+"Storey",
+"Washoe",
+"White Pine"
+],
+"top_counties": [
+[
+"Clark County",
+2407226
+],
+[
+"Washoe County",
+509386
+],
+[
+"Lyon County",
+65088
+],
+[
+"Carson City",
+58571
+],
+[
+"Nye County",
+57336
+]
+],
+"small_county": [
+"Esmeralda County",
+729
+],
+"cities": [
+[
+"Las Vegas",
+679817
+],
+[
+"Henderson",
+353289
+],
+[
+"North Las Vegas",
+296653
+],
+[
+"Reno",
+283621
+],
+[
+"Sparks",
+111902
+],
+[
+"Carson City",
+58571
+],
+[
+"Fernley",
+26214
+],
+[
+"Mesquite",
+24001
+],
+[
+"Elko",
+21019
+],
+[
+"Boulder City",
+14884
+]
+],
+"n_places": 19,
+"key": []
+},
+"NH": {
+"counties": 10,
+"kinds": {
+"county": 10
+},
+"county_names": [
+"Belknap",
+"Carroll",
+"Cheshire",
+"Coos",
+"Grafton",
+"Hillsborough",
+"Merrimack",
+"Rockingham",
+"Strafford",
+"Sullivan"
+],
+"top_counties": [
+[
+"Hillsborough County",
+433415
+],
+[
+"Rockingham County",
+324077
+],
+[
+"Merrimack County",
+158078
+],
+[
+"Strafford County",
+135043
+],
+[
+"Grafton County",
+93225
+]
+],
+"small_county": [
+"Coos County",
+31343
+],
+"cities": [
+[
+"Manchester",
+116818
+],
+[
+"Nashua",
+92435
+],
+[
+"Concord",
+44597
+],
+[
+"Dover",
+34623
+],
+[
+"Rochester",
+33716
+],
+[
+"Keene",
+23072
+],
+[
+"Portsmouth",
+23028
+],
+[
+"Laconia",
+17246
+],
+[
+"Lebanon",
+15481
+],
+[
+"Claremont",
+13032
+]
+],
+"n_places": 13,
+"key": []
+},
+"NJ": {
+"counties": 21,
+"kinds": {
+"county": 21
+},
+"county_names": [
+"Atlantic",
+"Bergen",
+"Burlington",
+"Camden",
+"Cape May",
+"Cumberland",
+"Essex",
+"Gloucester",
+"Hudson",
+"Hunterdon",
+"Mercer",
+"Middlesex",
+"Monmouth",
+"Morris",
+"Ocean",
+"Passaic",
+"Salem",
+"Somerset",
+"Sussex",
+"Union",
+"Warren"
+],
+"top_counties": [
+[
+"Bergen County",
+977026
+],
+[
+"Essex County",
+896379
+],
+[
+"Middlesex County",
+883335
+],
+[
+"Hudson County",
+735033
+],
+[
+"Ocean County",
+673746
+]
+],
+"small_county": [
+"Salem County",
+66280
+],
+"cities": [
+[
+"Newark",
+323808
+],
+[
+"Jersey City",
+302013
+],
+[
+"Paterson",
+161793
+],
+[
+"Elizabeth",
+141675
+],
+[
+"Trenton",
+91506
+],
+[
+"Clifton",
+91127
+],
+[
+"Bayonne",
+74744
+],
+[
+"East Orange",
+72159
+],
+[
+"Camden",
+71430
+],
+[
+"Passaic",
+71337
+]
+],
+"n_places": 323,
+"key": []
+},
+"NM": {
+"counties": 33,
+"kinds": {
+"county": 33
+},
+"county_names": [
+"Bernalillo",
+"Catron",
+"Chaves",
+"Cibola",
+"Colfax",
+"Curry",
+"De Baca",
+"Doña Ana",
+"Eddy",
+"Grant",
+"Guadalupe",
+"Harding",
+"Hidalgo",
+"Lea",
+"Lincoln",
+"Los Alamos",
+"Luna",
+"McKinley",
+"Mora",
+"Otero",
+"Quay",
+"Rio Arriba",
+"Roosevelt",
+"San Juan",
+"San Miguel",
+"Sandoval",
+"Santa Fe",
+"Sierra",
+"Socorro",
+"Taos",
+"Torrance",
+"Union",
+"Valencia"
+],
+"top_counties": [
+[
+"Bernalillo County",
+667601
+],
+[
+"Doña Ana County",
+229091
+],
+[
+"Sandoval County",
+159565
+],
+[
+"Santa Fe County",
+156907
+],
+[
+"San Juan County",
+120340
+]
+],
+"small_county": [
+"Harding County",
+617
+],
+"cities": [
+[
+"Albuquerque",
+556588
+],
+[
+"Las Cruces",
+116978
+],
+[
+"Rio Rancho",
+114419
+],
+[
+"Santa Fe",
+89837
+],
+[
+"Roswell",
+46878
+],
+[
+"Farmington",
+46055
+],
+[
+"Hobbs",
+40863
+],
+[
+"Clovis",
+37127
+],
+[
+"Carlsbad",
+32524
+],
+[
+"Alamogordo",
+31906
+]
+],
+"n_places": 105,
+"key": []
+},
+"NY": {
+"counties": 62,
+"kinds": {
+"county": 62
+},
+"county_names": [
+"Albany",
+"Allegany",
+"Bronx",
+"Broome",
+"Cattaraugus",
+"Cayuga",
+"Chautauqua",
+"Chemung",
+"Chenango",
+"Clinton",
+"Columbia",
+"Cortland",
+"Delaware",
+"Dutchess",
+"Erie",
+"Essex",
+"Franklin",
+"Fulton",
+"Genesee",
+"Greene",
+"Hamilton",
+"Herkimer",
+"Jefferson",
+"Kings",
+"Lewis",
+"Livingston",
+"Madison",
+"Monroe",
+"Montgomery",
+"Nassau",
+"New York",
+"Niagara",
+"Oneida",
+"Onondaga",
+"Ontario",
+"Orange",
+"Orleans",
+"Oswego",
+"Otsego",
+"Putnam",
+"Queens",
+"Rensselaer",
+"Richmond",
+"Rockland",
+"Saratoga",
+"Schenectady",
+"Schoharie",
+"Schuyler",
+"Seneca",
+"St. Lawrence",
+"Steuben",
+"Suffolk",
+"Sullivan",
+"Tioga",
+"Tompkins",
+"Ulster",
+"Warren",
+"Washington",
+"Wayne",
+"Westchester",
+"Wyoming",
+"Yates"
+],
+"top_counties": [
+[
+"Kings County",
+2653963
+],
+[
+"Queens County",
+2358182
+],
+[
+"New York County",
+1664862
+],
+[
+"Suffolk County",
+1546090
+],
+[
+"Bronx County",
+1406332
+]
+],
+"small_county": [
+"Hamilton County",
+5006
+],
+"cities": [
+[
+"New York",
+8584629
+],
+[
+"Buffalo",
+274613
+],
+[
+"Yonkers",
+212603
+],
+[
+"Rochester",
+206108
+],
+[
+"Syracuse",
+144896
+],
+[
+"Albany",
+101698
+],
+[
+"New Rochelle",
+85864
+],
+[
+"Mount Vernon",
+72304
+],
+[
+"Schenectady",
+69471
+],
+[
+"Utica",
+62978
+]
+],
+"n_places": 594,
+"key": [
+"1 New York",
+"2 Richmond"
+]
+},
+"NC": {
+"counties": 100,
+"kinds": {
+"county": 100
+},
+"county_names": [
+"Alamance",
+"Alexander",
+"Alleghany",
+"Anson",
+"Ashe",
+"Avery",
+"Beaufort",
+"Bertie",
+"Bladen",
+"Brunswick",
+"Buncombe",
+"Burke",
+"Cabarrus",
+"Caldwell",
+"Camden",
+"Carteret",
+"Caswell",
+"Catawba",
+"Chatham",
+"Cherokee",
+"Chowan",
+"Clay",
+"Cleveland",
+"Columbus",
+"Craven",
+"Cumberland",
+"Currituck",
+"Dare",
+"Davidson",
+"Davie",
+"Duplin",
+"Durham",
+"Edgecombe",
+"Forsyth",
+"Franklin",
+"Gaston",
+"Gates",
+"Graham",
+"Granville",
+"Greene",
+"Guilford",
+"Halifax",
+"Harnett",
+"Haywood",
+"Henderson",
+"Hertford",
+"Hoke",
+"Hyde",
+"Iredell",
+"Jackson",
+"Johnston",
+"Jones",
+"Lee",
+"Lenoir",
+"Lincoln",
+"Macon",
+"Madison",
+"Martin",
+"McDowell",
+"Mecklenburg",
+"Mitchell",
+"Montgomery",
+"Moore",
+"Nash",
+"New Hanover",
+"Northampton",
+"Onslow",
+"Orange",
+"Pamlico",
+"Pasquotank",
+"Pender",
+"Perquimans",
+"Person",
+"Pitt",
+"Polk",
+"Randolph",
+"Richmond",
+"Robeson",
+"Rockingham",
+"Rowan",
+"Rutherford",
+"Sampson",
+"Scotland",
+"Stanly",
+"Stokes",
+"Surry",
+"Swain",
+"Transylvania",
+"Tyrrell",
+"Union",
+"Vance",
+"Wake",
+"Warren",
+"Washington",
+"Watauga",
+"Wayne",
+"Wilkes",
+"Wilson",
+"Yadkin",
+"Yancey"
+],
+"top_counties": [
+[
+"Wake County",
+1257235
+],
+[
+"Mecklenburg County",
+1233383
+],
+[
+"Guilford County",
+562234
+],
+[
+"Forsyth County",
+401718
+],
+[
+"Durham County",
+347240
+]
+],
+"small_county": [
+"Tyrrell County",
+3537
+],
+"cities": [
+[
+"Charlotte",
+964784
+],
+[
+"Raleigh",
+506306
+],
+[
+"Greensboro",
+308667
+],
+[
+"Durham",
+305561
+],
+[
+"Winston-Salem",
+257271
+],
+[
+"Fayetteville",
+209120
+],
+[
+"Cary",
+183582
+],
+[
+"Wilmington",
+126809
+],
+[
+"High Point",
+120571
+],
+[
+"Concord",
+114598
+]
+],
+"n_places": 549,
+"key": []
+},
+"ND": {
+"counties": 53,
+"kinds": {
+"county": 53
+},
+"county_names": [
+"Adams",
+"Barnes",
+"Benson",
+"Billings",
+"Bottineau",
+"Bowman",
+"Burke",
+"Burleigh",
+"Cass",
+"Cavalier",
+"Dickey",
+"Divide",
+"Dunn",
+"Eddy",
+"Emmons",
+"Foster",
+"Golden Valley",
+"Grand Forks",
+"Grant",
+"Griggs",
+"Hettinger",
+"Kidder",
+"LaMoure",
+"Logan",
+"McHenry",
+"McIntosh",
+"McKenzie",
+"McLean",
+"Mercer",
+"Morton",
+"Mountrail",
+"Nelson",
+"Oliver",
+"Pembina",
+"Pierce",
+"Ramsey",
+"Ransom",
+"Renville",
+"Richland",
+"Rolette",
+"Sargent",
+"Sheridan",
+"Sioux",
+"Slope",
+"Stark",
+"Steele",
+"Stutsman",
+"Towner",
+"Traill",
+"Walsh",
+"Ward",
+"Wells",
+"Williams"
+],
+"top_counties": [
+[
+"Cass County",
+201794
+],
+[
+"Burleigh County",
+103251
+],
+[
+"Grand Forks County",
+74501
+],
+[
+"Ward County",
+68233
+],
+[
+"Williams County",
+41767
+]
+],
+"small_county": [
+"Slope County",
+628
+],
+"cities": [
+[
+"Fargo",
+136275
+],
+[
+"Bismarck",
+77963
+],
+[
+"Grand Forks",
+60365
+],
+[
+"Minot",
+47308
+],
+[
+"West Fargo",
+41175
+],
+[
+"Williston",
+29522
+],
+[
+"Dickinson",
+25870
+],
+[
+"Mandan",
+25061
+],
+[
+"Jamestown",
+15688
+],
+[
+"Wahpeton",
+8141
+]
+],
+"n_places": 355,
+"key": []
+},
+"OH": {
+"counties": 88,
+"kinds": {
+"county": 88
+},
+"county_names": [
+"Adams",
+"Allen",
+"Ashland",
+"Ashtabula",
+"Athens",
+"Auglaize",
+"Belmont",
+"Brown",
+"Butler",
+"Carroll",
+"Champaign",
+"Clark",
+"Clermont",
+"Clinton",
+"Columbiana",
+"Coshocton",
+"Crawford",
+"Cuyahoga",
+"Darke",
+"Defiance",
+"Delaware",
+"Erie",
+"Fairfield",
+"Fayette",
+"Franklin",
+"Fulton",
+"Gallia",
+"Geauga",
+"Greene",
+"Guernsey",
+"Hamilton",
+"Hancock",
+"Hardin",
+"Harrison",
+"Henry",
+"Highland",
+"Hocking",
+"Holmes",
+"Huron",
+"Jackson",
+"Jefferson",
+"Knox",
+"Lake",
+"Lawrence",
+"Licking",
+"Logan",
+"Lorain",
+"Lucas",
+"Madison",
+"Mahoning",
+"Marion",
+"Medina",
+"Meigs",
+"Mercer",
+"Miami",
+"Monroe",
+"Montgomery",
+"Morgan",
+"Morrow",
+"Muskingum",
+"Noble",
+"Ottawa",
+"Paulding",
+"Perry",
+"Pickaway",
+"Pike",
+"Portage",
+"Preble",
+"Putnam",
+"Richland",
+"Ross",
+"Sandusky",
+"Scioto",
+"Seneca",
+"Shelby",
+"Stark",
+"Summit",
+"Trumbull",
+"Tuscarawas",
+"Union",
+"Van Wert",
+"Vinton",
+"Warren",
+"Washington",
+"Wayne",
+"Williams",
+"Wood",
+"Wyandot"
+],
+"top_counties": [
+[
+"Franklin County",
+1361536
+],
+[
+"Cuyahoga County",
+1232925
+],
+[
+"Hamilton County",
+838418
+],
+[
+"Montgomery County",
+539598
+],
+[
+"Summit County",
+538376
+]
+],
+"small_county": [
+"Vinton County",
+12645
+],
+"cities": [
+[
+"Columbus",
+938396
+],
+[
+"Cleveland",
+363608
+],
+[
+"Cincinnati",
+314367
+],
+[
+"Toledo",
+263423
+],
+[
+"Akron",
+189691
+],
+[
+"Dayton",
+136688
+],
+[
+"Parma",
+78581
+],
+[
+"Canton",
+69001
+],
+[
+"Lorain",
+65366
+],
+[
+"Hamilton",
+64644
+]
+],
+"n_places": 924,
+"key": []
+},
+"OK": {
+"counties": 77,
+"kinds": {
+"county": 77
+},
+"county_names": [
+"Adair",
+"Alfalfa",
+"Atoka",
+"Beaver",
+"Beckham",
+"Blaine",
+"Bryan",
+"Caddo",
+"Canadian",
+"Carter",
+"Cherokee",
+"Choctaw",
+"Cimarron",
+"Cleveland",
+"Coal",
+"Comanche",
+"Cotton",
+"Craig",
+"Creek",
+"Custer",
+"Delaware",
+"Dewey",
+"Ellis",
+"Garfield",
+"Garvin",
+"Grady",
+"Grant",
+"Greer",
+"Harmon",
+"Harper",
+"Haskell",
+"Hughes",
+"Jackson",
+"Jefferson",
+"Johnston",
+"Kay",
+"Kingfisher",
+"Kiowa",
+"Latimer",
+"Le Flore",
+"Lincoln",
+"Logan",
+"Love",
+"Major",
+"Marshall",
+"Mayes",
+"McClain",
+"McCurtain",
+"McIntosh",
+"Murray",
+"Muskogee",
+"Noble",
+"Nowata",
+"Okfuskee",
+"Oklahoma",
+"Okmulgee",
+"Osage",
+"Ottawa",
+"Pawnee",
+"Payne",
+"Pittsburg",
+"Pontotoc",
+"Pottawatomie",
+"Pushmataha",
+"Roger Mills",
+"Rogers",
+"Seminole",
+"Sequoyah",
+"Stephens",
+"Texas",
+"Tillman",
+"Tulsa",
+"Wagoner",
+"Washington",
+"Washita",
+"Woods",
+"Woodward"
+],
+"top_counties": [
+[
+"Oklahoma County",
+822125
+],
+[
+"Tulsa County",
+698782
+],
+[
+"Cleveland County",
+303973
+],
+[
+"Canadian County",
+187189
+],
+[
+"Comanche County",
+122158
+]
+],
+"small_county": [
+"Cimarron County",
+2059
+],
+"cities": [
+[
+"Oklahoma City",
+719849
+],
+[
+"Tulsa",
+416209
+],
+[
+"Norman",
+130943
+],
+[
+"Broken Arrow",
+124991
+],
+[
+"Edmond",
+100479
+],
+[
+"Lawton",
+90503
+],
+[
+"Moore",
+63609
+],
+[
+"Midwest City",
+58799
+],
+[
+"Enid",
+50297
+],
+[
+"Stillwater",
+50046
+]
+],
+"n_places": 591,
+"key": [
+"1 Washington"
+]
+},
+"OR": {
+"counties": 36,
+"kinds": {
+"county": 36
+},
+"county_names": [
+"Baker",
+"Benton",
+"Clackamas",
+"Clatsop",
+"Columbia",
+"Coos",
+"Crook",
+"Curry",
+"Deschutes",
+"Douglas",
+"Gilliam",
+"Grant",
+"Harney",
+"Hood River",
+"Jackson",
+"Jefferson",
+"Josephine",
+"Klamath",
+"Lake",
+"Lane",
+"Lincoln",
+"Linn",
+"Malheur",
+"Marion",
+"Morrow",
+"Multnomah",
+"Polk",
+"Sherman",
+"Tillamook",
+"Umatilla",
+"Union",
+"Wallowa",
+"Wasco",
+"Washington",
+"Wheeler",
+"Yamhill"
+],
+"top_counties": [
+[
+"Multnomah County",
+795391
+],
+[
+"Washington County",
+611708
+],
+[
+"Clackamas County",
+426280
+],
+[
+"Lane County",
+381584
+],
+[
+"Marion County",
+355777
+]
+],
+"small_county": [
+"Wheeler County",
+1472
+],
+"cities": [
+[
+"Portland",
+635109
+],
+[
+"Salem",
+181779
+],
+[
+"Eugene",
+178618
+],
+[
+"Gresham",
+111513
+],
+[
+"Hillsboro",
+111126
+],
+[
+"Bend",
+107342
+],
+[
+"Beaverton",
+97842
+],
+[
+"Medford",
+86494
+],
+[
+"Corvallis",
+61499
+],
+[
+"Springfield",
+61431
+]
+],
+"n_places": 240,
+"key": []
+},
+"PA": {
+"counties": 67,
+"kinds": {
+"county": 67
+},
+"county_names": [
+"Adams",
+"Allegheny",
+"Armstrong",
+"Beaver",
+"Bedford",
+"Berks",
+"Blair",
+"Bradford",
+"Bucks",
+"Butler",
+"Cambria",
+"Cameron",
+"Carbon",
+"Centre",
+"Chester",
+"Clarion",
+"Clearfield",
+"Clinton",
+"Columbia",
+"Crawford",
+"Cumberland",
+"Dauphin",
+"Delaware",
+"Elk",
+"Erie",
+"Fayette",
+"Forest",
+"Franklin",
+"Fulton",
+"Greene",
+"Huntingdon",
+"Indiana",
+"Jefferson",
+"Juniata",
+"Lackawanna",
+"Lancaster",
+"Lawrence",
+"Lebanon",
+"Lehigh",
+"Luzerne",
+"Lycoming",
+"McKean",
+"Mercer",
+"Mifflin",
+"Monroe",
+"Montgomery",
+"Montour",
+"Northampton",
+"Northumberland",
+"Perry",
+"Philadelphia",
+"Pike",
+"Potter",
+"Schuylkill",
+"Snyder",
+"Somerset",
+"Sullivan",
+"Susquehanna",
+"Tioga",
+"Union",
+"Venango",
+"Warren",
+"Washington",
+"Wayne",
+"Westmoreland",
+"Wyoming",
+"York"
+],
+"top_counties": [
+[
+"Philadelphia County",
+1574281
+],
+[
+"Allegheny County",
+1225035
+],
+[
+"Montgomery County",
+877643
+],
+[
+"Bucks County",
+647828
+],
+[
+"Delaware County",
+580937
+]
+],
+"small_county": [
+"Cameron County",
+4211
+],
+"cities": [
+[
+"Philadelphia",
+1574281
+],
+[
+"Pittsburgh",
+307632
+],
+[
+"Allentown",
+126044
+],
+[
+"Reading",
+95832
+],
+[
+"Erie",
+91838
+],
+[
+"Bethlehem",
+79644
+],
+[
+"Scranton",
+75514
+],
+[
+"Lancaster",
+58366
+],
+[
+"Harrisburg",
+50522
+],
+[
+"York",
+45342
+]
+],
+"n_places": 1014,
+"key": []
+},
+"RI": {
+"counties": 5,
+"kinds": {
+"county": 5
+},
+"county_names": [
+"Bristol",
+"Kent",
+"Newport",
+"Providence",
+"Washington"
+],
+"top_counties": [
+[
+"Providence County",
+678179
+],
+[
+"Kent County",
+173495
+],
+[
+"Washington County",
+129795
+],
+[
+"Newport County",
+83051
+],
+[
+"Bristol County",
+50001
+]
+],
+"small_county": [
+"Bristol County",
+50001
+],
+"cities": [
+[
+"Providence",
+195310
+],
+[
+"Cranston",
+84647
+],
+[
+"Warwick",
+84187
+],
+[
+"Pawtucket",
+77065
+],
+[
+"East Providence",
+48249
+],
+[
+"Woonsocket",
+44580
+],
+[
+"Newport",
+24251
+],
+[
+"Central Falls",
+23124
+]
+],
+"n_places": 8,
+"key": []
+},
+"SC": {
+"counties": 46,
+"kinds": {
+"county": 46
+},
+"county_names": [
+"Abbeville",
+"Aiken",
+"Allendale",
+"Anderson",
+"Bamberg",
+"Barnwell",
+"Beaufort",
+"Berkeley",
+"Calhoun",
+"Charleston",
+"Cherokee",
+"Chester",
+"Chesterfield",
+"Clarendon",
+"Colleton",
+"Darlington",
+"Dillon",
+"Dorchester",
+"Edgefield",
+"Fairfield",
+"Florence",
+"Georgetown",
+"Greenville",
+"Greenwood",
+"Hampton",
+"Horry",
+"Jasper",
+"Kershaw",
+"Lancaster",
+"Laurens",
+"Lee",
+"Lexington",
+"Marion",
+"Marlboro",
+"McCormick",
+"Newberry",
+"Oconee",
+"Orangeburg",
+"Pickens",
+"Richland",
+"Saluda",
+"Spartanburg",
+"Sumter",
+"Union",
+"Williamsburg",
+"York"
+],
+"top_counties": [
+[
+"Greenville County",
+583125
+],
+[
+"Charleston County",
+436200
+],
+[
+"Richland County",
+434956
+],
+[
+"Horry County",
+427551
+],
+[
+"Spartanburg County",
+380857
+]
+],
+"small_county": [
+"Allendale County",
+7355
+],
+"cities": [
+[
+"Charleston",
+159423
+],
+[
+"Columbia",
+147035
+],
+[
+"North Charleston",
+129245
+],
+[
+"Mount Pleasant",
+95469
+],
+[
+"Rock Hill",
+75911
+],
+[
+"Greenville",
+75310
+],
+[
+"Summerville",
+53177
+],
+[
+"Goose Creek",
+52010
+],
+[
+"Greer",
+50007
+],
+[
+"Sumter",
+43094
+]
+],
+"n_places": 271,
+"key": []
+},
+"SD": {
+"counties": 66,
+"kinds": {
+"county": 66
+},
+"county_names": [
+"Aurora",
+"Beadle",
+"Bennett",
+"Bon Homme",
+"Brookings",
+"Brown",
+"Brule",
+"Buffalo",
+"Butte",
+"Campbell",
+"Charles Mix",
+"Clark",
+"Clay",
+"Codington",
+"Corson",
+"Custer",
+"Davison",
+"Day",
+"Deuel",
+"Dewey",
+"Douglas",
+"Edmunds",
+"Fall River",
+"Faulk",
+"Grant",
+"Gregory",
+"Haakon",
+"Hamlin",
+"Hand",
+"Hanson",
+"Harding",
+"Hughes",
+"Hutchinson",
+"Hyde",
+"Jackson",
+"Jerauld",
+"Jones",
+"Kingsbury",
+"Lake",
+"Lawrence",
+"Lincoln",
+"Lyman",
+"Marshall",
+"McCook",
+"McPherson",
+"Meade",
+"Mellette",
+"Miner",
+"Minnehaha",
+"Moody",
+"Oglala Lakota",
+"Pennington",
+"Perkins",
+"Potter",
+"Roberts",
+"Sanborn",
+"Spink",
+"Stanley",
+"Sully",
+"Todd",
+"Tripp",
+"Turner",
+"Union",
+"Walworth",
+"Yankton",
+"Ziebach"
+],
+"top_counties": [
+[
+"Minnehaha County",
+212691
+],
+[
+"Pennington County",
+116792
+],
+[
+"Lincoln County",
+77145
+],
+[
+"Brookings County",
+37635
+],
+[
+"Brown County",
+37561
+]
+],
+"small_county": [
+"Jones County",
+913
+],
+"cities": [
+[
+"Sioux Falls",
+213748
+],
+[
+"Rapid City",
+80589
+],
+[
+"Aberdeen",
+27961
+],
+[
+"Brookings",
+25355
+],
+[
+"Watertown",
+23736
+],
+[
+"Yankton",
+15816
+],
+[
+"Mitchell",
+15756
+],
+[
+"Huron",
+14607
+],
+[
+"Spearfish",
+14154
+],
+[
+"Box Elder",
+13936
+]
+],
+"n_places": 310,
+"key": []
+},
+"TN": {
+"counties": 95,
+"kinds": {
+"county": 95
+},
+"county_names": [
+"Anderson",
+"Bedford",
+"Benton",
+"Bledsoe",
+"Blount",
+"Bradley",
+"Campbell",
+"Cannon",
+"Carroll",
+"Carter",
+"Cheatham",
+"Chester",
+"Claiborne",
+"Clay",
+"Cocke",
+"Coffee",
+"Crockett",
+"Cumberland",
+"Davidson",
+"DeKalb",
+"Decatur",
+"Dickson",
+"Dyer",
+"Fayette",
+"Fentress",
+"Franklin",
+"Gibson",
+"Giles",
+"Grainger",
+"Greene",
+"Grundy",
+"Hamblen",
+"Hamilton",
+"Hancock",
+"Hardeman",
+"Hardin",
+"Hawkins",
+"Haywood",
+"Henderson",
+"Henry",
+"Hickman",
+"Houston",
+"Humphreys",
+"Jackson",
+"Jefferson",
+"Johnson",
+"Knox",
+"Lake",
+"Lauderdale",
+"Lawrence",
+"Lewis",
+"Lincoln",
+"Loudon",
+"Macon",
+"Madison",
+"Marion",
+"Marshall",
+"Maury",
+"McMinn",
+"McNairy",
+"Meigs",
+"Monroe",
+"Montgomery",
+"Moore",
+"Morgan",
+"Obion",
+"Overton",
+"Perry",
+"Pickett",
+"Polk",
+"Putnam",
+"Rhea",
+"Roane",
+"Robertson",
+"Rutherford",
+"Scott",
+"Sequatchie",
+"Sevier",
+"Shelby",
+"Smith",
+"Stewart",
+"Sullivan",
+"Sumner",
+"Tipton",
+"Trousdale",
+"Unicoi",
+"Union",
+"Van Buren",
+"Warren",
+"Washington",
+"Wayne",
+"Weakley",
+"White",
+"Williamson",
+"Wilson"
+],
+"top_counties": [
+[
+"Shelby County",
+910226
+],
+[
+"Davidson County",
+745904
+],
+[
+"Knox County",
+511453
+],
+[
+"Hamilton County",
+390833
+],
+[
+"Rutherford County",
+386352
+]
+],
+"small_county": [
+"Pickett County",
+5219
+],
+"cities": [
+[
+"Nashville",
+721074
+],
+[
+"Memphis",
+609647
+],
+[
+"Knoxville",
+202021
+],
+[
+"Chattanooga",
+194144
+],
+[
+"Clarksville",
+188829
+],
+[
+"Murfreesboro",
+171178
+],
+[
+"Franklin",
+90226
+],
+[
+"Johnson City",
+74943
+],
+[
+"Jackson",
+69339
+],
+[
+"Hendersonville",
+64266
+]
+],
+"n_places": 345,
+"key": []
+},
+"TX": {
+"counties": 254,
+"kinds": {
+"county": 254
+},
+"county_names": [
+"Anderson",
+"Andrews",
+"Angelina",
+"Aransas",
+"Archer",
+"Armstrong",
+"Atascosa",
+"Austin",
+"Bailey",
+"Bandera",
+"Bastrop",
+"Baylor",
+"Bee",
+"Bell",
+"Bexar",
+"Blanco",
+"Borden",
+"Bosque",
+"Bowie",
+"Brazoria",
+"Brazos",
+"Brewster",
+"Briscoe",
+"Brooks",
+"Brown",
+"Burleson",
+"Burnet",
+"Caldwell",
+"Calhoun",
+"Callahan",
+"Cameron",
+"Camp",
+"Carson",
+"Cass",
+"Castro",
+"Chambers",
+"Cherokee",
+"Childress",
+"Clay",
+"Cochran",
+"Coke",
+"Coleman",
+"Collin",
+"Collingsworth",
+"Colorado",
+"Comal",
+"Comanche",
+"Concho",
+"Cooke",
+"Coryell",
+"Cottle",
+"Crane",
+"Crockett",
+"Crosby",
+"Culberson",
+"Dallam",
+"Dallas",
+"Dawson",
+"DeWitt",
+"Deaf Smith",
+"Delta",
+"Denton",
+"Dickens",
+"Dimmit",
+"Donley",
+"Duval",
+"Eastland",
+"Ector",
+"Edwards",
+"El Paso",
+"Ellis",
+"Erath",
+"Falls",
+"Fannin",
+"Fayette",
+"Fisher",
+"Floyd",
+"Foard",
+"Fort Bend",
+"Franklin",
+"Freestone",
+"Frio",
+"Gaines",
+"Galveston",
+"Garza",
+"Gillespie",
+"Glasscock",
+"Goliad",
+"Gonzales",
+"Gray",
+"Grayson",
+"Gregg",
+"Grimes",
+"Guadalupe",
+"Hale",
+"Hall",
+"Hamilton",
+"Hansford",
+"Hardeman",
+"Hardin",
+"Harris",
+"Harrison",
+"Hartley",
+"Haskell",
+"Hays",
+"Hemphill",
+"Henderson",
+"Hidalgo",
+"Hill",
+"Hockley",
+"Hood",
+"Hopkins",
+"Houston",
+"Howard",
+"Hudspeth",
+"Hunt",
+"Hutchinson",
+"Irion",
+"Jack",
+"Jackson",
+"Jasper",
+"Jeff Davis",
+"Jefferson",
+"Jim Hogg",
+"Jim Wells",
+"Johnson",
+"Jones",
+"Karnes",
+"Kaufman",
+"Kendall",
+"Kenedy",
+"Kent",
+"Kerr",
+"Kimble",
+"King",
+"Kinney",
+"Kleberg",
+"Knox",
+"La Salle",
+"Lamar",
+"Lamb",
+"Lampasas",
+"Lavaca",
+"Lee",
+"Leon",
+"Liberty",
+"Limestone",
+"Lipscomb",
+"Live Oak",
+"Llano",
+"Loving",
+"Lubbock",
+"Lynn",
+"Madison",
+"Marion",
+"Martin",
+"Mason",
+"Matagorda",
+"Maverick",
+"McCulloch",
+"McLennan",
+"McMullen",
+"Medina",
+"Menard",
+"Midland",
+"Milam",
+"Mills",
+"Mitchell",
+"Montague",
+"Montgomery",
+"Moore",
+"Morris",
+"Motley",
+"Nacogdoches",
+"Navarro",
+"Newton",
+"Nolan",
+"Nueces",
+"Ochiltree",
+"Oldham",
+"Orange",
+"Palo Pinto",
+"Panola",
+"Parker",
+"Parmer",
+"Pecos",
+"Polk",
+"Potter",
+"Presidio",
+"Rains",
+"Randall",
+"Reagan",
+"Real",
+"Red River",
+"Reeves",
+"Refugio",
+"Roberts",
+"Robertson",
+"Rockwall",
+"Runnels",
+"Rusk",
+"Sabine",
+"San Augustine",
+"San Jacinto",
+"San Patricio",
+"San Saba",
+"Schleicher",
+"Scurry",
+"Shackelford",
+"Shelby",
+"Sherman",
+"Smith",
+"Somervell",
+"Starr",
+"Stephens",
+"Sterling",
+"Stonewall",
+"Sutton",
+"Swisher",
+"Tarrant",
+"Taylor",
+"Terrell",
+"Terry",
+"Throckmorton",
+"Titus",
+"Tom Green",
+"Travis",
+"Trinity",
+"Tyler",
+"Upshur",
+"Upton",
+"Uvalde",
+"Val Verde",
+"Van Zandt",
+"Victoria",
+"Walker",
+"Waller",
+"Ward",
+"Washington",
+"Webb",
+"Wharton",
+"Wheeler",
+"Wichita",
+"Wilbarger",
+"Willacy",
+"Williamson",
+"Wilson",
+"Winkler",
+"Wise",
+"Wood",
+"Yoakum",
+"Young",
+"Zapata",
+"Zavala"
+],
+"top_counties": [
+[
+"Harris County",
+5045026
+],
+[
+"Dallas County",
+2661397
+],
+[
+"Tarrant County",
+2248466
+],
+[
+"Bexar County",
+2160088
+],
+[
+"Travis County",
+1389670
+]
+],
+"small_county": [
+"Loving County",
+52
+],
+"cities": [
+[
+"Houston",
+2397315
+],
+[
+"San Antonio",
+1548422
+],
+[
+"Dallas",
+1329491
+],
+[
+"Fort Worth",
+1028117
+],
+[
+"Austin",
+1002632
+],
+[
+"El Paso",
+683012
+],
+[
+"Arlington",
+402134
+],
+[
+"Corpus Christi",
+317247
+],
+[
+"Plano",
+293028
+],
+[
+"Lubbock",
+273071
+]
+],
+"n_places": 1224,
+"key": [
+"1 Aransas",
+"2 Chambers",
+"3 Collingsworth",
+"4 Franklin",
+"5 Galveston",
+"6 Morris",
+"7 Rockwall",
+"8 San Augustine",
+"9 Somervell",
+"10 Throckmorton",
+"11 Waller"
+]
+},
+"UT": {
+"counties": 29,
+"kinds": {
+"county": 29
+},
+"county_names": [
+"Beaver",
+"Box Elder",
+"Cache",
+"Carbon",
+"Daggett",
+"Davis",
+"Duchesne",
+"Emery",
+"Garfield",
+"Grand",
+"Iron",
+"Juab",
+"Kane",
+"Millard",
+"Morgan",
+"Piute",
+"Rich",
+"Salt Lake",
+"San Juan",
+"Sanpete",
+"Sevier",
+"Summit",
+"Tooele",
+"Uintah",
+"Utah",
+"Wasatch",
+"Washington",
+"Wayne",
+"Weber"
+],
+"top_counties": [
+[
+"Salt Lake County",
+1220916
+],
+[
+"Utah County",
+759859
+],
+[
+"Davis County",
+381227
+],
+[
+"Weber County",
+278174
+],
+[
+"Washington County",
+213670
+]
+],
+"small_county": [
+"Daggett County",
+934
+],
+"cities": [
+[
+"Salt Lake City",
+218428
+],
+[
+"West Valley City",
+137491
+],
+[
+"West Jordan",
+116812
+],
+[
+"Provo",
+114527
+],
+[
+"St. George",
+108713
+],
+[
+"Lehi",
+95313
+],
+[
+"Orem",
+95214
+],
+[
+"Sandy",
+92386
+],
+[
+"Ogden",
+89510
+],
+[
+"South Jordan",
+87614
+]
+],
+"n_places": 255,
+"key": []
+},
+"VT": {
+"counties": 14,
+"kinds": {
+"county": 14
+},
+"county_names": [
+"Addison",
+"Bennington",
+"Caledonia",
+"Chittenden",
+"Essex",
+"Franklin",
+"Grand Isle",
+"Lamoille",
+"Orange",
+"Orleans",
+"Rutland",
+"Washington",
+"Windham",
+"Windsor"
+],
+"top_counties": [
+[
+"Chittenden County",
+169115
+],
+[
+"Rutland County",
+59653
+],
+[
+"Washington County",
+59652
+],
+[
+"Windsor County",
+57312
+],
+[
+"Franklin County",
+51177
+]
+],
+"small_county": [
+"Essex County",
+6051
+],
+"cities": [
+[
+"Burlington",
+44019
+],
+[
+"South Burlington",
+21394
+],
+[
+"Rutland",
+15363
+],
+[
+"Essex Junction",
+10921
+],
+[
+"Winooski",
+8239
+],
+[
+"Barre",
+8214
+],
+[
+"Montpelier",
+7823
+],
+[
+"St. Albans",
+6939
+],
+[
+"Newport",
+4274
+],
+[
+"Bellows Falls",
+2706
+]
+],
+"n_places": 39,
+"key": []
+},
+"VA": {
+"counties": 133,
+"kinds": {
+"city": 38,
+"county": 95
+},
+"county_names": [
+"Accomack",
+"Albemarle",
+"Alexandria city",
+"Alleghany",
+"Amelia",
+"Amherst",
+"Appomattox",
+"Arlington",
+"Augusta",
+"Bath",
+"Bedford",
+"Bland",
+"Botetourt",
+"Bristol city",
+"Brunswick",
+"Buchanan",
+"Buckingham",
+"Buena Vista city",
+"Campbell",
+"Caroline",
+"Carroll",
+"Charles City",
+"Charlotte",
+"Charlottesville city",
+"Chesapeake city",
+"Chesterfield",
+"Clarke",
+"Colonial Heights city",
+"Covington city",
+"Craig",
+"Culpeper",
+"Cumberland",
+"Danville city",
+"Dickenson",
+"Dinwiddie",
+"Emporia city",
+"Essex",
+"Fairfax",
+"Fairfax city",
+"Falls Church city",
+"Fauquier",
+"Floyd",
+"Fluvanna",
+"Franklin",
+"Franklin city",
+"Frederick",
+"Fredericksburg city",
+"Galax city",
+"Giles",
+"Gloucester",
+"Goochland",
+"Grayson",
+"Greene",
+"Greensville",
+"Halifax",
+"Hampton city",
+"Hanover",
+"Harrisonburg city",
+"Henrico",
+"Henry",
+"Highland",
+"Hopewell city",
+"Isle of Wight",
+"James City",
+"King George",
+"King William",
+"King and Queen",
+"Lancaster",
+"Lee",
+"Lexington city",
+"Loudoun",
+"Louisa",
+"Lunenburg",
+"Lynchburg city",
+"Madison",
+"Manassas Park city",
+"Manassas city",
+"Martinsville city",
+"Mathews",
+"Mecklenburg",
+"Middlesex",
+"Montgomery",
+"Nelson",
+"New Kent",
+"Newport News city",
+"Norfolk city",
+"Northampton",
+"Northumberland",
+"Norton city",
+"Nottoway",
+"Orange",
+"Page",
+"Patrick",
+"Petersburg city",
+"Pittsylvania",
+"Poquoson city",
+"Portsmouth city",
+"Powhatan",
+"Prince Edward",
+"Prince George",
+"Prince William",
+"Pulaski",
+"Radford city",
+"Rappahannock",
+"Richmond",
+"Richmond city",
+"Roanoke",
+"Roanoke city",
+"Rockbridge",
+"Rockingham",
+"Russell",
+"Salem city",
+"Scott",
+"Shenandoah",
+"Smyth",
+"Southampton",
+"Spotsylvania",
+"Stafford",
+"Staunton city",
+"Suffolk city",
+"Surry",
+"Sussex",
+"Tazewell",
+"Virginia Beach city",
+"Warren",
+"Washington",
+"Waynesboro city",
+"Westmoreland",
+"Williamsburg city",
+"Winchester city",
+"Wise",
+"Wythe",
+"York"
+],
+"top_counties": [
+[
+"Fairfax County",
+1167873
+],
+[
+"Prince William County",
+502966
+],
+[
+"Virginia Beach city",
+453737
+],
+[
+"Loudoun County",
+449749
+],
+[
+"Chesterfield County",
+397148
+]
+],
+"small_county": [
+"Highland County",
+2318
+],
+"cities": [
+[
+"Virginia Beach",
+453737
+],
+[
+"Chesapeake",
+255332
+],
+[
+"Richmond",
+237257
+],
+[
+"Norfolk",
+231013
+],
+[
+"Newport News",
+183230
+],
+[
+"Alexandria",
+160662
+],
+[
+"Hampton",
+137315
+],
+[
+"Suffolk",
+104699
+],
+[
+"Roanoke",
+99111
+],
+[
+"Portsmouth",
+96777
+]
+],
+"n_places": 227,
+"key": [
+"1 Alexandria",
+"2 Arlington",
+"3 Bristol",
+"4 Buena Vista",
+"5 Charlottesville",
+"6 Colonial Heights",
+"7 Covington",
+"8 Danville",
+"9 Emporia",
+"10 Fairfax",
+"11 Falls Church",
+"12 Franklin",
+"13 Fredericksburg",
+"14 Galax",
+"15 Harrisonburg",
+"16 Hopewell",
+"17 Lexington",
+"18 Lynchburg",
+"19 Manassas",
+"20 Manassas Park",
+"21 Martinsville",
+"22 Newport News",
+"23 Norfolk",
+"24 Norton",
+"25 Petersburg",
+"26 Poquoson",
+"27 Portsmouth",
+"28 Radford",
+"29 Richmond",
+"30 Roanoke",
+"31 Salem",
+"32 Staunton",
+"33 Waynesboro",
+"34 Williamsburg",
+"35 Winchester"
+]
+},
+"WA": {
+"counties": 39,
+"kinds": {
+"county": 39
+},
+"county_names": [
+"Adams",
+"Asotin",
+"Benton",
+"Chelan",
+"Clallam",
+"Clark",
+"Columbia",
+"Cowlitz",
+"Douglas",
+"Ferry",
+"Franklin",
+"Garfield",
+"Grant",
+"Grays Harbor",
+"Island",
+"Jefferson",
+"King",
+"Kitsap",
+"Kittitas",
+"Klickitat",
+"Lewis",
+"Lincoln",
+"Mason",
+"Okanogan",
+"Pacific",
+"Pend Oreille",
+"Pierce",
+"San Juan",
+"Skagit",
+"Skamania",
+"Snohomish",
+"Spokane",
+"Stevens",
+"Thurston",
+"Wahkiakum",
+"Walla Walla",
+"Whatcom",
+"Whitman",
+"Yakima"
+],
+"top_counties": [
+[
+"King County",
+2344939
+],
+[
+"Pierce County",
+946288
+],
+[
+"Snohomish County",
+870656
+],
+[
+"Spokane County",
+558344
+],
+[
+"Clark County",
+532119
+]
+],
+"small_county": [
+"Garfield County",
+2416
+],
+"cities": [
+[
+"Seattle",
+784777
+],
+[
+"Spokane",
+230783
+],
+[
+"Tacoma",
+229816
+],
+[
+"Vancouver",
+199698
+],
+[
+"Bellevue",
+154193
+],
+[
+"Kent",
+134871
+],
+[
+"Everett",
+113567
+],
+[
+"Spokane Valley",
+108405
+],
+[
+"Renton",
+104975
+],
+[
+"Federal Way",
+99729
+]
+],
+"n_places": 281,
+"key": [
+"1 Island"
+]
+},
+"WV": {
+"counties": 55,
+"kinds": {
+"county": 55
+},
+"county_names": [
+"Barbour",
+"Berkeley",
+"Boone",
+"Braxton",
+"Brooke",
+"Cabell",
+"Calhoun",
+"Clay",
+"Doddridge",
+"Fayette",
+"Gilmer",
+"Grant",
+"Greenbrier",
+"Hampshire",
+"Hancock",
+"Hardy",
+"Harrison",
+"Jackson",
+"Jefferson",
+"Kanawha",
+"Lewis",
+"Lincoln",
+"Logan",
+"Marion",
+"Marshall",
+"Mason",
+"McDowell",
+"Mercer",
+"Mineral",
+"Mingo",
+"Monongalia",
+"Monroe",
+"Morgan",
+"Nicholas",
+"Ohio",
+"Pendleton",
+"Pleasants",
+"Pocahontas",
+"Preston",
+"Putnam",
+"Raleigh",
+"Randolph",
+"Ritchie",
+"Roane",
+"Summers",
+"Taylor",
+"Tucker",
+"Tyler",
+"Upshur",
+"Wayne",
+"Webster",
+"Wetzel",
+"Wirt",
+"Wood",
+"Wyoming"
+],
+"top_counties": [
+[
+"Kanawha County",
+172381
+],
+[
+"Berkeley County",
+139522
+],
+[
+"Monongalia County",
+107991
+],
+[
+"Cabell County",
+91183
+],
+[
+"Wood County",
+82385
+]
+],
+"small_county": [
+"Wirt County",
+4879
+],
+"cities": [
+[
+"Charleston",
+46117
+],
+[
+"Huntington",
+44815
+],
+[
+"Morgantown",
+30293
+],
+[
+"Parkersburg",
+28593
+],
+[
+"Wheeling",
+25680
+],
+[
+"Martinsburg",
+19211
+],
+[
+"Weirton",
+18133
+],
+[
+"Fairmont",
+18035
+],
+[
+"Beckley",
+16373
+],
+[
+"Clarksburg",
+15562
+]
+],
+"n_places": 230,
+"key": []
+},
+"WI": {
+"counties": 72,
+"kinds": {
+"county": 72
+},
+"county_names": [
+"Adams",
+"Ashland",
+"Barron",
+"Bayfield",
+"Brown",
+"Buffalo",
+"Burnett",
+"Calumet",
+"Chippewa",
+"Clark",
+"Columbia",
+"Crawford",
+"Dane",
+"Dodge",
+"Door",
+"Douglas",
+"Dunn",
+"Eau Claire",
+"Florence",
+"Fond du Lac",
+"Forest",
+"Grant",
+"Green",
+"Green Lake",
+"Iowa",
+"Iron",
+"Jackson",
+"Jefferson",
+"Juneau",
+"Kenosha",
+"Kewaunee",
+"La Crosse",
+"Lafayette",
+"Langlade",
+"Lincoln",
+"Manitowoc",
+"Marathon",
+"Marinette",
+"Marquette",
+"Menominee",
+"Milwaukee",
+"Monroe",
+"Oconto",
+"Oneida",
+"Outagamie",
+"Ozaukee",
+"Pepin",
+"Pierce",
+"Polk",
+"Portage",
+"Price",
+"Racine",
+"Richland",
+"Rock",
+"Rusk",
+"Sauk",
+"Sawyer",
+"Shawano",
+"Sheboygan",
+"St. Croix",
+"Taylor",
+"Trempealeau",
+"Vernon",
+"Vilas",
+"Walworth",
+"Washburn",
+"Washington",
+"Waukesha",
+"Waupaca",
+"Waushara",
+"Winnebago",
+"Wood"
+],
+"top_counties": [
+[
+"Milwaukee County",
+924216
+],
+[
+"Dane County",
+590375
+],
+[
+"Waukesha County",
+417210
+],
+[
+"Brown County",
+275803
+],
+[
+"Racine County",
+198919
+]
+],
+"small_county": [
+"Menominee County",
+4199
+],
+"cities": [
+[
+"Milwaukee",
+562407
+],
+[
+"Madison",
+286233
+],
+[
+"Green Bay",
+106675
+],
+[
+"Kenosha",
+99239
+],
+[
+"Racine",
+77908
+],
+[
+"Appleton",
+75452
+],
+[
+"Eau Claire",
+72465
+],
+[
+"Waukesha",
+70872
+],
+[
+"Oshkosh",
+67460
+],
+[
+"Janesville",
+66929
+]
+],
+"n_places": 608,
+"key": []
+},
+"WY": {
+"counties": 23,
+"kinds": {
+"county": 23
+},
+"county_names": [
+"Albany",
+"Big Horn",
+"Campbell",
+"Carbon",
+"Converse",
+"Crook",
+"Fremont",
+"Goshen",
+"Hot Springs",
+"Johnson",
+"Laramie",
+"Lincoln",
+"Natrona",
+"Niobrara",
+"Park",
+"Platte",
+"Sheridan",
+"Sublette",
+"Sweetwater",
+"Teton",
+"Uinta",
+"Washakie",
+"Weston"
+],
+"top_counties": [
+[
+"Laramie County",
+102938
+],
+[
+"Natrona County",
+80526
+],
+[
+"Campbell County",
+48145
+],
+[
+"Sweetwater County",
+41267
+],
+[
+"Fremont County",
+39464
+]
+],
+"small_county": [
+"Niobrara County",
+2341
+],
+"cities": [
+[
+"Cheyenne",
+66507
+],
+[
+"Casper",
+58771
+],
+[
+"Gillette",
+34024
+],
+[
+"Laramie",
+32284
+],
+[
+"Rock Springs",
+22936
+],
+[
+"Sheridan",
+20015
+],
+[
+"Evanston",
+11705
+],
+[
+"Green River",
+11450
+],
+[
+"Riverton",
+10910
+],
+[
+"Jackson",
+10720
+]
+],
+"n_places": 99,
+"key": []
+}
+}

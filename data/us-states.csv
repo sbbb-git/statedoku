@@ -1,0 +1,51 @@
+state,abbreviation,capital,region,division,admitted,fips,population_2026,name_es,name_fr
+Alabama,AL,Montgomery,South,East South Central,1819,01,5214862,Alabama,Alabama
+Alaska,AK,Juneau,West,Pacific,1959,02,734384,Alaska,Alaska
+Arizona,AZ,Phoenix,West,Mountain,1912,04,7641705,Arizona,Arizona
+Arkansas,AR,Little Rock,South,West South Central,1836,05,3124088,Arkansas,Arkansas
+California,CA,Sacramento,West,Pacific,1850,06,39190157,California,Californie
+Colorado,CO,Denver,West,Mountain,1876,08,6015054,Colorado,Colorado
+Connecticut,CT,Hartford,Northeast,New England,1788,09,3686500,Connecticut,Connecticut
+Delaware,DE,Dover,South,South Atlantic,1787,10,1069295,Delaware,Delaware
+Florida,FL,Tallahassee,South,South Atlantic,1845,12,23663798,Florida,Floride
+Georgia,GA,Atlanta,South,South Atlantic,1788,13,11355196,Georgia,Géorgie
+Hawaii,HI,Honolulu,West,Pacific,1959,15,1429505,Hawái,Hawaï
+Idaho,ID,Boise,West,Mountain,1890,16,2057203,Idaho,Idaho
+Illinois,IL,Springfield,Midwest,East North Central,1818,17,12662091,Illinois,Illinois
+Indiana,IN,Indianapolis,Midwest,East North Central,1816,18,6992737,Indiana,Indiana
+Iowa,IA,Des Moines,Midwest,West North Central,1846,19,3242990,Iowa,Iowa
+Kansas,KS,Topeka,Midwest,West North Central,1861,20,2979590,Kansas,Kansas
+Kentucky,KY,Frankfort,South,East South Central,1792,21,4614998,Kentucky,Kentucky
+Louisiana,LA,Baton Rouge,South,West South Central,1812,22,4606282,Luisiana,Louisiane
+Maine,ME,Augusta,Northeast,New England,1820,23,1414313,Maine,Maine
+Maryland,MD,Annapolis,South,South Atlantic,1788,24,6259376,Maryland,Maryland
+Massachusetts,MA,Boston,Northeast,New England,1788,25,7140516,Massachusetts,Massachusetts
+Michigan,MI,Lansing,Midwest,East North Central,1837,26,10126665,Michigan,Michigan
+Minnesota,MN,Saint Paul,Midwest,West North Central,1858,27,5844822,Minnesota,Minnesota
+Mississippi,MS,Jackson,South,East South Central,1817,28,2948251,Misisipi,Mississippi
+Missouri,MO,Jefferson City,Midwest,West North Central,1821,29,6278680,Misuri,Missouri
+Montana,MT,Helena,West,Mountain,1889,30,1149584,Montana,Montana
+Nebraska,NE,Lincoln,Midwest,West North Central,1867,31,2018881,Nebraska,Nebraska
+Nevada,NV,Carson City,West,Mountain,1864,32,3291983,Nevada,Nevada
+New Hampshire,NH,Concord,Northeast,New England,1788,33,1419137,Nuevo Hampshire,Nouveau-Hampshire
+New Jersey,NJ,Trenton,Northeast,Middle Atlantic,1787,34,9543179,Nueva Jersey,New Jersey
+New Mexico,NM,Santa Fe,West,Mountain,1912,35,2113038,Nuevo México,Nouveau-Mexique
+New York,NY,Albany,Northeast,Middle Atlantic,1788,36,19900119,Nueva York,New York
+North Carolina,NC,Raleigh,South,South Atlantic,1789,37,11290301,Carolina del Norte,Caroline du Nord
+North Dakota,ND,Bismarck,Midwest,West North Central,1889,38,801444,Dakota del Norte,Dakota du Nord
+Ohio,OH,Columbus,Midwest,East North Central,1803,39,11901242,Ohio,Ohio
+Oklahoma,OK,Oklahoma City,South,West South Central,1907,40,4133747,Oklahoma,Oklahoma
+Oregon,OR,Salem,West,Pacific,1859,41,4266309,Oregón,Oregon
+Pennsylvania,PA,Harrisburg,Northeast,Middle Atlantic,1787,42,13048688,Pensilvania,Pennsylvanie
+Rhode Island,RI,Providence,Northeast,New England,1790,44,1116098,Rhode Island,Rhode Island
+South Carolina,SC,Columbia,South,South Atlantic,1788,45,5636904,Carolina del Sur,Caroline du Sud
+South Dakota,SD,Pierre,Midwest,West North Central,1889,46,941493,Dakota del Sur,Dakota du Sud
+Tennessee,TN,Nashville,South,East South Central,1796,47,7357735,Tennessee,Tennessee
+Texas,TX,Austin,South,West South Central,1845,48,31931417,Texas,Texas
+Utah,UT,Salt Lake City,West,Mountain,1896,49,3565806,Utah,Utah
+Vermont,VT,Montpelier,Northeast,New England,1791,50,641312,Vermont,Vermont
+Virginia,VA,Richmond,South,South Atlantic,1788,51,8889959,Virginia,Virginie
+Washington,WA,Olympia,West,Pacific,1889,53,8023225,Washington,Washington
+West Virginia,WV,Charleston,South,South Atlantic,1863,54,1762869,Virginia Occidental,Virginie-Occidentale
+Wisconsin,WI,Madison,Midwest,East North Central,1848,55,5977333,Wisconsin,Wisconsin
+Wyoming,WY,Cheyenne,West,Mountain,1890,56,589138,Wyoming,Wyoming
