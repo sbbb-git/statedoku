@@ -66,6 +66,8 @@ CITE = re.compile(r'<a href="[^"]*" rel="noopener" data-cite>(.*?)</a>', re.S)
 # navigation, like the footer, so they re-date no page. Removed before COMMENT,
 # which would otherwise strip the markers and leave the line in.
 PRACTICE = re.compile(r'\s*<!-- practice-games -->.*?<!-- /practice-games -->', re.S)
+# The "In the news" line of scripts/news/link-news.py, same treatment.
+NEWS_LINKS = re.compile(r'\s*<!-- news-links -->.*?<!-- /news-links -->', re.S)
 DECOR = re.compile('[\u2190\u2192\U0001F300-\U0001FAFF\u2600-\u26FF\u2700-\u27BF\uFE0F]')
 
 
@@ -83,6 +85,7 @@ def reader_text(html):
     html = H1_BADGE_OLD.sub(r'\1', html)
     html = H1_BADGE_NEW.sub('<h1>', html)
     html = PRACTICE.sub('', html)
+    html = NEWS_LINKS.sub('', html)
     html = COMMENT.sub('', html)
     html = GA_BLOCK.sub('', html)
     html = THEME.sub('', html)

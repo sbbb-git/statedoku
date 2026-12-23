@@ -162,6 +162,7 @@ RULES = [
 ]
 
 EN_REFERENCE = [
+    '/learn/us-governors-list/', '/learn/us-senators-by-state/', '/learn/minimum-wage-by-state/', '/learn/permanent-daylight-saving-time/', '/learn/chiricahua-national-park/', '/learn/colorado-river-cuts-2027/', '/learn/illinois-indiana-border/', '/learn/redistricting-by-state-2026/', '/learn/2026-heat-records-by-state/', '/learn/51st-state/',
     '/learn/states-and-capitals/', '/learn/us-map/', '/learn/list-of-us-states/', '/learn/state-capitals/', '/learn/state-abbreviations/',
     '/learn/states-by-population/', '/learn/states-losing-population/', '/learn/2030-census-house-seats-projection/',
     '/learn/13-colonies/', '/learn/electoral-college/', '/learn/states-confederate/',

@@ -1,0 +1,604 @@
+{
+ "senators": {
+  "Alabama": [
+   [
+    "Barry Moore",
+    "R",
+    2032
+   ],
+   [
+    "Katie Britt",
+    "R",
+    2028
+   ]
+  ],
+  "Alaska": [
+   [
+    "Mary Peltola",
+    "D",
+    2032
+   ],
+   [
+    "Lisa Murkowski",
+    "R",
+    2028
+   ]
+  ],
+  "Arizona": [
+   [
+    "Ruben Gallego",
+    "D",
+    2030
+   ],
+   [
+    "Mark Kelly",
+    "D",
+    2028
+   ]
+  ],
+  "Arkansas": [
+   [
+    "Tom Cotton",
+    "R",
+    2032
+   ],
+   [
+    "John Boozman",
+    "R",
+    2028
+   ]
+  ],
+  "California": [
+   [
+    "Adam Schiff",
+    "D",
+    2030
+   ],
+   [
+    "Alex Padilla",
+    "D",
+    2028
+   ]
+  ],
+  "Colorado": [
+   [
+    "John Hickenlooper",
+    "D",
+    2032
+   ],
+   [
+    "Michael Bennet",
+    "D",
+    2028
+   ]
+  ],
+  "Connecticut": [
+   [
+    "Chris Murphy",
+    "D",
+    2030
+   ],
+   [
+    "Richard Blumenthal",
+    "D",
+    2028
+   ]
+  ],
+  "Delaware": [
+   [
+    "Lisa Blunt Rochester",
+    "D",
+    2030
+   ],
+   [
+    "Chris Coons",
+    "D",
+    2032
+   ]
+  ],
+  "Florida": [
+   [
+    "Rick Scott",
+    "R",
+    2030
+   ],
+   [
+    "Ashley Moody",
+    "R",
+    2028
+   ]
+  ],
+  "Georgia": [
+   [
+    "Jon Ossoff",
+    "D",
+    2032
+   ],
+   [
+    "Raphael Warnock",
+    "D",
+    2028
+   ]
+  ],
+  "Hawaii": [
+   [
+    "Mazie Hirono",
+    "D",
+    2030
+   ],
+   [
+    "Brian Schatz",
+    "D",
+    2028
+   ]
+  ],
+  "Idaho": [
+   [
+    "Jim Risch",
+    "R",
+    2032
+   ],
+   [
+    "Mike Crapo",
+    "R",
+    2028
+   ]
+  ],
+  "Illinois": [
+   [
+    "Juliana Stratton",
+    "D",
+    2032
+   ],
+   [
+    "Tammy Duckworth",
+    "D",
+    2028
+   ]
+  ],
+  "Indiana": [
+   [
+    "Jim Banks",
+    "R",
+    2030
+   ],
+   [
+    "Todd Young",
+    "R",
+    2028
+   ]
+  ],
+  "Iowa": [
+   [
+    "Josh Turek",
+    "D",
+    2032
+   ],
+   [
+    "Chuck Grassley",
+    "R",
+    2028
+   ]
+  ],
+  "Kansas": [
+   [
+    "Adam Hamilton",
+    "D",
+    2032
+   ],
+   [
+    "Jerry Moran",
+    "R",
+    2028
+   ]
+  ],
+  "Kentucky": [
+   [
+    "Andy Barr",
+    "R",
+    2032
+   ],
+   [
+    "Rand Paul",
+    "R",
+    2028
+   ]
+  ],
+  "Louisiana": [
+   [
+    "Julia Letlow",
+    "R",
+    2032
+   ],
+   [
+    "John Kennedy",
+    "R",
+    2028
+   ]
+  ],
+  "Maine": [
+   [
+    "Angus King",
+    "I",
+    2030
+   ],
+   [
+    "Troy Jackson",
+    "D",
+    2032
+   ]
+  ],
+  "Maryland": [
+   [
+    "Angela Alsobrooks",
+    "D",
+    2030
+   ],
+   [
+    "Chris Van Hollen",
+    "D",
+    2028
+   ]
+  ],
+  "Massachusetts": [
+   [
+    "Elizabeth Warren",
+    "D",
+    2030
+   ],
+   [
+    "Ed Markey",
+    "D",
+    2032
+   ]
+  ],
+  "Michigan": [
+   [
+    "Elissa Slotkin",
+    "D",
+    2030
+   ],
+   [
+    "Abdul El-Sayed",
+    "D",
+    2032
+   ]
+  ],
+  "Minnesota": [
+   [
+    "Amy Klobuchar",
+    "D",
+    2030
+   ],
+   [
+    "Peggy Flanagan",
+    "D",
+    2032
+   ]
+  ],
+  "Mississippi": [
+   [
+    "Roger Wicker",
+    "R",
+    2030
+   ],
+   [
+    "Scott Colom",
+    "D",
+    2032
+   ]
+  ],
+  "Missouri": [
+   [
+    "Josh Hawley",
+    "R",
+    2030
+   ],
+   [
+    "Eric Schmitt",
+    "R",
+    2028
+   ]
+  ],
+  "Montana": [
+   [
+    "Tim Sheehy",
+    "R",
+    2030
+   ],
+   [
+    "Kurt Alme",
+    "R",
+    2032
+   ]
+  ],
+  "Nebraska": [
+   [
+    "Deb Fischer",
+    "R",
+    2030
+   ],
+   [
+    "Pete Ricketts",
+    "R",
+    2032
+   ]
+  ],
+  "Nevada": [
+   [
+    "Jacky Rosen",
+    "D",
+    2030
+   ],
+   [
+    "Catherine Cortez Masto",
+    "D",
+    2028
+   ]
+  ],
+  "New Hampshire": [
+   [
+    "Chris Pappas",
+    "D",
+    2032
+   ],
+   [
+    "Maggie Hassan",
+    "D",
+    2028
+   ]
+  ],
+  "New Jersey": [
+   [
+    "Andy Kim",
+    "D",
+    2030
+   ],
+   [
+    "Cory Booker",
+    "D",
+    2032
+   ]
+  ],
+  "New Mexico": [
+   [
+    "Martin Heinrich",
+    "D",
+    2030
+   ],
+   [
+    "Ben Ray Luján",
+    "D",
+    2032
+   ]
+  ],
+  "New York": [
+   [
+    "Kirsten Gillibrand",
+    "D",
+    2030
+   ],
+   [
+    "Chuck Schumer",
+    "D",
+    2028
+   ]
+  ],
+  "North Carolina": [
+   [
+    "Roy Cooper",
+    "D",
+    2032
+   ],
+   [
+    "Ted Budd",
+    "R",
+    2028
+   ]
+  ],
+  "North Dakota": [
+   [
+    "Kevin Cramer",
+    "R",
+    2030
+   ],
+   [
+    "John Hoeven",
+    "R",
+    2028
+   ]
+  ],
+  "Ohio": [
+   [
+    "Bernie Moreno",
+    "R",
+    2030
+   ],
+   [
+    "Sherrod Brown",
+    "D",
+    2028
+   ]
+  ],
+  "Oklahoma": [
+   [
+    "Kevin Hern",
+    "R",
+    2032
+   ],
+   [
+    "James Lankford",
+    "R",
+    2028
+   ]
+  ],
+  "Oregon": [
+   [
+    "Jeff Merkley",
+    "D",
+    2032
+   ],
+   [
+    "Ron Wyden",
+    "D",
+    2028
+   ]
+  ],
+  "Pennsylvania": [
+   [
+    "Dave McCormick",
+    "R",
+    2030
+   ],
+   [
+    "John Fetterman",
+    "D",
+    2028
+   ]
+  ],
+  "Rhode Island": [
+   [
+    "Sheldon Whitehouse",
+    "D",
+    2030
+   ],
+   [
+    "Jack Reed",
+    "D",
+    2032
+   ]
+  ],
+  "South Carolina": [
+   [
+    "Annie Andrews",
+    "D",
+    2032
+   ],
+   [
+    "Tim Scott",
+    "R",
+    2028
+   ]
+  ],
+  "South Dakota": [
+   [
+    "Mike Rounds",
+    "R",
+    2032
+   ],
+   [
+    "John Thune",
+    "R",
+    2028
+   ]
+  ],
+  "Tennessee": [
+   [
+    "Marsha Blackburn",
+    "R",
+    2030
+   ],
+   [
+    "Bill Hagerty",
+    "R",
+    2032
+   ]
+  ],
+  "Texas": [
+   [
+    "Ted Cruz",
+    "R",
+    2030
+   ],
+   [
+    "James Talarico",
+    "D",
+    2032
+   ]
+  ],
+  "Utah": [
+   [
+    "John Curtis",
+    "R",
+    2030
+   ],
+   [
+    "Mike Lee",
+    "R",
+    2028
+   ]
+  ],
+  "Vermont": [
+   [
+    "Bernie Sanders",
+    "I",
+    2030
+   ],
+   [
+    "Peter Welch",
+    "D",
+    2028
+   ]
+  ],
+  "Virginia": [
+   [
+    "Tim Kaine",
+    "D",
+    2030
+   ],
+   [
+    "Mark Warner",
+    "D",
+    2032
+   ]
+  ],
+  "Washington": [
+   [
+    "Maria Cantwell",
+    "D",
+    2030
+   ],
+   [
+    "Patty Murray",
+    "D",
+    2028
+   ]
+  ],
+  "West Virginia": [
+   [
+    "Jim Justice",
+    "R",
+    2030
+   ],
+   [
+    "Shelley Moore Capito",
+    "R",
+    2032
+   ]
+  ],
+  "Wisconsin": [
+   [
+    "Tammy Baldwin",
+    "D",
+    2030
+   ],
+   [
+    "Ron Johnson",
+    "R",
+    2028
+   ]
+  ],
+  "Wyoming": [
+   [
+    "John Barrasso",
+    "R",
+    2030
+   ],
+   [
+    "Harriet Hageman",
+    "R",
+    2032
+   ]
+  ]
+ }
+}

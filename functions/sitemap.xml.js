@@ -325,6 +325,10 @@ export async function onRequestGet({ request }) {
   for (const s of ['learn/us-map', 'fr/learn/carte-des-etats-unis', 'es/learn/mapa-de-estados-unidos', 'learn/list-of-us-states', 'learn/states-losing-population', 'learn/2030-census-house-seats-projection', 'fr/learn/etats-par-population'])
     extras.push([`${BASE}/${s}/`, { priority: 0.9, changefreq: 'weekly' }]);
 
+  // News articles (December 23, 2026), scripts/news/build-news.py
+  for (const s of ['us-governors-list', 'us-senators-by-state', 'minimum-wage-by-state', 'permanent-daylight-saving-time', 'chiricahua-national-park', 'colorado-river-cuts-2027', 'illinois-indiana-border', 'redistricting-by-state-2026', '2026-heat-records-by-state', '51st-state'])
+    extras.push([`${BASE}/learn/${s}/`, { priority: 0.9, changefreq: 'weekly' }]);
+
   // Shabbat push articles + game guides (June 26)
   const SHABBAT_EN = ['states-by-gdp-ranking','longest-rivers-in-each-state','mississippi-river-states','colorado-river-states','us-flag','highest-mountain-in-each-state','safest-states-to-live','states-with-most-immigrants','states-most-natural-disasters','states-by-college-attainment','states-by-cost-of-living'];
   const SHABBAT_ES = ['estados-por-pib','rios-mas-importantes-por-estado','estados-del-misisipi','bandera-de-estados-unidos','montana-mas-alta-por-estado','estados-mas-seguros','estados-con-mas-inmigrantes','estados-mas-baratos-vivir','estados-con-mas-desastres-naturales','estados-mas-educados'];
