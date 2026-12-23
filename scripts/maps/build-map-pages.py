@@ -67,8 +67,8 @@ def imgs(l):
             for k in ('states', 'capitals', 'abbreviations', 'blank')]
 W = '    <textarea readonly rows="4" style="width:100%;font:.8rem/1.5 monospace;padding:10px;border:1px solid var(--border);border-radius:8px;" onclick="this.select()" aria-label="{}">{}</textarea>'
 
-en = f'''    <p><strong>The United States has 50 states.</strong> Forty-eight of them share one landmass between Canada and Mexico. Alaska lies northwest of Canada and Hawaii is a chain of islands in the Pacific Ocean, so maps show both in a corner.</p>
-{block('states', 'en', True)}    <p>Tap the map to open it full size. Alaska is drawn at about a third of its true scale: it is more than twice as big as Texas.</p>
+en = f'''    <p><strong>The United States has 50 states.</strong> Forty-eight of them share one landmass between Canada and Mexico. Alaska is at the northwest end of the continent, on the other side of Canada, and Hawaii is a chain of islands in the Pacific Ocean, so maps show both in a corner.</p>
+{block('states', 'en', True)}    <p>Tap the map to open it full size. Alaska is drawn at about a third of the scale of the other states: it is more than twice as big as Texas.</p>
 {block('capitals', 'en')}{block('abbreviations', 'en')}{block('blank', 'en')}
     <h2>How to read the US map</h2>
     <ul>
@@ -91,8 +91,8 @@ faq_en = [('How many states are on the US map?', 'Fifty. Forty-eight are between
           ('Where can I get a free US map to print?', 'On this page: each map downloads as a one-page PDF in landscape format on Letter paper, or as a PNG or SVG image. No sign-up is needed.'),
           ('What are the 48 contiguous states?', 'The 48 states that share one landmass between Canada and Mexico, that is every state except Alaska and Hawaii. They are also called the Lower 48.'),
           ('Which state is the largest on the map?', 'Alaska, although most maps shrink it to fit. Texas is second and California third. Rhode Island is the smallest.')]
-fr = f'''    <p><strong>Les États-Unis comptent 50 États.</strong> Quarante-huit forment un seul bloc entre le Canada et le Mexique. L'Alaska se trouve au nord-ouest du Canada et Hawaï est un archipel du Pacifique{NB}: les cartes les placent dans un coin.</p>
-{block('states', 'fr', True)}    <p>Touchez la carte pour l'ouvrir en grand. L'Alaska est dessiné à environ un tiers de sa taille réelle{NB}: il est plus de deux fois plus grand que le Texas.</p>
+fr = f'''    <p><strong>Les États-Unis comptent 50 États.</strong> Quarante-huit forment un seul bloc entre le Canada et le Mexique. L'Alaska occupe l'extrémité nord-ouest du continent, de l'autre côté du Canada, et Hawaï est un archipel du Pacifique{NB}: les cartes les placent dans un coin.</p>
+{block('states', 'fr', True)}    <p>Touchez la carte pour l'ouvrir en grand. L'Alaska est dessiné à environ un tiers de l'échelle du reste de la carte{NB}: il est plus de deux fois plus grand que le Texas.</p>
 {block('capitals', 'fr')}{block('abbreviations', 'fr')}{block('blank', 'fr')}
     <h2>Lire la carte des États-Unis</h2>
     <ul>
@@ -114,8 +114,8 @@ fr = f'''    <p><strong>Les États-Unis comptent 50 États.</strong> Quarante-hu
 faq_fr = [(f"Combien y a-t-il d'États sur la carte des États-Unis{NB}?", "Cinquante. Quarante-huit se trouvent entre le Canada et le Mexique, les deux autres sont l'Alaska et Hawaï. Washington, D.C. est un district fédéral, pas un État."),
           (f'Où trouver une carte des États-Unis à imprimer{NB}?', 'Sur cette page : chaque carte se télécharge gratuitement en PDF d\'une page, au format paysage, ou en image PNG ou SVG.'.replace(' :', NB + ':')),
           (f'Quel est le plus grand État des États-Unis{NB}?', "L'Alaska, que la plupart des cartes réduisent pour le faire tenir. Viennent ensuite le Texas et la Californie. Le Rhode Island est le plus petit.")]
-es = f'''    <p><strong>Estados Unidos tiene 50 estados.</strong> Cuarenta y ocho forman un solo bloque entre Canadá y México. Alaska está al noroeste de Canadá y Hawái es un archipiélago del Pacífico, por eso los mapas los ponen en una esquina.</p>
-{block('states', 'es', True)}    <p>Toca el mapa para abrirlo en grande. Alaska está dibujada a cerca de un tercio de su tamaño real: es más de dos veces más grande que Texas.</p>
+es = f'''    <p><strong>Estados Unidos tiene 50 estados.</strong> Cuarenta y ocho forman un solo bloque entre Canadá y México. Alaska ocupa el extremo noroeste del continente, al otro lado de Canadá, y Hawái es un archipiélago del Pacífico, por eso los mapas los ponen en una esquina.</p>
+{block('states', 'es', True)}    <p>Toca el mapa para abrirlo en grande. Alaska está dibujada a cerca de un tercio de la escala del resto del mapa: es más de dos veces más grande que Texas.</p>
 {block('capitals', 'es')}{block('abbreviations', 'es')}{block('blank', 'es')}
     <h2>Cómo leer el mapa de Estados Unidos</h2>
     <ul>

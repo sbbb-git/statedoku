@@ -60,10 +60,6 @@ export async function onRequestGet({ request }) {
     // Paid internships, from 22 November 2026 (scripts/careers/build-careers.py).
     // A filled or expired opening leaves this list the day its page is removed.
     [`${BASE}/careers/`, { priority: 0.6, changefreq: 'weekly' }],
-    [`${BASE}/careers/business-development-intern/`, { priority: 0.6, changefreq: 'weekly' }],
-    [`${BASE}/careers/education-partnerships-intern/`, { priority: 0.6, changefreq: 'weekly' }],
-    [`${BASE}/careers/marketing-growth-intern/`, { priority: 0.6, changefreq: 'weekly' }],
-    [`${BASE}/careers/web-developer-intern/`, { priority: 0.6, changefreq: 'weekly' }],
     [`${BASE}/careers/seo-geo-intern/`, { priority: 0.6, changefreq: 'weekly' }],
     [`${BASE}/careers/seo-geo-specialist/`, { priority: 0.6, changefreq: 'weekly' }],
     [`${BASE}/how-to-play/`, { priority: 0.8, alternates: [['en', `${BASE}/how-to-play/`], ['fr', `${BASE}/fr/how-to-play/`], ['es', `${BASE}/es/how-to-play/`]] }],
@@ -324,6 +320,10 @@ export async function onRequestGet({ request }) {
   extras.push([`${BASE}/widgets/`,    { priority: 0.85, changefreq: 'monthly', alternates: [['en', `${BASE}/widgets/`], ['fr', `${BASE}/fr/widgets/`], ['es', `${BASE}/es/widgets/`], ['x-default', `${BASE}/widgets/`]] }]);
   extras.push([`${BASE}/fr/widgets/`, { priority: 0.8,  changefreq: 'monthly' }]);
   extras.push([`${BASE}/es/widgets/`, { priority: 0.8,  changefreq: 'monthly' }]);
+
+  // Maps, state list and Census 2026 population (December 23)
+  for (const s of ['learn/us-map', 'fr/learn/carte-des-etats-unis', 'es/learn/mapa-de-estados-unidos', 'learn/list-of-us-states', 'learn/states-losing-population', 'learn/2030-census-house-seats-projection', 'fr/learn/etats-par-population'])
+    extras.push([`${BASE}/${s}/`, { priority: 0.9, changefreq: 'weekly' }]);
 
   // Shabbat push articles + game guides (June 26)
   const SHABBAT_EN = ['states-by-gdp-ranking','longest-rivers-in-each-state','mississippi-river-states','colorado-river-states','us-flag','highest-mountain-in-each-state','safest-states-to-live','states-with-most-immigrants','states-most-natural-disasters','states-by-college-attainment','states-by-cost-of-living'];

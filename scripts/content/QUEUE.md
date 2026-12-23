@@ -77,7 +77,7 @@ C1. `running` **2026 midterm elections**, `/learn/2026-midterm-elections/`,
     171 R, 7 uncalled (Al Jazeera citing AP; NYT via WRAL). AP's own feeds
     refuse automated reads. Left: the last House calls (Louisiana 5 and 6 go to
     a 12 December runoff), certification in December, then C3.
-C2. `todo` (late December 2026) **Census Bureau state population estimates
+C2. `done 2026-12-23` (rankings EN, FR, ES, two new pages, 100 state pages; scripts/population/) (late December 2026) **Census Bureau state population estimates
     (Vintage 2026)**: update the population rankings on
     `/learn/states-by-population/` and its translations
     (`/learn/most-populous-states/` is retired, noindex, since 4 November) the week the release is out. Check the date on census.gov.
@@ -184,7 +184,7 @@ the pages are already shown, the queries already exist, nothing new competes.
    states and which lakes each touches, on a map. Demand: "great lakes map" 6,572.
 8. `done 2026-11-27 2ce45359b` (`img/maps/national-parks-by-state.svg` by `scripts/build-national-parks-map.py`, 64 parks asserted; the count moved from 63 to 64 on the four parks pages and the hub after Chiricahua, 20 October 2026; fact-checker 24 claims, 0 wrong, 2 stale sentences fixed) **National parks map** on `/learn/national-parks-by-state/`: parks per
    state on a map. Demand: "national parks map" 5,336.
-9. `todo` **French pages Google crawled and refused.** Google indexes 4 of the 33
+9. `dropped 2026-12-23` (5 left on 18 December: regions, flags, federal system, abbreviations, 13 colonies, all last crawled between July and September, before their rewrites; they need a recrawl, not more text, and are on the reindex list) **French pages Google crawled and refused.** Google indexes 4 of the 33
    indexable `fr/learn/` pages (gsc-index-2026-10-31). Take the French pages
    marked "Crawled, currently not indexed", most impressions first, and give
    each a direct answer in its first paragraph and a section the English page

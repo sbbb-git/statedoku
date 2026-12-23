@@ -387,7 +387,7 @@ const Site = (() => {
     'main[tabindex="-1"]:focus{outline:0}' +
     '@media (max-width:600px){.sd-reading main table:not(.sc) th,.sd-reading main table:not(.sc) td{padding:8px 6px;font-size:.86rem;line-height:1.4}' +
     '.sd-reading main table:not(.sc) th{font-size:.74rem;letter-spacing:.02em}' +
-    '.sd-reading main table.sd-bleed{width:auto;max-width:none;margin-left:-14px;margin-right:-14px}}' +
+    '.sd-reading main .tbl-scroll{overflow:visible}.sd-reading main table.sd-bleed{width:auto;max-width:none;margin-left:-14px;margin-right:-14px}}' +
     'main table.sd-wide{background:linear-gradient(to right,#FAFAF9 40%,rgba(250,250,249,0)) 0 0/36px 100% no-repeat local,' +
     'linear-gradient(to left,#FAFAF9 40%,rgba(250,250,249,0)) 100% 0/36px 100% no-repeat local,' +
     'linear-gradient(to right,rgba(15,33,71,.22),rgba(15,33,71,0)) 0 0/10px 100% no-repeat scroll,' +
@@ -614,7 +614,8 @@ const Site = (() => {
       // On a phone a table a little too wide first takes the page's side
       // margins (28px); only if that is not enough does it scroll.
       t.classList.remove('sd-bleed');
-      if (innerWidth <= 600 && t.scrollWidth > t.clientWidth + 1 && !t.classList.contains('sc')) t.classList.add('sd-bleed');
+      if (innerWidth <= 600 && t.scrollWidth > t.clientWidth + 1 && !t.classList.contains('sc')
+          && getComputedStyle(t.parentElement).overflowX === 'visible')  /* a scrolling wrapper would cut the first column */ t.classList.add('sd-bleed');
       const wide = t.scrollWidth > t.clientWidth + 1;
       t.classList.toggle('sd-wide', wide);
       if (wide) {

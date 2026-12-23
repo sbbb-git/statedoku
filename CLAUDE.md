@@ -540,6 +540,35 @@ markers); the map is `js/election-map.js`. After the 2028 election: add the
 year to the sources, re-run the three scripts. Step 2, agreed with the owner,
 is a county view from 2000 (MIT Election Lab county file, CC0).
 
+**Population 2026, maps and the state list, from 23 December 2026** (owner:
+"améliorer significativement l'inbound et les visites organiques"). Three
+families, all generated, never hand-edited; `sh scripts/rebuild-articles.sh`
+rebuilds them and the source links, then commit and run
+`build-sitemap-lastmod.py`. The shared page shell is `scripts/article_kit.py`.
+- **Population**: `scripts/population/popdata.py` reads the Census file
+  `scripts/data/population/NST-EST2026-ALLDATA.csv` (Vintage 2026, released
+  17 December). `build-population.py` writes the rankings (EN, FR, ES),
+  `/learn/states-losing-population/` and
+  `/learn/2030-census-house-seats-projection/` (method of equal proportions,
+  asserted against the real 2020 seats), two maps and a CSV;
+  `add-state-population.py` writes the population and map sections, the
+  title and the description of the 100 EN and ES state pages (Colorado EN and
+  Wyoming ES keep their titles: they already rank). Each December: add the new
+  file, change `YEAR`, fix the asserts and the prose they guard, fact-check.
+- **Maps**: `scripts/maps/build-state-maps.py` (50 state maps with cities and
+  50 county maps, `img/maps/states/`) and `build-us-maps.py` (the country with
+  names, capitals, abbreviations, blank, `img/maps/us/`), from Census
+  boundaries, gazetteer and 2025 city and county estimates, and Natural Earth
+  for the neighbors. The source files are not in the repo: the folder is the
+  scripts' first argument. `/learn/us-map/` and its FR and ES versions offer
+  them as PNG, SVG and PDF, free with credit: "us map" and its variants are
+  the largest demand Bing showed that the site did not serve.
+- **`/learn/list-of-us-states/`** (`scripts/build-state-list-page.py`): the
+  list to copy or download (CSV, Excel, JSON in `data/us-states.*`), made for
+  developers and teachers to link to.
+A reading page's `.tbl-scroll` no longer scrolls on a phone (config.js): the
+table itself does, or its first column was cut off.
+
 Name clues (starts with, letter counts, "New", double letter...) read the
 English name, so their French and Spanish labels say "(en anglais)" /
 "(en inglés)": read on "Dakota du Nord" or "Nueva York", 29 of 55 French and

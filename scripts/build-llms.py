@@ -162,7 +162,8 @@ RULES = [
 ]
 
 EN_REFERENCE = [
-    '/learn/states-and-capitals/', '/learn/state-capitals/', '/learn/state-abbreviations/',
+    '/learn/states-and-capitals/', '/learn/us-map/', '/learn/list-of-us-states/', '/learn/state-capitals/', '/learn/state-abbreviations/',
+    '/learn/states-by-population/', '/learn/states-losing-population/', '/learn/2030-census-house-seats-projection/',
     '/learn/13-colonies/', '/learn/electoral-college/', '/learn/states-confederate/',
     '/learn/us-regions/', '/learn/largest-states/', '/learn/states-bordering-canada/',
     '/learn/states-bordering-mexico/', '/learn/landlocked-states/', '/learn/no-income-tax/',
@@ -178,9 +179,11 @@ FR_PAGES = [
     '/fr/learn/regions-des-etats-unis/', '/fr/learn/sieges-chambre-par-etat-1910-2020/',
     '/fr/learn/meilleurs-jeux-pour-apprendre-les-etats/', '/fr/learn/territoires-americains/',
     '/fr/learn/elections-mi-mandat-2026/', '/fr/learn/cartes-elections-presidentielles/',
+    '/fr/learn/carte-des-etats-unis/', '/fr/learn/etats-par-population/',
 ]
 ES_PAGES = [
     '/es/', '/es/play/', '/es/learn/', '/es/learn/capitales-de-estados/',
+    '/es/learn/mapa-de-estados-unidos/', '/es/learn/estados-mas-poblados/',
     '/es/learn/state-abbreviations/', '/es/learn/13-colonies/',
     '/es/learn/zonas-horarias-eeuu/', '/es/learn/estados-por-pib/',
     '/es/learn/regiones-de-eeuu/', '/es/learn/escanos-camara-por-estado-1910-2020/',
