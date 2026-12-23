@@ -10,6 +10,13 @@ Status: `todo`, `done YYYY-MM-DD <commit>`, `dropped (<reason>)`.
 
 ## Current
 
+**Refreshes the news articles need** (`scripts/news/build-news.py`; fact-check each):
+- from 4 January 2027: `us-senators-by-state` (Morrison seated for Minnesota) and `us-governors-list` as terms begin; Tennessee's Senate appointee from 16 January.
+- 11 January: `2026-heat-records-by-state` with NOAA's full-year figures (re-run `build-news-data.py`, change the title and the December section).
+- first votes of the new Congress on daylight saving time and on DC or Puerto Rico: `permanent-daylight-saving-time`, `51st-state`.
+- March and April: New York's wage proposal; Lake Powell's release and the three-state deal.
+- 1 July: Alaska, Oregon and DC wage rates.
+
 Timely units (DAILY.md, "Current events"). An "update until" item takes
 priority over the rest of the queue while it runs.
 

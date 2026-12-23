@@ -14,6 +14,19 @@ Published on 23 December 2026. About ten requests a day; then go on with
 - [ ] https://statedoku.com/es/learn/estados-mas-poblados/
 - [ ] https://statedoku.com/learn/2026-midterm-elections/
 
+News articles, same day: ask for these first, their subject is current now:
+
+- [ ] https://statedoku.com/learn/minimum-wage-by-state/
+- [ ] https://statedoku.com/learn/us-governors-list/
+- [ ] https://statedoku.com/learn/us-senators-by-state/
+- [ ] https://statedoku.com/learn/2026-heat-records-by-state/
+- [ ] https://statedoku.com/learn/51st-state/
+- [ ] https://statedoku.com/learn/permanent-daylight-saving-time/
+- [ ] https://statedoku.com/learn/chiricahua-national-park/
+- [ ] https://statedoku.com/learn/colorado-river-cuts-2027/
+- [ ] https://statedoku.com/learn/illinois-indiana-border/
+- [ ] https://statedoku.com/learn/redistricting-by-state-2026/
+
 Second batch, rewritten the same day (time zones, abbreviations):
 
 - [ ] https://statedoku.com/learn/states-by-time-zone/

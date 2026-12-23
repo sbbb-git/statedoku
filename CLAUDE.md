@@ -582,6 +582,15 @@ rebuilds them and the source links, then commit and run
 `rebuild-articles.sh` runs both. PNG and PDF of a country map:
 `node scripts/maps/render-us-maps.cjs <part of the name>`, then quantize to
 128 colours.
+- **News articles** (owner, 23 December 2026: "just post 10 new articles... about news"):
+  ten English pages under `/learn/` (governors, senators and House seats, minimum
+  wage, permanent daylight saving time, Chiricahua, Colorado River cuts, Illinois
+  and Indiana, redistricting, 2026 heat records, the 51st state), all from
+  `scripts/news/build-news.py`; its docstring and `scripts/content/QUEUE.md` list
+  when each goes stale. `scripts/news/link-news.py` writes the one "In the news"
+  line of the 50 state pages and 20 guides between `news-links` markers, which
+  `reader_text` drops; re-run it after any page generator, and take a retired
+  article out of its list. Political pages stay neutral: results, dates, sources.
 **A keyword reading (`bing-keywords-*.json`) covers 90 days, not a week**: until
 23 December 2026 the queue and the journal called its figures weekly, 13 times
 too high.
