@@ -36,19 +36,32 @@ const sm = await get(BASE + '/sitemap.xml');
 const xml = sm.status === 200 ? await sm.text() : '';
 const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].trim());
 if (urls.length < 100) fail(`sitemap lists ${urls.length} URLs (status ${sm.status})`);
-let ok = 0, i = 0;
+let ok = 0, i = 0, late = 0;
+// A page uploaded seconds ago can answer 404 at one edge while Cloudflare spreads
+// the deploy (23 December 2026, one new page of ten): ask again, 20 s apart, three
+// times. A page that is really missing still fails.
+async function getPage(u) {
+  let r = await get(u, { method: 'GET' });
+  for (let n = 0; n < 3 && r.status === 404; n++) {
+    await r.arrayBuffer().catch(() => {});
+    if (!n) late++;
+    await new Promise(s => setTimeout(s, 20000));
+    r = await get(u, { method: 'GET' });
+  }
+  return r;
+}
 async function worker() {
   while (i < urls.length) {
     const u = urls[i++];
     try {
-      const r = await get(u, { method: 'GET' });
+      const r = await getPage(u);
       if (r.status === 200) ok++; else fail(`${u} answered ${r.status}`);
       await r.arrayBuffer().catch(() => {});
     } catch (e) { fail(`${u} did not answer (${e.name})`); }
   }
 }
 await Promise.all(Array.from({ length: 8 }, worker));
-console.log(`sitemap: ${urls.length} URLs checked, ${ok} answered 200`);
+console.log(`sitemap: ${urls.length} URLs checked, ${ok} answered 200${late ? `, ${late} only after a wait` : ''}`);
 
 // 2. Redirects
 const host = new URL(BASE).host;
