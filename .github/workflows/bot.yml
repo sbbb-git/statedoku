@@ -57,6 +57,11 @@ jobs:
           BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN }}
         run: node bot/buffer-check.mjs
 
+      - name: Recent posts and their errors
+        env:
+          BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN }}
+        run: node bot/buffer-recent.mjs
+
       - name: Post once through Buffer
         if: inputs.mode == 'post'
         env:
