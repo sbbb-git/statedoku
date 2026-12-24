@@ -35,6 +35,12 @@ which is why a key stored on GitHub does nothing until this runs. Logs are
 public: `bot/buffer-check.mjs` prints counts, never a key or an id. By hand
 still works: `cd bot && npx wrangler deploy`.
 
+The reminder worker in `email-worker/` has its own workflow since 24 December
+2026, "Reminder emails (worker)" (`.github/workflows/email-worker.yml`, modes
+`check` and `deploy`), which first runs `scripts/test-email-worker.mjs`. On
+25 December 2026 the daily email is the Christmas edition (`christmas.js`);
+subscribers only: no mass email to addresses that never asked for one.
+
 ## History was rewritten on 8 October 2026
 
 At the owner's request, `git filter-repo` removed `marketing/` and `tmp/` from

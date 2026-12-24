@@ -7,6 +7,8 @@
 // Email sending is via MailChannels (free, integrated with Cloudflare).
 // ─────────────────────────────────────────────────────────────────────────
 
+import { CHRISTMAS_DATE, christmasEmail } from './christmas.js';
+
 const SITE_URL = 'https://statedoku.com';
 const FROM_EMAIL = 'reminders@statedoku.com';
 const FROM_NAME  = 'Statedoku';
@@ -85,7 +87,8 @@ function _longDate(lang) {
 async function _sendOne(sub, env) {
   const lang = ['en','fr','es'].includes(sub.lang) ? sub.lang : 'en';
   const playHref = _playUrl(lang, sub);
-  const html = `
+  const xmas = _today() === CHRISTMAS_DATE ? christmasEmail(lang, playHref, UNSUB[lang](sub.token)) : null;
+  const html = xmas ? xmas.html : `
     <div style="font-family:system-ui,-apple-system,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#0A0A0A;line-height:1.55">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
         <span style="font-size:26px;line-height:1">🇺🇸</span>
@@ -95,7 +98,7 @@ async function _sendOne(sub, env) {
       ${UNSUB[lang](sub.token)}
     </div>
   `;
-  const subject = SUBJECTS[lang];
+  const subject = xmas ? xmas.subject : SUBJECTS[lang];
   // RFC 8058 one-click unsubscribe. /api/unsubscribe reads the token from the
   // URL on a POST, so the mail client's List-Unsubscribe=One-Click post works
   // without a form. Gmail and Yahoo require both headers from bulk senders.

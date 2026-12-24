@@ -1,0 +1,45 @@
+name: Reminder emails (worker)
+
+# email-worker/ is a Cloudflare Worker outside the site deploy. Run by hand.
+#   check   runs the tests and lists the names of the worker's secrets.
+#   deploy  the same, then deploys the code. Secrets are kept as they are.
+# Public logs: wrangler's output goes to a file, never to the log (see bot.yml).
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'check changes nothing; deploy publishes email-worker/'
+        type: choice
+        options: [check, deploy]
+        default: check
+
+permissions:
+  contents: read
+
+jobs:
+  email:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Tests
+        run: node scripts/test-email-worker.mjs
+      - name: The worker has its Resend key
+        working-directory: email-worker
+        run: |
+          npx --yes wrangler@3.114.17 secret list > "$RUNNER_TEMP/s.json" 2> "$RUNNER_TEMP/s.err" || { echo "::error::could not list the worker's secrets"; exit 1; }
+          names=$(python3 -c "import json,re,sys; t=open(sys.argv[1]).read(); print(', '.join(sorted(x['name'] for x in json.loads(re.search(r'\[.*\]', t, re.S).group(0)))))" "$RUNNER_TEMP/s.json")
+          echo "::notice title=Worker secrets::${names:-none}"
+          case "$names" in *RESEND_API_KEY*) ;; *) echo "::error::RESEND_API_KEY is not set on the worker"; exit 1;; esac
+      - name: Deploy
+        if: inputs.mode == 'deploy'
+        working-directory: email-worker
+        run: |
+          npx --yes wrangler@3.114.17 deploy > "$RUNNER_TEMP/deploy.log" 2>&1 || {
+            grep -E 'ERROR|rror:' "$RUNNER_TEMP/deploy.log" | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/<email>/g; s/[A-Za-z0-9-]+\.workers\.dev/<host>/g; s/[0-9a-f]{8}-?[0-9a-f-]{24,}/<id>/g' | head -5
+            echo "::error::wrangler deploy failed"; exit 1; }
+          grep -q '5 \* \* \* \*' "$RUNNER_TEMP/deploy.log" && echo "::notice title=Deployed::email worker deployed, hourly cron on" || echo "::warning::deployed, but the hourly cron was not confirmed"
