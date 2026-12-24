@@ -40,12 +40,12 @@ A confirmation means the message was received. No listing is promised, and none 
 
 - Mydles: the form shows a page to the sender only. A fresh browser gets a 404, so nothing was recorded.
 - Julsa (FR): their filter marked the message as spam. bestedlessons.org: their anti-spam check refused it. Not tried again.
-- openguessr.org: the form failed. Its address is in the email list below.
+- openguessr.org: the form failed. Contacted by email instead, below.
 - BoredomBash: a verification check stopped the form.
 
-## Ready to send by email: 68
+## Sent by email: 68, of which 2 bounced
 
-Sites with no usable form. The messages are written, one per site, and were given to the owner in a private file: addresses never go in this repo. None was sent. They should leave from contact@statedoku.com.
+Sites with no usable form. Sent one by one on 24 December, with the owner's go-ahead, from the owner's own mailbox (the connector cannot send as contact@statedoku.com, which is given in the signature), so replies arrive there. Bounced, the receiving server is misconfigured: speculativechic.com and eckol.fr. The other 66 had not bounced a few minutes later, which does not prove they were read. Addresses never go in this repo.
 
 - quiz comparison (1): mapquizguide.com
 - game lists (45): bored.com, historyguesser.app, 90books.com, crowdict.com, dailygamelist.com, dailyholmes.com, gamesnav.com, gamespew.com, georiddler.com, habitualpublishing.com, herdgamesonline.com, hexcodle.com, krillionunlimitedgame.com, littledayout.com, mukiz.com, pooplegame.com, puzzlerplaza.com, techentice.com, two-minute-drill.com, vowelkit.com, wotsthat.com, gameslikekrillion.me, farflunggame.net, krilliongame.net, tme.net, openguessr.org, speculativechic.com, browsergamesfree.com, lieofsight.com, playpinit.com, togame.io, simplegameguide.com, borderline.world, flightq.app, aloneonahill.com, gamesdle.bid, geeksgyaan.com, tech4fresher.com, bingquizzes.com, webcurios.co.uk, wartoft.se, sjcsabre.org, iestork.org, socialcompare.com, neighborswhocare.com
