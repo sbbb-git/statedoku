@@ -19,4 +19,13 @@ try {
     console.log(`${status}: ${rows.length} post(s) in the last 12 days (or ahead)`);
     for (const n of rows) console.log(`  ${n.dueAt} ${n.channelService} | ${clean(n.text).slice(0, 60)}${n.error ? ' | ' + clean(n.error.message).slice(0, 300) : ''}`);
   }
+  // How the daily limit is counted: the API's own description, then each channel's figures.
+  const t = await gql('query { __schema { queryType { fields { name description args { name type { name ofType { name } } } type { name ofType { name ofType { name } } } } } } }');
+  for (const f of t.__schema.queryType.fields.filter((x) => /limit/i.test(x.name))) {
+    console.log('limits query: ' + JSON.stringify(f).slice(0, 500));
+    for (const n of [f.args[0]?.type.ofType?.name, f.type.ofType?.ofType?.name, f.type.ofType?.name, f.type.name].filter(Boolean)) {
+      const d = await gql(`query { __type(name: "${n}") { name fields { name description } inputFields { name description } } }`);
+      console.log('  ' + JSON.stringify(d.__type).slice(0, 1200));
+    }
+  }
 } catch (e) { console.log('::warning::could not read the recent Buffer posts: ' + clean(e.message).slice(0, 600)); }
