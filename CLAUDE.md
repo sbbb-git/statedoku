@@ -918,6 +918,18 @@ itself leads, 1.8K views), an untested slide format every fourth day, the old
 quizzes last (from 24 December). Re-run it after `add-experiments.cjs`, and
 after a new reading changes the ranking (its `SCENES` list); the calendar in
 EXPERIMENTS.md no longer gives the dates.
+**Winter series, 24 December 2026 to 12 January 2027** (owner: "relance les
+vidéos... une série de Noël fin d'années hiver"): twenty animations, y01 to
+y20, `make-winter.cjs` (texts, facts asserted, frames), `render-anim.py`
+(voice), `add-winter.cjs` (into the list; re-run it after any script that
+rebuilds or reorders `data/videos.json`). Six new scenes in `anim.html`:
+`places` (guess the state of a real place), `lights`, `santa`, `therm` (NOAA
+state records), `melt`, `fit`. The old quizzes resume on 13 January: read the
+views before that and build more of what worked. Buffer's Free plan takes one
+YouTube Short per 24 hours since December 2026: the bot posts on the quarter
+hour (`bufferDueAt`), and never schedule a second Short by hand on the same
+day. Mode `check` of the bot workflow lists the last posts and their errors
+(`bot/buffer-recent.mjs`); look at it each Saturday.
 `scripts/video/EXPERIMENTS.md` holds the calendar and how to read the result;
 read it on 24 November and build more of what worked. Photos are NASA's only
 (public domain, credits in `scripts/video/photos/CREDITS.md`).

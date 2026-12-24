@@ -238,6 +238,157 @@ SCENES.missing = function (P) {
   return { dur: T + est(P.endVoice) + 0.7, events: ev, voice: vo };
 };
 
+// ---- Winter series (24 December 2026): snow, a guiding star, and five scenes.
+const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+function sky(over) {                                                  // a canvas behind (or over) the map
+  const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920; cv.style.cssText = 'position:absolute;inset:0'; const st = $('stage');
+  if (over) st.appendChild(cv); else st.insertBefore(cv, st.firstChild); return cv.getContext('2d');
+}
+function snow(g, seed, n) {
+  const R = rng(seed), F = Array.from({ length: n }, () => ({ x: R() * 1080, y: R() * 1960, r: 2 + R() * 5, v: 55 + R() * 95, a: 10 + R() * 26, w: 0.5 + R(), p: R() * 6.28, o: 0.25 + R() * 0.55 }));
+  return t => { g.fillStyle = '#fff'; for (const f of F) { g.globalAlpha = f.o; g.beginPath(); g.arc(f.x + f.a * Math.sin(t * f.w + f.p), (f.y + f.v * t) % 1960 - 20, f.r, 0, 6.2832); g.fill(); } g.globalAlpha = 1; };
+}
+const chord = (ev, t, f, n) => n.forEach((k, j) => ev.push({ t: t + j * 0.1, kind: 'tone', f: f * Math.pow(2, k / 12) }));
+const pop = (m, s) => m.p.setAttribute('transform', s === 1 ? '' : `translate(${m.cx} ${m.cy}) scale(${s}) translate(${-m.cx} ${-m.cy})`);
+
+const wave = (M, t) => { for (const id in M) { const d = ((t * 520) % 1250 - 100 - M[id].cx) / 90; pop(M[id], 1 + 0.12 * Math.exp(-d * d)); } };   // keeps the map alive while the hook is read
+
+// A name, a countdown while a star wanders, then the star lands and the state lights up. Every point is checked to be inside its state.
+SCENES.places = function (P) {
+  const M = mountMap(), R = rng(P.seed || 25), svg = $('stage').querySelector('svg'), ev = [], vo = [{ t: 0.15, text: P.hookVoice }], Q = 3.4, RV = 2.1, IN = Math.max(2.6, est(P.hookVoice) + 0.2); let T = IN;
+  const g = sky(), flakes = P.snow ? snow(g, 25, 170) : () => {};
+  const pins = P.places.map((s, i) => { const G = el('g', {}, svg); el('circle', { r: 17, fill: '#DC2626', stroke: '#fff', 'stroke-width': 3 }, G);
+    el('text', { 'text-anchor': 'middle', y: 7, fill: '#fff', style: 'font:900 20px Inter,sans-serif' }, G).textContent = i + 1; return G; });
+  const trail = Array.from({ length: 16 }, () => el('circle', { fill: '#F59E0B' }, svg)), pts = [];
+  for (let k = 0; k < 10; k++) { const r = k % 2 ? 9 : 22, a = -Math.PI / 2 + k * Math.PI / 5; pts.push((r * Math.cos(a)).toFixed(1) + ',' + (r * Math.sin(a)).toFixed(1)); }
+  const star = el('polygon', { points: pts.join(' '), fill: '#FBBF24', stroke: '#0F2147', 'stroke-width': 2 }, svg);
+  let from = [487, -60];
+  const items = P.places.map(s => { const t0 = T; vo.push({ t: t0 + 0.1, text: s.say || s.place + '.' }); [0, 1, 2].forEach(j => ev.push({ t: t0 + 0.4 + j, kind: 'tick', f: 880 }));
+    chord(ev, t0 + Q, 784, [0, 4, 7]); vo.push({ t: t0 + Q + 0.25, text: s.name + '.' });
+    const it = { ...s, t0, from, w1: [220 + R() * 540, 90 + R() * 380], w2: [220 + R() * 540, 90 + R() * 380] }; from = [s.x, s.y]; T = t0 + Q + RV;
+    const pt = svg.createSVGPoint(); pt.x = s.x; pt.y = s.y; if (!M[s.id].p.isPointInFill(pt)) throw new Error(s.place + ' is not in ' + s.id); return it; });
+  vo.push({ t: T + 0.15, text: P.endVoice }); chord(ev, T, 523, [0, 4, 7, 12]);
+  const at = t => { const it = items.find(i => t < i.t0 + Q + RV) || items[items.length - 1], u = eIO((t - it.t0) / Q), v = 1 - u, c = [it.from, it.w1, it.w2, [it.x, it.y]];
+    return [0, 1].map(k => v * v * v * c[0][k] + 3 * v * v * u * c[1][k] + 3 * v * u * u * c[2][k] + u * u * u * c[3][k]); };
+  draw = function (t) {
+    g.clearRect(0, 0, 1080, 1920); flakes(t);
+    const intro = t < IN, end = t >= T, i = intro ? -1 : end ? items.length - 1 : items.findIndex(x => t < x.t0 + Q + RV), it = items[Math.max(i, 0)], u = t - it.t0, done = !intro && u >= Q;
+    for (const id in M) { M[id].p.style.fill = '#fff'; M[id].p.style.stroke = '#94A3B8'; pop(M[id], 1); }
+    items.forEach((x, k) => { const a = t - x.t0 - Q; if (a >= 0) M[x.id].p.style.fill = '#059669'; pins[k].setAttribute('transform', `translate(${x.x} ${x.y}) scale(${Math.max(a >= 0 ? eBack(a / 0.45) : 0, 0)})`); });
+    const fly = !intro && !done; star.style.display = fly ? '' : 'none';
+    if (fly) { const [x, y] = at(t); star.setAttribute('transform', `translate(${x} ${y}) rotate(${t * 140}) scale(1.35)`); }
+    trail.forEach((c, k) => { const s = t - (k + 1) * 0.05, on = fly && s > it.t0; c.style.display = on ? '' : 'none'; if (on) { const [x, y] = at(s); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 9 * (1 - k / 16)); c.style.opacity = 0.8 * (1 - k / 16); } });
+    if (intro) { wave(M, t); setTop(P.hookTop); bottom(P.hookBottom, P.hookSub); }
+    else if (end) { setTop(P.endTop); bottom(P.endBottom, P.endSub); }
+    else { setTop('<small>' + (P.label || 'PLACE') + ' ' + (i + 1) + ' OF ' + items.length + '</small>' + it.place); if (done) bottom(it.name, it.fact || ''); else bottom(String(clamp(Math.ceil(Q - 0.3 - u), 1, 3)), P.ask); }
+  };
+  return { dur: T + est(P.endVoice) + 1.3, events: ev, voice: vo };
+};
+
+// Groups of states light up one after the other. P.fire adds fireworks, P.clock a running clock.
+SCENES.lights = function (P) {
+  const M = mountMap(), R = rng(7), svg = $('stage').querySelector('svg'), ev = [], vo = [{ t: 0.15, text: P.hookVoice }], g = sky(), flakes = P.snow ? snow(g, 5, 150) : () => {}, gap = P.gap || 1.9;
+  const over = P.fire ? sky(true) : null, IN = Math.max(2.4, est(P.hookVoice) + 0.2), bursts = []; let T = IN;
+  const K = 1020 / 975, px = m => [30 + m.cx * K, 600 + m.cy * K];
+  const steps = P.steps.map((s, i) => { const t0 = T; T += s.gap || gap; if (s.voice) vo.push({ t: t0 + 0.1, text: s.voice }); chord(ev, t0, note(i % 10), P.fire ? [0, 4, 7] : [0]);
+    if (P.fire) for (let k = 0; k < 5; k++) { const [x, y] = px(M[s.ids[Math.floor(R() * s.ids.length)]]), t1 = t0 + 0.1 + k * 0.42; bursts.push({ x: x + (R() - .5) * 90, y: y - 40 - R() * 190, t: t1, c: ['#FBBF24', '#F87171', '#fff', '#6EE7B7', '#93C5FD'][Math.floor(R() * 5)], n: 34, r: 120 + R() * 110 }); ev.push({ t: t1, kind: 'pop', f: 90 + R() * 60 }); }
+    return { ...s, t0 }; });
+  const tE = T; vo.push({ t: tE + 0.1, text: P.endVoice }); chord(ev, tE, 523, [0, 4, 7, 12]);
+  if (P.fire) for (let k = 0; k < 14; k++) bursts.push({ x: 120 + R() * 840, y: 520 + R() * 620, t: tE + k * 0.22, c: ['#FBBF24', '#F87171', '#fff', '#6EE7B7', '#93C5FD'][k % 5], n: 30, r: 120 + R() * 110 });
+  const PAL = P.pal || ['#DC2626', '#059669'], base = P.base || '#fff';
+  draw = function (t) {
+    g.clearRect(0, 0, 1080, 1920); flakes(t);
+    for (const id in M) { M[id].p.style.fill = base; M[id].p.style.stroke = P.fire ? '#0A1733' : '#94A3B8'; pop(M[id], 1); }
+    let cur = -1; steps.forEach((s, i) => { const a = t - s.t0; if (a < 0) return; cur = i; s.ids.forEach(id => { M[id].p.style.fill = PAL[i % PAL.length]; if (a < 0.6) { pop(M[id], 1 + 0.16 * Math.sin(Math.PI * a / 0.6)); svg.appendChild(M[id].p); } }); });
+    if (over) { over.clearRect(0, 0, 1080, 1920); for (const b of bursts) { const a = (t - b.t) / 1.15; if (a <= 0 || a >= 1) continue; const e = 1 - Math.pow(1 - a, 3); over.fillStyle = b.c; over.globalAlpha = 1 - a * a;
+      for (let k = 0; k < b.n; k++) { const q = k / b.n * 6.2832, rr = b.r * e * (k % 2 ? 1 : 0.62); over.beginPath(); over.arc(b.x + Math.cos(q) * rr, b.y + Math.sin(q) * rr + 60 * a * a, 9 * (1 - a) + 2.5, 0, 6.2832); over.fill(); } } over.globalAlpha = 1; }
+    if (cur < 0) { wave(M, t); setTop(P.hookTop); bottom(P.hookBottom, P.hookSub); return; }
+    if (t >= tE) { setTop(P.endTop, P.endCls); bottom(P.endBottom, P.endSub); return; }
+    const s = steps[cur]; let top = s.top;
+    if (P.clock) { const n = steps[cur + 1], u = n ? clamp((t - s.t0 - 0.9) / (n.t0 - s.t0 - 0.9)) : 0, mn = Math.round((s.clock + (n ? n.clock - s.clock : 0) * u) / 5) * 5, h = Math.floor(mn / 60) % 12 || 12; top = '<small>' + P.clock + '</small>' + h + ':' + String(mn % 60).padStart(2, '0') + ' AM'; }
+    setTop(top); bottom(s.b1, s.b2);
+  };
+  return { dur: tE + est(P.endVoice) + 1.4, events: ev, voice: vo };
+};
+
+// Santa's sleigh over all fifty states, one time zone after the other.
+SCENES.santa = function (P) {
+  const M = mountMap(), svg = $('stage').querySelector('svg'), g = sky(), flakes = snow(g, 12, 170), ev = [], vo = [{ t: 0.15, text: P.hookVoice }], IN = est(P.hookVoice) + 0.2, D = 0.4;
+  let T = IN, pos = [1010, 40]; const stops = [];
+  P.zones.forEach(z => { let left = z.ids.slice(), first = true;
+    while (left.length) { left.sort((a, b) => Math.hypot(M[a].cx - pos[0], M[a].cy - pos[1]) - Math.hypot(M[b].cx - pos[0], M[b].cy - pos[1])); const id = left.shift(), m = M[id];
+      const d = first ? 0.75 : D; stops.push({ id, name: P.names[id], zone: z.name, t0: T, t: T + d, a: pos, b: [m.cx, m.cy] }); if (first) vo.push({ t: T + d - 0.1, text: z.voice }); T += d; ev.push({ t: T, kind: 'tone', f: note(stops.length % 15) }); pos = [m.cx, m.cy]; first = false; } });
+  if (stops.length !== 50) throw new Error('santa misses a state');
+  const tE = T + 0.5; vo.push({ t: tE, text: P.endVoice }); chord(ev, tE, 523, [0, 4, 7, 12]);
+  const trail = Array.from({ length: 22 }, () => el('circle', { fill: '#FBBF24' }, svg)), S = el('g', {}, svg);
+  S.innerHTML = '<path d="M-26 -8 Q-24 12 -8 12 L18 12 Q28 12 28 -2 L22 -2 Q20 4 12 2 L-6 0 Q-14 -2 -16 -14 Z" fill="#DC2626" stroke="#fff" stroke-width="2"/><path d="M-22 20 L24 20 Q36 20 36 8" fill="none" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/><path d="M-10 12 V20 M14 12 V20" stroke="#FBBF24" stroke-width="3"/><circle cx="2" cy="-12" r="9" fill="#FCD9B6"/><path d="M-8 -15 Q2 -34 16 -24 L12 -15 Z" fill="#DC2626" stroke="#fff" stroke-width="1.5"/><circle cx="17" cy="-24" r="4" fill="#fff"/><path d="M-6 -8 Q2 6 11 -8 Z" fill="#fff"/>';
+  const at = t => { const s = stops.find(x => t < x.t); if (!s) { const l = stops[49], u = clamp((t - l.t) / 1.6); return [l.b[0] - 500 * u * u, l.b[1] - 260 * u * u]; } if (t < IN) { const u = clamp(t / (IN - 0.2)), a = [-60, 420], b = s.a; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u - 170 * Math.sin(Math.PI * u)]; } const u = eIO((t - s.t0) / (s.t - s.t0)); return [s.a[0] + (s.b[0] - s.a[0]) * u, s.a[1] + (s.b[1] - s.a[1]) * u - 26 * Math.sin(Math.PI * u)]; };
+  draw = function (t) {
+    g.clearRect(0, 0, 1080, 1920); flakes(t); for (const id in M) { M[id].p.style.fill = '#fff'; M[id].p.style.stroke = '#94A3B8'; pop(M[id], 1); }
+    let n = 0; stops.forEach((s, i) => { if (t >= s.t) { n++; M[s.id].p.style.fill = i % 2 ? '#059669' : '#DC2626'; const a = t - s.t; if (a < 0.35) pop(M[s.id], 1 + 0.2 * Math.sin(Math.PI * a / 0.35)); } });
+    const [x, y] = at(t), dx = at(t + 0.05)[0] - x; S.setAttribute('transform', `translate(${x} ${y}) scale(${(dx > 0.5 ? 1 : -1) * 1.25} 1.25)`);
+    trail.forEach((c, k) => { const s = t - (k + 1) * 0.035; c.style.display = s > 0 ? '' : 'none'; if (s > 0) { const q = at(s); c.setAttribute('cx', q[0]); c.setAttribute('cy', q[1] + 16); c.setAttribute('r', 7 * (1 - k / 22)); c.style.opacity = 0.7 * (1 - k / 22); } });
+    if (t < IN) { setTop(P.hookTop); bottom('0 / 50', P.sub); } else if (t >= tE) { setTop(P.endTop); bottom('50 / 50', P.endSub); }
+    else { const s = stops[Math.max(n - 1, 0)]; setTop('<small>' + s.zone + '</small>' + s.name); bottom(n + ' / 50', P.sub); }
+  };
+  return { dur: tE + est(P.endVoice) + 1.4, events: ev, voice: vo };
+};
+
+// A thermometer moves; each state changes colour when it passes that state's record.
+SCENES.therm = function (P) {
+  const M = mountMap(), g = sky(), flakes = P.snow ? snow(g, 3, 190) : () => {}, ev = [], vo = [{ t: 0.15, text: P.hookVoice }], IN = est(P.hookVoice) + 0.2, dir = Math.sign(P.to - P.from), D = P.dur, svg = $('stage').querySelector('svg');
+  const w = Object.keys(P.temps); if (w.length !== 50) throw new Error('50 records needed');
+  const S = w.map(id => ({ id, v: P.temps[id], t: IN + D * (P.temps[id] - P.from) / (P.to - P.from) })).sort((a, b) => a.t - b.t); let last = -1;
+  S.forEach((s, i) => { if (s.t - last > 0.07) { ev.push({ t: s.t, kind: 'tone', f: note(i % 15) }); last = s.t; } });
+  const tE = IN + D; (P.calls || []).forEach(c => vo.push({ t: IN + D * (c.at - P.from) / (P.to - P.from), text: c.text })); vo.push({ t: tE + 0.15, text: P.endVoice }); chord(ev, tE, 523, [0, 4, 7]);
+  draw = function (t) {
+    g.clearRect(0, 0, 1080, 1920); flakes(t); let n = 0, cur = null;
+    for (const s of S) { const m = M[s.id], a = t - s.t; m.p.style.stroke = '#94A3B8'; pop(m, 1); if (a >= 0) { n++; cur = s; const k = clamp((s.v - S[0].v) / (S[49].v - S[0].v)); m.p.style.fill = `color-mix(in srgb, ${P.c1} ${Math.round(100 - 100 * k)}%, ${P.c2})`; if (a < 0.5) { pop(m, 1 + 0.18 * Math.sin(Math.PI * a / 0.5)); svg.appendChild(m.p); } } else m.p.style.fill = '#fff'; }
+    if (t < IN) { wave(M, t); setTop(P.hookTop); bottom(P.hookBottom, P.hookSub); return; }
+    const v = Math.round(P.from + (P.to - P.from) * clamp((t - IN) / D)); setTop(v + '&deg;F', 'year');
+    if (t >= tE) bottom(P.endBottom, P.endSub); else bottom(cur ? P.names[cur.id] : '...', cur ? n + ' / 50 ' + P.word : P.wait);
+  };
+  return { dur: tE + est(P.endVoice) + 1.4, events: ev, voice: vo };
+};
+
+// A state buried in snow: the snow melts, name it before it is all gone.
+SCENES.melt = function (P) {
+  $('stage').innerHTML = '<div style="position:absolute;left:60px;top:480px;width:960px;height:930px;background:#DBEAFE;border-radius:44px;box-shadow:0 24px 60px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;overflow:hidden"><svg id="ds" style="width:800px;height:770px;overflow:visible"></svg><canvas id="mc" width="960" height="930" style="position:absolute;left:0;top:0"></canvas></div>';
+  const svg = $('ds'), path = el('path', {}, svg), c = $('mc').getContext('2d'), g = sky(), flakes = snow(g, 9, 170), ev = [], vo = [{ t: 0.15, text: P.hookVoice }], D = 5.2, RV = 1.8; let T = 0.6, cur = -1;
+  const items = P.states.map((s, i) => { const t0 = T, R = rng(100 + i + (P.seed || 0)), B = []; for (let y = -20; y < 960; y += 62) for (let x = -20; x < 990; x += 62) { const d = Math.hypot(x - 480, y - 465) / 660; B.push({ x: x + R() * 30, y: y + R() * 30, r: 66 + R() * 22, m: clamp(0.92 - 0.55 * d + (R() - .5) * 0.55 - 0.12, 0.08, 0.98) }); }
+    for (let k = 1; k < 10; k++) ev.push({ t: t0 + k * D / 10, kind: 'tick', f: 700 - k * 30 }); ev.push({ t: t0 + D, kind: 'tone', f: 880 }); vo.push({ t: t0 + D + 0.15, text: s.name + '.' }); T = t0 + D + RV; return { ...s, t0, B, d: SRC.querySelector('#us-' + s.id).getAttribute('d') }; });
+  vo.push({ t: T + 0.1, text: P.endVoice });
+  draw = function (t) {
+    g.clearRect(0, 0, 1080, 1920); flakes(t); let i = items.findIndex(it => t < it.t0 + D + RV); if (i < 0) i = items.length - 1; const it = items[i], p = clamp((t - it.t0) / D), done = t >= it.t0 + D;
+    if (i !== cur) { cur = i; path.setAttribute('d', it.d); const b = path.getBBox(), pad = Math.max(b.width, b.height) * .06; svg.setAttribute('viewBox', [b.x - pad, b.y - pad, b.width + 2 * pad, b.height + 2 * pad].join(' ')); }
+    path.style.fill = done ? '#059669' : '#0F2147'; c.clearRect(0, 0, 960, 930);
+    if (!done) for (const q of it.B) { const k = clamp((q.m - p) / 0.3) ; if (k <= 0) continue; const r = q.r * Math.sqrt(k); const G = c.createRadialGradient(q.x, q.y - r * .25, r * .2, q.x, q.y, r); G.addColorStop(0, '#fff'); G.addColorStop(.8, '#F8FBFF'); G.addColorStop(1, '#E3EDFA'); c.fillStyle = G; c.beginPath(); c.arc(q.x, q.y, r, 0, 6.2832); c.fill(); }
+    setTop(P.hookTop); if (t >= T) bottom(P.endBottom, P.endSub); else bottom(done ? it.name : Math.max(0, Math.round(32 + 40 * p)) + '&deg;F', 'State ' + (i + 1) + ' of ' + items.length);
+  };
+  return { dur: T + est(P.endVoice) + 0.9, events: ev, voice: vo };
+};
+
+// How many copies of a small state fit in a big one, drawn to scale (equal-area map).
+SCENES.fit = function (P) {
+  $('stage').innerHTML = '<svg id="ds" style="position:absolute;left:60px;top:480px;width:960px;height:930px;overflow:visible"></svg>';
+  const svg = $('ds'), ev = [], vo = [{ t: 0.15, text: P.hookVoice }], IN = est(P.hookVoice) + 0.2; let T = IN;
+  const areaOf = d => { let t = 0; for (const s of d.split('M').slice(1)) { const q = [...s.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map(m => [+m[1], +m[2]]); q.forEach((a, i) => { const b = q[(i + 1) % q.length]; t += (a[0] * b[1] - b[0] * a[1]) / 2; }); } return Math.abs(t); };
+  const sd = SRC.querySelector('#us-' + P.small).getAttribute('d'), sA = areaOf(sd), tmp = el('path', { d: sd }, svg), sb = tmp.getBBox(); tmp.remove();
+  const items = P.states.map(s => { const d = SRC.querySelector('#us-' + s.id).getAttribute('d'), G = el('g', {}, svg), p = el('path', { d, fill: '#fff' }, G), b = p.getBBox(), A = areaOf(d), k = Math.sqrt(A / s.n / sA), pt = svg.createSVGPoint(); let best = null;
+    for (let h = Math.sqrt(A / s.n) * 1.06; !best; h *= 0.985) { for (let o = 0; o < 6 && !best; o++) { const L = []; let r = 0; for (let y = b.y + h * o / 6; y < b.y + b.height; y += h, r++) for (let x = b.x + (r % 2) * h / 2; x < b.x + b.width; x += h) { pt.x = x; pt.y = y; if (p.isPointInFill(pt)) L.push([x, y]); } if (L.length >= s.n) best = L; } }
+    const R = rng(4); best.sort((a, b) => a[1] - b[1] || a[0] - b[0]); while (best.length > s.n) best.splice(Math.floor(R() * best.length), 1);
+    const C = best.map(([x, y], i) => el('path', { d: sd, fill: ['#DC2626', '#F59E0B', '#059669', '#3B82F6'][i % 4], transform: `translate(${x} ${y}) scale(${k * 0.9}) translate(${-(sb.x + sb.width / 2)} ${-(sb.y + sb.height / 2)})` }, G));
+    const t0 = T, D = s.dur; for (let q = 0; q < D * 9; q++) ev.push({ t: t0 + 0.5 + q / 9, kind: 'tick', f: 400 + 500 * q / (D * 9) }); chord(ev, t0 + 0.5 + D, 659, [0, 4, 7]); vo.push({ t: t0 + 0.5 + D + 0.1, text: s.voice }); T = t0 + 0.5 + D + est(s.voice) + 0.6;
+    const m = Math.max(b.width / 960, b.height / 930); return { ...s, t0, G, C, end: T, vb: [b.x + b.width / 2 - 480 * m, b.y + b.height / 2 - 465 * m, 960 * m, 930 * m].join(' ') }; });
+  vo.push({ t: T + 0.1, text: P.endVoice });
+  draw = function (t) {
+    let i = items.findIndex(x => t < x.end); if (i < 0) i = items.length - 1; const it = items[i], u = clamp((t - it.t0 - 0.5) / it.dur), n = t < IN ? 0 : Math.round(it.n * u);
+    svg.setAttribute('viewBox', it.vb); items.forEach((x, k) => { x.G.style.display = k === i ? '' : 'none'; }); it.C.forEach((c, k) => { c.style.display = k < n ? '' : 'none'; });
+    if (t < IN) { setTop(P.hookTop); bottom('?', P.sub); } else { setTop('<small>' + P.label + '</small>' + it.name); bottom(t >= T ? P.endBottom : String(n), t >= T ? P.endSub : P.sub); }
+  };
+  return { dur: T + est(P.endVoice) + 0.9, events: ev, voice: vo };
+};
+
 window.setup = (name, P) => { top_ = bot_ = null; const r = SCENES[name](P); draw(0); return r; };
 window.frame = t => draw(t);
 </script>

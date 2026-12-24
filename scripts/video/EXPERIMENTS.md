@@ -99,3 +99,10 @@ videos out of `experiments-anim.json` order (or drop them) and re-run
 
 Facts: every answer is computed from the game's data and asserted in
 make-experiments.cjs; the photo captions repeat NASA's own (photos/CREDITS.md).
+
+## Winter series, 24 December 2026
+
+YouTube views read that day: the map building itself 1.3 to 1.9K, the other
+animations about 1K each whatever the round, the slides 240 to 1.2K. Three
+Shorts never went out (16, 18 and 20 December: Buffer's new limit, fixed).
+Next: `winter.json`, one a day, six new scenes. Read it on 13 January.
