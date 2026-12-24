@@ -104,6 +104,9 @@ jobs:
             [ "${{ inputs.mode }}" = "check" ] || exit 1
           fi
 
+      - name: Posts leave at a fixed time
+        run: node scripts/test-bot-due.mjs
+
       - name: Deploy the bot and give it the Buffer secrets
         if: inputs.mode == 'deploy'
         working-directory: bot

@@ -105,6 +105,14 @@ async function postTweet(text, env) {
 // list channel ids.
 const BUFFER_API = 'https://api.buffer.com';
 const BUFFER_LEAD_MS = 3 * 60 * 1000;
+// On the next quarter hour, so the time is the same to the millisecond every
+// day. Buffer's Free plan takes one YouTube Short per 24 hours (December 2026):
+// with now + 3 minutes, a run a few milliseconds earlier than the day before
+// was "over the daily posting limit", and 16, 18 and 20 December were lost.
+export function bufferDueAt(nowMs) {
+  const q = 15 * 60 * 1000;
+  return new Date(Math.ceil((nowMs + BUFFER_LEAD_MS) / q) * q).toISOString();
+}
 
 async function bufferGraphQL(query, env) {
   const resp = await fetch(BUFFER_API, {
@@ -122,7 +130,7 @@ async function bufferGraphQL(query, env) {
 // opts.metadata is the service block of createPost, already in GraphQL syntax
 // (see shortsMetadata).
 async function postBuffer(text, env, nowMs, videoUrl = null, opts = {}) {
-  const dueAt = new Date(nowMs + BUFFER_LEAD_MS).toISOString();
+  const dueAt = bufferDueAt(nowMs);
   const channelId = opts.channelId || env.BUFFER_CHANNEL_ID;
   const metadata = opts.metadata ? `,\n      metadata: ${opts.metadata}` : '';
   // GraphQL strings need their quotes and newlines escaped; the tweets contain both.
