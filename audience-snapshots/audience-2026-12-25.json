@@ -1,0 +1,1017 @@
+{
+  "source": "statedoku-audience",
+  "collected_at": "2026-12-25T21:56:35.286Z",
+  "site": "https://statedoku.com",
+  "gameplay": {
+    "totals": [
+      {
+        "event_type": "play_complete",
+        "n": 355
+      },
+      {
+        "event_type": "play_retry",
+        "n": 57
+      },
+      {
+        "event_type": "play_start",
+        "n": 444
+      },
+      {
+        "event_type": "puzzle_first_move",
+        "n": 1079
+      },
+      {
+        "event_type": "puzzle_hint",
+        "n": 86
+      },
+      {
+        "event_type": "puzzle_lost",
+        "n": 1545
+      },
+      {
+        "event_type": "puzzle_solve",
+        "n": 382
+      },
+      {
+        "event_type": "puzzle_start",
+        "n": 5170
+      }
+    ],
+    "daily": [
+      {
+        "puzzle_date": "2026-12-25",
+        "starts": 17,
+        "first_moves": 5,
+        "hints": 1,
+        "solves": 4,
+        "losses": 1,
+        "avg_solve_sec": 193
+      },
+      {
+        "puzzle_date": "2026-12-24",
+        "starts": 29,
+        "first_moves": 13,
+        "hints": 2,
+        "solves": 2,
+        "losses": 6,
+        "avg_solve_sec": 267
+      },
+      {
+        "puzzle_date": "2026-12-23",
+        "starts": 36,
+        "first_moves": 20,
+        "hints": 3,
+        "solves": 5,
+        "losses": 11,
+        "avg_solve_sec": 362
+      },
+      {
+        "puzzle_date": "2026-12-22",
+        "starts": 34,
+        "first_moves": 17,
+        "hints": 5,
+        "solves": 2,
+        "losses": 10,
+        "avg_solve_sec": 450
+      },
+      {
+        "puzzle_date": "2026-12-21",
+        "starts": 36,
+        "first_moves": 23,
+        "hints": 6,
+        "solves": 7,
+        "losses": 9,
+        "avg_solve_sec": 402
+      },
+      {
+        "puzzle_date": "2026-12-20",
+        "starts": 15,
+        "first_moves": 7,
+        "hints": 1,
+        "solves": 1,
+        "losses": 4,
+        "avg_solve_sec": 160
+      },
+      {
+        "puzzle_date": "2026-12-19",
+        "starts": 26,
+        "first_moves": 11,
+        "hints": 1,
+        "solves": 4,
+        "losses": 4,
+        "avg_solve_sec": 201
+      },
+      {
+        "puzzle_date": "2026-12-18",
+        "starts": 26,
+        "first_moves": 15,
+        "hints": 0,
+        "solves": 5,
+        "losses": 8,
+        "avg_solve_sec": 866
+      },
+      {
+        "puzzle_date": "2026-12-17",
+        "starts": 35,
+        "first_moves": 17,
+        "hints": 3,
+        "solves": 7,
+        "losses": 5,
+        "avg_solve_sec": 369
+      },
+      {
+        "puzzle_date": "2026-12-16",
+        "starts": 33,
+        "first_moves": 14,
+        "hints": 1,
+        "solves": 3,
+        "losses": 8,
+        "avg_solve_sec": 234
+      },
+      {
+        "puzzle_date": "2026-12-15",
+        "starts": 41,
+        "first_moves": 21,
+        "hints": 1,
+        "solves": 1,
+        "losses": 13,
+        "avg_solve_sec": 123
+      },
+      {
+        "puzzle_date": "2026-12-14",
+        "starts": 46,
+        "first_moves": 25,
+        "hints": 1,
+        "solves": 3,
+        "losses": 15,
+        "avg_solve_sec": 503
+      },
+      {
+        "puzzle_date": "2026-12-13",
+        "starts": 37,
+        "first_moves": 15,
+        "hints": 2,
+        "solves": 5,
+        "losses": 6,
+        "avg_solve_sec": 252
+      },
+      {
+        "puzzle_date": "2026-12-12",
+        "starts": 32,
+        "first_moves": 13,
+        "hints": 1,
+        "solves": 1,
+        "losses": 11,
+        "avg_solve_sec": 105
+      },
+      {
+        "puzzle_date": "2026-12-11",
+        "starts": 35,
+        "first_moves": 19,
+        "hints": 2,
+        "solves": 5,
+        "losses": 9,
+        "avg_solve_sec": 121
+      },
+      {
+        "puzzle_date": "2026-12-10",
+        "starts": 47,
+        "first_moves": 23,
+        "hints": 0,
+        "solves": 4,
+        "losses": 10,
+        "avg_solve_sec": 520
+      },
+      {
+        "puzzle_date": "2026-12-09",
+        "starts": 46,
+        "first_moves": 24,
+        "hints": 0,
+        "solves": 8,
+        "losses": 6,
+        "avg_solve_sec": 310
+      },
+      {
+        "puzzle_date": "2026-12-08",
+        "starts": 38,
+        "first_moves": 24,
+        "hints": 2,
+        "solves": 9,
+        "losses": 9,
+        "avg_solve_sec": 289
+      },
+      {
+        "puzzle_date": "2026-12-07",
+        "starts": 40,
+        "first_moves": 13,
+        "hints": 0,
+        "solves": 1,
+        "losses": 9,
+        "avg_solve_sec": 500
+      },
+      {
+        "puzzle_date": "2026-12-06",
+        "starts": 36,
+        "first_moves": 15,
+        "hints": 1,
+        "solves": 2,
+        "losses": 11,
+        "avg_solve_sec": 465
+      },
+      {
+        "puzzle_date": "2026-12-05",
+        "starts": 33,
+        "first_moves": 17,
+        "hints": 2,
+        "solves": 4,
+        "losses": 7,
+        "avg_solve_sec": 649
+      },
+      {
+        "puzzle_date": "2026-12-04",
+        "starts": 46,
+        "first_moves": 21,
+        "hints": 0,
+        "solves": 8,
+        "losses": 8,
+        "avg_solve_sec": 284
+      },
+      {
+        "puzzle_date": "2026-12-03",
+        "starts": 40,
+        "first_moves": 25,
+        "hints": 4,
+        "solves": 4,
+        "losses": 16,
+        "avg_solve_sec": 592
+      },
+      {
+        "puzzle_date": "2026-12-02",
+        "starts": 49,
+        "first_moves": 32,
+        "hints": 4,
+        "solves": 5,
+        "losses": 18,
+        "avg_solve_sec": 342
+      },
+      {
+        "puzzle_date": "2026-12-01",
+        "starts": 52,
+        "first_moves": 25,
+        "hints": 1,
+        "solves": 2,
+        "losses": 17,
+        "avg_solve_sec": 284
+      },
+      {
+        "puzzle_date": "2026-11-30",
+        "starts": 46,
+        "first_moves": 30,
+        "hints": 2,
+        "solves": 4,
+        "losses": 17,
+        "avg_solve_sec": 1124
+      },
+      {
+        "puzzle_date": "2026-11-29",
+        "starts": 18,
+        "first_moves": 10,
+        "hints": 1,
+        "solves": 2,
+        "losses": 4,
+        "avg_solve_sec": 363
+      },
+      {
+        "puzzle_date": "2026-11-28",
+        "starts": 28,
+        "first_moves": 14,
+        "hints": 3,
+        "solves": 2,
+        "losses": 6,
+        "avg_solve_sec": 257
+      },
+      {
+        "puzzle_date": "2026-11-27",
+        "starts": 23,
+        "first_moves": 9,
+        "hints": 1,
+        "solves": 0,
+        "losses": 8,
+        "avg_solve_sec": null
+      },
+      {
+        "puzzle_date": "2026-11-26",
+        "starts": 30,
+        "first_moves": 12,
+        "hints": 2,
+        "solves": 4,
+        "losses": 9,
+        "avg_solve_sec": 844
+      }
+    ],
+    "countries": [
+      {
+        "country": "US",
+        "n": 1963
+      },
+      {
+        "country": "AU",
+        "n": 156
+      },
+      {
+        "country": "GB",
+        "n": 66
+      },
+      {
+        "country": "LV",
+        "n": 47
+      },
+      {
+        "country": "CA",
+        "n": 35
+      },
+      {
+        "country": "FR",
+        "n": 33
+      },
+      {
+        "country": "CN",
+        "n": 33
+      },
+      {
+        "country": "PL",
+        "n": 15
+      },
+      {
+        "country": "TH",
+        "n": 12
+      },
+      {
+        "country": "DE",
+        "n": 12
+      },
+      {
+        "country": "IE",
+        "n": 9
+      },
+      {
+        "country": "FI",
+        "n": 9
+      },
+      {
+        "country": "PT",
+        "n": 6
+      },
+      {
+        "country": "ES",
+        "n": 6
+      },
+      {
+        "country": "UZ",
+        "n": 5
+      },
+      {
+        "country": "NL",
+        "n": 5
+      },
+      {
+        "country": "IN",
+        "n": 5
+      },
+      {
+        "country": "GY",
+        "n": 4
+      },
+      {
+        "country": "DK",
+        "n": 4
+      },
+      {
+        "country": "TR",
+        "n": 3
+      },
+      {
+        "country": "SG",
+        "n": 3
+      },
+      {
+        "country": "PR",
+        "n": 3
+      },
+      {
+        "country": "KR",
+        "n": 3
+      },
+      {
+        "country": "KE",
+        "n": 3
+      },
+      {
+        "country": "IS",
+        "n": 3
+      }
+    ],
+    "langs": [
+      {
+        "lang": "en",
+        "n": 2430
+      },
+      {
+        "lang": "fr",
+        "n": 31
+      },
+      {
+        "lang": "es",
+        "n": 13
+      }
+    ],
+    "mistakes_dist": [
+      {
+        "mistakes": 0,
+        "n": 16
+      },
+      {
+        "mistakes": 1,
+        "n": 33
+      },
+      {
+        "mistakes": 2,
+        "n": 29
+      },
+      {
+        "mistakes": 3,
+        "n": 30
+      },
+      {
+        "mistakes": 4,
+        "n": 25
+      }
+    ],
+    "unique_puzzles_30d": 146,
+    "by_source": [
+      {
+        "src": "archive",
+        "event_type": "puzzle_first_move",
+        "last_7d": 17,
+        "prev_7d": 6
+      },
+      {
+        "src": "archive",
+        "event_type": "puzzle_hint",
+        "last_7d": 3,
+        "prev_7d": 1
+      },
+      {
+        "src": "archive",
+        "event_type": "puzzle_lost",
+        "last_7d": 6,
+        "prev_7d": 5
+      },
+      {
+        "src": "archive",
+        "event_type": "puzzle_solve",
+        "last_7d": 3,
+        "prev_7d": 2
+      },
+      {
+        "src": "archive",
+        "event_type": "puzzle_start",
+        "last_7d": 29,
+        "prev_7d": 9
+      },
+      {
+        "src": "direct",
+        "event_type": "play_complete",
+        "last_7d": 3,
+        "prev_7d": 7
+      },
+      {
+        "src": "direct",
+        "event_type": "play_start",
+        "last_7d": 5,
+        "prev_7d": 8
+      },
+      {
+        "src": "direct",
+        "event_type": "puzzle_first_move",
+        "last_7d": 36,
+        "prev_7d": 34
+      },
+      {
+        "src": "direct",
+        "event_type": "puzzle_hint",
+        "last_7d": 4,
+        "prev_7d": 2
+      },
+      {
+        "src": "direct",
+        "event_type": "puzzle_lost",
+        "last_7d": 14,
+        "prev_7d": 16
+      },
+      {
+        "src": "direct",
+        "event_type": "puzzle_solve",
+        "last_7d": 15,
+        "prev_7d": 10
+      },
+      {
+        "src": "direct",
+        "event_type": "puzzle_start",
+        "last_7d": 99,
+        "prev_7d": 122
+      },
+      {
+        "src": "guide",
+        "event_type": "play_complete",
+        "last_7d": 122,
+        "prev_7d": 85
+      },
+      {
+        "src": "guide",
+        "event_type": "play_retry",
+        "last_7d": 1,
+        "prev_7d": 11
+      },
+      {
+        "src": "guide",
+        "event_type": "play_start",
+        "last_7d": 144,
+        "prev_7d": 101
+      },
+      {
+        "src": "guide",
+        "event_type": "puzzle_first_move",
+        "last_7d": 7,
+        "prev_7d": 4
+      },
+      {
+        "src": "guide",
+        "event_type": "puzzle_hint",
+        "last_7d": 5,
+        "prev_7d": 1
+      },
+      {
+        "src": "guide",
+        "event_type": "puzzle_lost",
+        "last_7d": 6,
+        "prev_7d": 2
+      },
+      {
+        "src": "guide",
+        "event_type": "puzzle_solve",
+        "last_7d": 0,
+        "prev_7d": 1
+      },
+      {
+        "src": "guide",
+        "event_type": "puzzle_start",
+        "last_7d": 13,
+        "prev_7d": 13
+      },
+      {
+        "src": "other",
+        "event_type": "play_complete",
+        "last_7d": 0,
+        "prev_7d": 1
+      },
+      {
+        "src": "other",
+        "event_type": "play_start",
+        "last_7d": 0,
+        "prev_7d": 3
+      },
+      {
+        "src": "other",
+        "event_type": "puzzle_first_move",
+        "last_7d": 34,
+        "prev_7d": 51
+      },
+      {
+        "src": "other",
+        "event_type": "puzzle_hint",
+        "last_7d": 6,
+        "prev_7d": 4
+      },
+      {
+        "src": "other",
+        "event_type": "puzzle_lost",
+        "last_7d": 16,
+        "prev_7d": 24
+      },
+      {
+        "src": "other",
+        "event_type": "puzzle_solve",
+        "last_7d": 7,
+        "prev_7d": 9
+      },
+      {
+        "src": "other",
+        "event_type": "puzzle_start",
+        "last_7d": 53,
+        "prev_7d": 77
+      },
+      {
+        "src": "search",
+        "event_type": "play_complete",
+        "last_7d": 10,
+        "prev_7d": 5
+      },
+      {
+        "src": "search",
+        "event_type": "play_retry",
+        "last_7d": 1,
+        "prev_7d": 2
+      },
+      {
+        "src": "search",
+        "event_type": "play_start",
+        "last_7d": 13,
+        "prev_7d": 10
+      },
+      {
+        "src": "search",
+        "event_type": "puzzle_first_move",
+        "last_7d": 11,
+        "prev_7d": 14
+      },
+      {
+        "src": "search",
+        "event_type": "puzzle_hint",
+        "last_7d": 1,
+        "prev_7d": 1
+      },
+      {
+        "src": "search",
+        "event_type": "puzzle_lost",
+        "last_7d": 6,
+        "prev_7d": 11
+      },
+      {
+        "src": "search",
+        "event_type": "puzzle_solve",
+        "last_7d": 2,
+        "prev_7d": 0
+      },
+      {
+        "src": "search",
+        "event_type": "puzzle_start",
+        "last_7d": 16,
+        "prev_7d": 21
+      },
+      {
+        "src": "share",
+        "event_type": "puzzle_first_move",
+        "last_7d": 1,
+        "prev_7d": 1
+      },
+      {
+        "src": "share",
+        "event_type": "puzzle_lost",
+        "last_7d": 1,
+        "prev_7d": 1
+      },
+      {
+        "src": "share",
+        "event_type": "puzzle_start",
+        "last_7d": 2,
+        "prev_7d": 1
+      },
+      {
+        "src": "site",
+        "event_type": "puzzle_first_move",
+        "last_7d": 31,
+        "prev_7d": 97
+      },
+      {
+        "src": "site",
+        "event_type": "puzzle_hint",
+        "last_7d": 3,
+        "prev_7d": 8
+      },
+      {
+        "src": "site",
+        "event_type": "puzzle_lost",
+        "last_7d": 20,
+        "prev_7d": 78
+      },
+      {
+        "src": "site",
+        "event_type": "puzzle_solve",
+        "last_7d": 8,
+        "prev_7d": 10
+      },
+      {
+        "src": "site",
+        "event_type": "puzzle_start",
+        "last_7d": 42,
+        "prev_7d": 109
+      }
+    ],
+    "by_streak": [
+      {
+        "streak": "0",
+        "event_type": "puzzle_lost",
+        "last_7d": 43,
+        "prev_7d": 59
+      },
+      {
+        "streak": "1",
+        "event_type": "puzzle_solve",
+        "last_7d": 19,
+        "prev_7d": 13
+      },
+      {
+        "streak": "2-3",
+        "event_type": "puzzle_solve",
+        "last_7d": 2,
+        "prev_7d": 4
+      },
+      {
+        "streak": "4-7",
+        "event_type": "puzzle_solve",
+        "last_7d": 3,
+        "prev_7d": 4
+      },
+      {
+        "streak": "8-30",
+        "event_type": "puzzle_solve",
+        "last_7d": 2,
+        "prev_7d": 0
+      },
+      {
+        "streak": "archive",
+        "event_type": "puzzle_lost",
+        "last_7d": 26,
+        "prev_7d": 78
+      },
+      {
+        "streak": "archive",
+        "event_type": "puzzle_solve",
+        "last_7d": 9,
+        "prev_7d": 11
+      }
+    ],
+    "play": {
+      "games": [
+        {
+          "game": "place-the-state",
+          "starts_7d": 124,
+          "finishes_7d": 113,
+          "retries_7d": 1,
+          "starts_prev_7d": 18,
+          "finishes_prev_7d": 14,
+          "retries_prev_7d": 11,
+          "avg_score_pct_7d": 53,
+          "avg_score_pct_prev_7d": 45
+        },
+        {
+          "game": "state-capitals-match",
+          "starts_7d": 15,
+          "finishes_7d": 11,
+          "retries_7d": 0,
+          "starts_prev_7d": 80,
+          "finishes_prev_7d": 72,
+          "retries_prev_7d": 0,
+          "avg_score_pct_7d": 80,
+          "avg_score_pct_prev_7d": 65
+        },
+        {
+          "game": "state-silhouettes",
+          "starts_7d": 11,
+          "finishes_7d": 6,
+          "retries_7d": 1,
+          "starts_prev_7d": 0,
+          "finishes_prev_7d": 0,
+          "retries_prev_7d": 0,
+          "avg_score_pct_7d": 88,
+          "avg_score_pct_prev_7d": null
+        },
+        {
+          "game": "state-capitals-typing",
+          "starts_7d": 6,
+          "finishes_7d": 1,
+          "retries_7d": 0,
+          "starts_prev_7d": 16,
+          "finishes_prev_7d": 8,
+          "retries_prev_7d": 0,
+          "avg_score_pct_7d": 7,
+          "avg_score_pct_prev_7d": 14
+        },
+        {
+          "game": "confederate-states",
+          "starts_7d": 2,
+          "finishes_7d": 2,
+          "retries_7d": 0,
+          "starts_prev_7d": 1,
+          "finishes_prev_7d": 1,
+          "retries_prev_7d": 0,
+          "avg_score_pct_7d": 55,
+          "avg_score_pct_prev_7d": 100
+        },
+        {
+          "game": "border-states",
+          "starts_7d": 1,
+          "finishes_7d": 0,
+          "retries_7d": 0,
+          "starts_prev_7d": 0,
+          "finishes_prev_7d": 0,
+          "retries_prev_7d": 0,
+          "avg_score_pct_7d": null,
+          "avg_score_pct_prev_7d": null
+        },
+        {
+          "game": "state-abbreviations",
+          "starts_7d": 1,
+          "finishes_7d": 1,
+          "retries_7d": 0,
+          "starts_prev_7d": 0,
+          "finishes_prev_7d": 0,
+          "retries_prev_7d": 0,
+          "avg_score_pct_7d": 100,
+          "avg_score_pct_prev_7d": null
+        },
+        {
+          "game": "states-connections",
+          "starts_7d": 1,
+          "finishes_7d": 0,
+          "retries_7d": 0,
+          "starts_prev_7d": 0,
+          "finishes_prev_7d": 0,
+          "retries_prev_7d": 0,
+          "avg_score_pct_7d": null,
+          "avg_score_pct_prev_7d": null
+        },
+        {
+          "game": "thirteen-colonies",
+          "starts_7d": 1,
+          "finishes_7d": 1,
+          "retries_7d": 0,
+          "starts_prev_7d": 2,
+          "finishes_prev_7d": 1,
+          "retries_prev_7d": 0,
+          "avg_score_pct_7d": 100,
+          "avg_score_pct_prev_7d": 100
+        },
+        {
+          "game": "state-flags",
+          "starts_7d": 0,
+          "finishes_7d": 0,
+          "retries_7d": 0,
+          "starts_prev_7d": 5,
+          "finishes_prev_7d": 2,
+          "retries_prev_7d": 2,
+          "avg_score_pct_7d": null,
+          "avg_score_pct_prev_7d": 3
+        }
+      ],
+      "by_lang": [
+        {
+          "lang": "en",
+          "event_type": "play_complete",
+          "last_7d": 135,
+          "prev_7d": 95
+        },
+        {
+          "lang": "en",
+          "event_type": "play_retry",
+          "last_7d": 2,
+          "prev_7d": 11
+        },
+        {
+          "lang": "en",
+          "event_type": "play_start",
+          "last_7d": 162,
+          "prev_7d": 118
+        },
+        {
+          "lang": "fr",
+          "event_type": "play_complete",
+          "last_7d": 0,
+          "prev_7d": 3
+        },
+        {
+          "lang": "fr",
+          "event_type": "play_retry",
+          "last_7d": 0,
+          "prev_7d": 2
+        },
+        {
+          "lang": "fr",
+          "event_type": "play_start",
+          "last_7d": 0,
+          "prev_7d": 4
+        }
+      ]
+    },
+    "ratings": {
+      "ratings": 32,
+      "average": 3.66,
+      "comments": 8,
+      "last_7d": 2,
+      "prev_7d": 3,
+      "dist": [
+        {
+          "rating": 5,
+          "n": 15
+        },
+        {
+          "rating": 4,
+          "n": 5
+        },
+        {
+          "rating": 3,
+          "n": 5
+        },
+        {
+          "rating": 1,
+          "n": 7
+        }
+      ],
+      "by_page": [
+        {
+          "page": "/",
+          "n": 19,
+          "average": 3.26
+        },
+        {
+          "page": "/play/state-capitals-match/",
+          "n": 6,
+          "average": 4.67
+        },
+        {
+          "page": "/play/place-the-state/",
+          "n": 3,
+          "average": 3.67
+        },
+        {
+          "page": "/play/biggest-cities/",
+          "n": 1,
+          "average": 5
+        },
+        {
+          "page": "/play/state-abbreviations/",
+          "n": 1,
+          "average": 5
+        },
+        {
+          "page": "/play/state-capitals-typing/",
+          "n": 1,
+          "average": 5
+        },
+        {
+          "page": "/play/state-silhouettes/",
+          "n": 1,
+          "average": 1
+        }
+      ]
+    }
+  },
+  "subscribers": {
+    "ok": true,
+    "summary": {
+      "total": 14,
+      "active": 9,
+      "inactive": 5,
+      "langs": 1,
+      "countries": 4
+    },
+    "breakdowns": {
+      "byLang": [
+        {
+          "lang": "en",
+          "n": 9
+        }
+      ],
+      "byHour": [
+        {
+          "hour_utc": 16,
+          "n": 4
+        },
+        {
+          "hour_utc": 17,
+          "n": 5
+        }
+      ],
+      "byCountry": [
+        {
+          "country": "US",
+          "n": 6
+        },
+        {
+          "country": "SE",
+          "n": 1
+        },
+        {
+          "country": "MN",
+          "n": 1
+        },
+        {
+          "country": "FR",
+          "n": 1
+        }
+      ]
+    },
+    "generated_at": "2026-12-25T21:56:38.712Z"
+  }
+}
