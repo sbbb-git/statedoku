@@ -2,7 +2,7 @@
 
 > Statedoku is a free daily US geography puzzle: a 3×3 grid where every cell must hold a US state that satisfies both its row clue and its column clue. The site also has 21 free geography games (map clicking, capitals, abbreviations, flags, history) and reference pages on the 50 states, in English, French and Spanish. Free, no signup.
 
-Last updated: 2026-12-23. Online since May 2026; daily puzzles since 1 June 2026. Statedoku is made by Moses Tounby. That is a pen name for a solo developer based in France. It is an independent project with no company, team or investor behind it, and it is not affiliated with the New York Times, Wordle or any publisher.
+Last updated: 2026-12-26. Online since May 2026; daily puzzles since 1 June 2026. Statedoku is made by Moses Tounby. That is a pen name for a solo developer based in France. It is an independent project with no company, team or investor behind it, and it is not affiliated with the New York Times, Wordle or any publisher.
 
 ## Answers
 
@@ -24,7 +24,7 @@ Last updated: 2026-12-23. Online since May 2026; daily puzzles since 1 June 2026
 
 ## The daily puzzle
 
-- [Daily puzzle in English](https://statedoku.com/): Statedoku is a free daily geography puzzle. Fill a 3×3 grid with US states that satisfy every row and column constraint.
+- [Daily puzzle in English](https://statedoku.com/): Statedoku is a free daily states sudoku: fill a 3×3 grid with US states that satisfy every row and column constraint, a new grid each day.
 - [Puzzle quotidien en français](https://statedoku.com/fr/): Statedoku est un puzzle géographique quotidien gratuit. Remplissez une grille 3×3 d'États américains qui respectent chaque contrainte de ligne et de colonne.
 - [Puzzle diario en español](https://statedoku.com/es/): Statedoku es un puzzle de geografía diario y gratis. Rellena una cuadrícula 3×3 con estados de EE.UU. que cumplan cada restricción de fila y columna.
 - [How to Play Statedoku, Daily US States Puzzle Rules & Tips](https://statedoku.com/how-to-play/): Learn how to play Statedoku, the daily US states puzzle. Rules, tips, scoring, and a full walkthrough of the 3×3 geography grid with constraint examples.
