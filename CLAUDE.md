@@ -930,6 +930,15 @@ YouTube Short per 24 hours since December 2026: the bot posts on the quarter
 hour (`bufferDueAt`), and never schedule a second Short by hand on the same
 day. Mode `check` of the bot workflow lists the last posts and their errors
 (`bot/buffer-recent.mjs`); look at it each Saturday.
+**Duo series, from 28 December 2026** (owner: "ça tourne en rond", 100 videos
+as different from one another as possible, no shared look). Each video is its
+own world (`scripts/video/worlds/`, README there; `FETE=1` adds lights and snow
+for the holidays). `scripts/video/duo.json` gives the day, texts and author
+(`by`: claude or chatgpt, half each; the views compare them), `add-duo.cjs`
+places them: re-run it after any script that rebuilds or reorders the list.
+No people drawn in code: the owner refused them outright on 28 December.
+People and realistic scenes come from an image generator, always invented
+characters. A new video ships only after both authors reviewed it.
 `scripts/video/EXPERIMENTS.md` holds the calendar and how to read the result;
 read it on 24 November and build more of what worked. Photos are NASA's only
 (public domain, credits in `scripts/video/photos/CREDITS.md`).

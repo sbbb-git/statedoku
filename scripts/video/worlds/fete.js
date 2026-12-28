@@ -1,0 +1,7 @@
+// FETE=1: a string of lights along the top and light snow over any world, for the end-of-year weeks.
+(() => { const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; c.style.cssText = 'position:absolute;left:0;top:0;z-index:99'; const x = c.getContext('2d'), R = rng(7), F = [...Array(46)].map(() => [R() * 1080, R() * 1920, 50 + R() * 80, 3 + R() * 6, R() * 6]), C = ['#FF4D4D', '#FFD23F', '#2FBF8F', '#4D9BFF'];
+  const f = window.frame, y = u => 60 + 200 * u * (1 - u);
+  window.frame = t => { f(t); if (!c.parentNode) document.body.appendChild(c); x.clearRect(0, 0, 1080, 1920);
+    for (const [a, b, v, r, s] of F) { x.beginPath(); x.arc((a + Math.sin(t + s) * 24 + 1080) % 1080, (b + t * v) % 1920, r, 0, 7); x.fillStyle = 'rgba(255,255,255,.9)'; x.fill(); x.strokeStyle = 'rgba(120,150,190,.35)'; x.lineWidth = 1.5; x.stroke(); }
+    x.strokeStyle = '#1F4A33'; x.lineWidth = 6; x.beginPath(); for (let i = 0; i <= 90; i++) { const u = i / 30 % 1; x.lineTo(i * 12, y(i === 90 ? 1 : u)); } x.stroke();
+    for (let i = 0; i < 12; i++) { const px = 45 + i * 90, py = y(px / 360 % 1) + 20, on = (i + Math.floor(t * 2)) % 2, k = C[i % 4]; if (on) { const g = x.createRadialGradient(px, py, 4, px, py, 46); g.addColorStop(0, k + 'AA'); g.addColorStop(1, k + '00'); x.fillStyle = g; x.fillRect(px - 46, py - 46, 92, 92); } x.fillStyle = '#1F4A33'; x.fillRect(px - 7, py - 24, 14, 12); x.beginPath(); x.ellipse(px, py + 4, 13, 19, 0, 0, 7); x.globalAlpha = on ? 1 : .6; x.fillStyle = k; x.fill(); x.globalAlpha = 1; } }; })();

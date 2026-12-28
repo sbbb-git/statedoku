@@ -1,0 +1,9 @@
+{
+ "drop": ["y05-december-states", "y07-new-year-drops"],
+ "keep": [{ "slug": "y08-midnight-crosses-america", "date": "2026-12-31" }, { "slug": "y09-january-states", "date": "2027-01-01" }],
+ "videos": [
+  { "n": 301, "date": "2026-12-28", "by": "claude", "slug": "z01-departures", "text": "Five flights, five capitals, no state on the board. How many did you call before it flipped?", "title": "Departures: name the state before the board flips", "tags": ["capitals", "geography"] },
+  { "n": 302, "date": "2026-12-29", "by": "claude", "slug": "z02-alaska-box", "text": "Most US maps shrink Alaska into a little box. We took it out. Did you expect it to be this big?", "title": "Your US map is lying about Alaska", "tags": ["alaska", "maps"] },
+  { "n": 303, "date": "2026-12-30", "by": "claude", "slug": "z03-group-chat", "text": "The 50 states have a group chat and it is going as well as you think. Which one are you?", "title": "If the 50 states had a group chat", "tags": ["statehumor", "geography"] }
+ ]
+}
