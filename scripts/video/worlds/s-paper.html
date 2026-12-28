@@ -1,0 +1,33 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{background:#EFE3CB}#p{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#F6ECD8,#E6D5B4)}
+h1{position:absolute;left:60px;right:60px;top:240px;font:400 118px/1.02 'DM Serif Display';color:#2A2118;text-align:center;white-space:pre-line}h1 b{font-weight:400;color:#C8452D}
+#w{position:absolute;left:20px;top:650px;width:1040px;height:760px}#w svg{position:absolute;inset:0;width:100%;height:auto;overflow:visible}#n{position:absolute;left:0;right:0;top:1350px;text-align:center;font:400 150px 'DM Serif Display';color:#C8452D}#n small{display:block;font:700 46px Inter;color:#2A2118;margin-top:4px}#s{position:absolute;left:60px;top:180px;right:60px;text-align:center;font:700 34px Inter;letter-spacing:.2em;color:#8A7455}</style>
+<body><div id="p"></div><div id="s">STATEDOKU</div><h1></h1><div id="w">{{MAP}}</div><div id="n"></div><script src="lib.js"></script><script>
+// Paper cut-out: Alaska leaves its little box, takes its true size, then fills with 430 Rhode Islands.
+// Total areas, Census: Alaska 665,384 sq mi, Texas 268,596, Rhode Island 1,545. 665384/1545 = 430.
+const NS = 'http://www.w3.org/2000/svg', AK = 665384, TX = 268596, RI = 1545; if (Math.floor(AK / RI) !== 430) throw Error('RI count');
+const T = { cut: 2.2, grow: 4.0, land: 5.5, tx: 7.6, fill: 10.8, end: 16.2 }; let svg, ak, box, pts = [], kx, a0;
+const ev = [{ t: .1, k: 'press' }, { t: T.cut, k: 'scratch', f: 1500, g: .9 }, { t: T.grow, k: 'whoosh' }, { t: T.land, k: 'thud' }, { t: T.tx, k: 'press' }, { t: T.end, k: 'press' }, { t: T.end + .1, k: 'ding', f: 659 }];
+for (let i = 0; i < 60; i++) ev.push({ t: T.fill + 4.3 * i / 60, k: 'pop', f: 380 + i * 9, g: .35 });
+window.V = { dur: 19.6, events: ev, bed: { bpm: 96, attack: 40, decay: 2.2, chords: [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]], arp: [0, 2, 1, 2, 3, 2, 1, 2], hat: [1, 3] } };
+const area = el => { const b = el.getBBox(), q = svg.createSVGPoint(); let n = 0, s = b.width / 90; for (q.x = b.x; q.x < b.x + b.width; q.x += s) for (q.y = b.y; q.y < b.y + b.height; q.y += s) if (el.isPointInFill(q)) n++; return n * s * s; };
+window.init = () => { svg = $('#w svg'); svg.removeAttribute('class'); svg.querySelectorAll('title').forEach(e => e.remove()); const PAL = ['#D9A441', '#7F9C6C', '#C98B6B', '#6E93A6', '#B9A77C'];
+  const P = [...svg.querySelectorAll('path[data-usps]')]; P.forEach((p, i) => { p.style.cssText = `fill:${PAL[(i * 7) % 5]};stroke:#F6ECD8;stroke-width:1.6;stroke-linejoin:round`; });
+  ak = P.find(p => p.dataset.usps === 'AK'); a0 = ak.getBBox(); const tx = P.find(p => p.dataset.usps === 'TX'), ri = P.find(p => p.dataset.usps === 'RI');
+  kx = Math.sqrt(area(tx) * 570641 / 261232 / area(ak)); if (Math.abs(kx - 1 / .35) > .08) throw Error('scale ' + kx); // land areas; Albers USA draws Alaska at 0.35
+                                    // true scale against the Texas drawn on this very map
+  
+  box = document.createElementNS(NS, 'rect'); for (const [k, v] of Object.entries({ x: Math.max(4, a0.x - 8), y: a0.y - 8, width: a0.x + a0.width + 8 - Math.max(4, a0.x - 8), height: a0.height + 16, fill: 'none', stroke: '#C8452D', 'stroke-width': 3, 'stroke-dasharray': '9 7' })) box.setAttribute(k, v); svg.appendChild(box);
+  ak.style.fill = '#C8452D'; const g = document.createElementNS(NS, 'g'); svg.appendChild(g); g.appendChild(ak); window.G = g;
+  let s = Math.sqrt(area(ak) / 470), best; const q = svg.createSVGPoint(); for (let it = 0; it < 60; it++) { const l = []; let r = 0; for (let y = a0.y + s * .3; y < a0.y + a0.height; y += s * .87, r++) for (let x = a0.x + (r % 2) * s / 2; x < a0.x + a0.width; x += s) { q.x = x; q.y = y; if (ak.isPointInFill(q)) l.push([x, y]); } best = l; if (l.length >= 430 && l.length < 436) break; s *= Math.sqrt(l.length / 432); }
+  if (best.length < 430) throw Error('only ' + best.length + ' points'); pts = best.slice(0, 430); const rb = ri.getBBox(), rs = s * .8 / Math.max(rb.width, rb.height), R = rng(5);
+  pts = pts.map(([x, y]) => { const e = document.createElementNS(NS, 'path'); e.setAttribute('d', ri.getAttribute('d')); e.style.cssText = 'fill:#F6ECD8;stroke:none'; g.appendChild(e); return { e, x, y, r: R() * 60 - 30 }; }).sort((a, b) => a.x - b.x);
+  pts.forEach(p => { p.base = k => `translate(${p.x} ${p.y}) rotate(${p.r}) scale(${rs * k}) translate(${-rb.x - rb.width / 2} ${-rb.y - rb.height / 2})`; }); };
+let h = ''; const head = s => { if (s !== h) { h = s; $('h1').innerHTML = s; } };
+window.frame = t => { const e = eIO(prog(t, T.grow, T.land - T.grow)), cx = a0.x + a0.width / 2, cy = a0.y + a0.height / 2, wob = t > T.cut && t < T.grow ? Math.sin(t * 34) * 2.2 * prog(t, T.cut, 1) : 0;
+  const hit = t > T.land ? Math.exp(-(t - T.land) * 9) * Math.sin((t - T.land) * 50) * 14 : 0, k = lerp(1, kx, e) * (1 + .12 * Math.sin(Math.PI * e));
+  $('#w').style.transform = `translateY(${hit}px)`; G.setAttribute('transform', `translate(${lerp(cx, 470, e)} ${lerp(cy, 330, e)}) rotate(${wob + 6 * Math.sin(Math.PI * e)}) scale(${k}) translate(${-cx} ${-cy})`);
+  ak.style.strokeWidth = 1.6 / k; G.style.filter = e > 0 ? `drop-shadow(0 ${4 + 30 * Math.sin(Math.PI * e)}px ${5 + 16 * Math.sin(Math.PI * e)}px rgba(60,40,15,.45))` : 'none'; box.style.opacity = prog(t, T.cut - .4, .3); box.style.strokeDashoffset = -t * 40;
+  const n = t < T.fill ? 0 : Math.round(430 * prog(t, T.fill, 4.4)); pts.forEach((p, i) => { const u = i < n ? eBack((t - T.fill - 4.4 * i / 430) / .3) : 0; p.e.setAttribute('transform', p.base(Math.max(.0001, u))); });
+  head(t < T.cut ? 'This map is\n<b>lying</b> to you.' : t < T.land ? 'Take Alaska\nout of its box.' : t < T.tx ? 'This is its\n<b>real</b> size.' : t < T.fill ? 'More than\n<b>two Texases</b>.' : t < T.end ? 'Now count the\nRhode Islands.' : 'Who drew\nthat box?');
+  const c = n ? `${n}<small>Rhode Islands fit in Alaska<br>by total area</small>` : ''; if ($('#n').dataset.c !== c) { $('#n').dataset.c = c; $('#n').innerHTML = c; } };
+</script>

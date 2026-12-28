@@ -1,0 +1,33 @@
+<!DOCTYPE html><meta charset="utf-8"><body><canvas id="c" width="1080" height="1920"></canvas><script src="lib.js"></script><script>
+// Split-flap departures board: five capitals leave, name the state before the flaps do.
+const ROWS = [['SALEM', 'OREGON'], ['PIERRE', 'SOUTH DAKOTA'], ['FRANKFORT', 'KENTUCKY'], ['MONTPELIER', 'VERMONT'], ['DOVER', 'DELAWARE']];
+const AZ = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ', X = $('#c').getContext('2d'), R = rng(4), ev = [{ t: .05, k: 'bong', f: 784 }, { t: .42, k: 'bong', f: 587 }], cells = [];
+const START = 2.6, STEP = 3.1, CW = 81, SW = 62;
+function line(y, x, w, h, text, n, seq, col) { // seq: [[time, text], ...]
+  for (let i = 0; i < n; i++) { const steps = []; let cur = ' ';
+    for (const [t0, s] of seq) { const to = s[i] || ' '; if (to === cur) continue; const k = 5 + Math.floor(R() * 5); let t = t0 + i * .035;
+      for (let j = 0; j < k; j++) { const ch = j === k - 1 ? to : AZ[1 + Math.floor(R() * 26)]; steps.push([t, cur, ch]); cur = ch; if (j % 2 === 0) ev.push({ t, k: 'clack', f: 700 + R() * 700, g: .22 }); t += .062; } }
+    cells.push({ x: x + i * w, y, w: w - 6, h, steps, col }); } }
+ROWS.forEach(([c, s], k) => { const y = 400 + k * 204;
+  line(y, 66, CW, 108, c, 11, [[.12 + k * .12, c]], '#F7F3E8');
+  line(y + 114, 66, SW, 66, s, 12, [[.5 + k * .12, '? ? ?'], [START + k * STEP + 1.9, s]], '#FFC629'); });
+const END = START + 5 * STEP + .2; ROWS.forEach((_, k) => ev.push({ t: START + k * STEP + 2.4, k: 'ding', f: 880 + k * 90, g: .5 }));
+for (let k = 0; k < 5; k++) for (let j = 0; j < 3; j++) ev.push({ t: START + k * STEP + .1 + j * .6, k: 'tap', g: .7 });
+line(1440, 66, CW, 108, '', 11, [[END, 'YOUR SCORE']], '#F7F3E8');
+window.V = { dur: END + 3.2, events: ev, bed: { bpm: 72, attack: 1.2, decay: .25, chords: [[57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 65], [52, 55, 59, 62]], arp: [0, null, 2, null, 3, null, 1, null] } };
+function half(c, ch, top, sy) { X.save(); const m = c.y + c.h / 2; X.translate(0, m); X.scale(1, sy); X.translate(0, -m); X.beginPath(); X.rect(c.x, top ? c.y : m, c.w, c.h / 2); X.clip();
+  X.fillStyle = top ? '#26282B' : '#1D1F21'; X.beginPath(); X.roundRect(c.x, c.y, c.w, c.h, 9); X.fill(); X.fillStyle = c.col; X.font = `500 ${c.h * .84}px Oswald`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(ch, c.x + c.w / 2, m + c.h * .045); 
+  if (sy < 1) { X.fillStyle = `rgba(0,0,0,${.5 * (1 - sy)})`; X.fillRect(c.x, c.y, c.w, c.h); } X.restore(); }
+window.frame = t => { X.fillStyle = '#0B0C0D'; X.fillRect(0, 0, 1080, 1920);
+  const g = X.createLinearGradient(0, 0, 0, 1920); g.addColorStop(0, '#2B2E31'); g.addColorStop(.16, '#17191B'); g.addColorStop(1, '#0B0C0D'); X.fillStyle = g; X.fillRect(0, 0, 1080, 1920);
+  X.fillStyle = '#FFC629'; X.fillRect(0, 196, 1080, 150); X.fillStyle = '#111'; X.font = '700 84px Oswald'; X.textAlign = 'left'; X.textBaseline = 'middle'; X.fillText('DEPARTURES', 66, 275);
+  X.font = '700 46px Oswald'; X.textAlign = 'right'; X.fillText('NAME THE STATE', 1014, 277);
+  const k = Math.floor((t - START) / STEP), u = (t - START) - k * STEP;
+  if (k >= 0 && k < 5) { X.fillStyle = 'rgba(255,198,41,.13)'; X.fillRect(0, 386 + k * 204, 1080, 204); if (u < 1.9) { X.fillStyle = '#FFC629'; X.fillRect(0, 386 + k * 204, 14, 204); X.beginPath(); X.moveTo(930, 546 + k * 204); X.arc(930, 546 + k * 204, 36, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * (1 - u / 1.9)); X.fill(); } }
+  for (const c of cells) { let s = null; for (const q of c.steps) if (t >= q[0]) s = q; else break;
+    if (c.y > 1400 && t < END) continue;
+    if (!s) { half(c, ' ', true, 1); half(c, ' ', false, 1); } else { const f = clamp((t - s[0]) / .058); half(c, s[2], true, 1); half(c, f < 1 ? s[1] : s[2], false, 1); if (f < .5) half(c, s[1], true, 1 - 2 * f); else if (f < 1) half(c, s[2], false, 2 * f - 1); }
+    X.fillStyle = '#060707'; X.fillRect(c.x, c.y + c.h / 2 - 1.5, c.w, 3); }
+  if (t > END + .9) { X.fillStyle = '#FFC629'; X.font = '700 62px Oswald'; X.textAlign = 'left'; X.fillText('OUT OF 5? COMMENT IT.', 66, 1610); }
+  X.fillStyle = '#8B9094'; X.font = '500 38px Oswald'; X.textAlign = 'left'; X.fillText('STATEDOKU', 66, 160); };
+</script>
