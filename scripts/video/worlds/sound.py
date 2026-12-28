@@ -35,5 +35,12 @@ if bed:
         for j in bed.get('hat', []): put(.09*fx('tap', 0), (i*4+j)*beat)
         for j in bed.get('kick', []): put(.3*fx('thud', 0), (i*4+j)*beat)
         i += 1
+import os
+vo = sys.argv[1].replace('/out/', '/').replace('.json', '.vo.json')
+if os.path.exists(vo):  # speech over the bed: the bed ducks under each line
+    base = os.path.dirname(vo); duck = np.ones(len(mix)); sp = np.zeros(len(mix))
+    for l in json.load(open(vo))['lines']:
+        x = np.fromfile(os.path.join(base, l['f']), '<f4'); i = int(l['t'] * R); x = x[:len(mix) - i]; sp[i:i + len(x)] += x * 1.25; duck[max(0, i - R // 10):i + len(x) + R // 10] = .42
+    mix = mix * lp(duck, 4001) + sp
 mix = mix[:n]; mix *= .85/max(.85, np.abs(mix).max()); f = int(R*.35); mix[-f:] *= np.linspace(1, 0, f)
 with wave.open(sys.argv[2], 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(R); w.writeframes((mix*32000).astype(np.int16).tobytes())

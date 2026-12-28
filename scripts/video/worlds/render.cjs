@@ -5,7 +5,8 @@ const [name, flag] = process.argv.slice(2), FPS = 30, D = __dirname, OUT = path.
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   let html = fs.readFileSync(path.join(D, name + '.html'), 'utf8');
-  if (html.includes('{{MAP}}')) html = html.replace('{{MAP}}', () => fs.readFileSync(process.env.MAP_SVG || path.join(D, '../../../data/us-map.svg'), 'utf8'));
+  if (html.includes('{{MAP}}')) html = html.replace('{{MAP}}', () => fs.readFileSync(process.env.MAP_SVG, 'utf8'));
+  html = html.replace('{{VO}}', () => 'window.VO=' + (fs.existsSync(path.join(D, name + '.vo.json')) ? fs.readFileSync(path.join(D, name + '.vo.json'), 'utf8') : 'null'));
   if (process.env.FETE) html += '<script src="fete.js"></script>';
   const tmp = path.join(D, `.tmp-${name}.html`); fs.writeFileSync(tmp, html);
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
