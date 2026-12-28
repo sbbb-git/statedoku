@@ -1,6 +1,6 @@
 // Shared by every world: maths and fonts only. No layout, no colour, no header:
 // each video draws its own picture from scratch, so two videos never share a look.
-const FONTS = { Inter: [500, 700, 900], Oswald: [500, 700], Caveat: [700], 'Patrick Hand': [400], 'Playfair Display': [900], 'Old Standard TT': [400, 700], UnifrakturCook: [700], 'DM Serif Display': [400], 'Bowlby One': [400] };
+const FONTS = { Inter: [500, 700, 900], Oswald: [500, 700], Caveat: [700], 'Patrick Hand': [400], 'Playfair Display': [900], 'Old Standard TT': [400, 700], UnifrakturCook: [700], 'DM Serif Display': [400], 'Bowlby One': [400], 'Courier Prime': [400, 700], 'Special Elite': [400], 'Archivo Black': [400], 'Space Mono': [700] };
 const css = Object.entries(FONTS).flatMap(([n, ws]) => ws.map(w => `@font-face{font-family:'${n}';font-weight:${w};src:url(fonts/${n.toLowerCase().replace(/ /g, '-')}-latin-${w}-normal.woff2)}`)).join('');
 document.head.insertAdjacentHTML('beforeend', `<style>${css}*{box-sizing:border-box;margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden;position:relative}</style>`);
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));

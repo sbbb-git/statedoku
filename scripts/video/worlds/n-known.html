@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{background:#22303C}#bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#34485A,#182129)}
+#h{position:absolute;left:70px;right:70px;top:210px;color:#fff;font:400 84px/1.05 'Archivo Black'}#h small{display:block;font:700 38px 'Courier Prime';color:#F2C14E;margin-top:20px}
+.c{position:absolute;left:70px;top:590px;width:900px;height:640px;background:#FBF8EF;box-shadow:0 22px 50px rgba(0,0,0,.5);border-radius:6px;padding:0 54px;background-image:repeating-linear-gradient(transparent 0 88px,#C9D8E3 88px 91px);background-position:0 118px}
+.c i{position:absolute;left:0;right:0;top:0;height:110px;font:400 50px/114px 'Archivo Black';color:#fff;padding-left:54px;letter-spacing:.02em;border-radius:6px 6px 0 0}.c p{position:absolute;left:54px;right:40px;top:142px;font:700 53px/91px 'Courier Prime';color:#1B2229;white-space:pre-line}
+#f{position:absolute;left:70px;right:150px;top:1290px;font:700 32px/1.4 'Courier Prime';color:#C6D3DD}#b{position:absolute;left:70px;top:1410px;font:700 30px 'Courier Prime';color:#8FA3B3;letter-spacing:.15em}</style>
+<body><div id="bg"></div><div id="h">US strikes Havana:<br>what we know<small>As of Monday morning, December 28, 2026</small></div><div id="w"></div><div id="f">Claims are given with who makes them.<br>Reported by CBS, NBC, CNBC, Fox News.</div><div id="b">STATEDOKU</div><script src="lib.js"></script><script>
+// Five index cards: what happened, then each side in its own words. No opinion, no footage.
+const C = [['WHAT HAPPENED', '#2F4B63', 'US jets hit a shipyard\nin Havana, Cuba,\nat about 2 a.m. Eastern\non Monday.'],
+ ['WASHINGTON SAYS', '#1F5FA8', 'The site was used to\nbuild attack drones that\nthreatened the\nUnited States.'],
+ ['HAVANA SAYS', '#B3392F', 'The strike violates\ninternational law.\nOne person was injured.'],
+ ['IN CONGRESS', '#5B4B8A', 'Some members back the\nstrike. Others say it\nneeded a vote first.'],
+ ['WHAT NEXT', '#2E7D5B', 'Trump expects no\nimmediate new strikes,\nbut warns Cuba not to\nrespond. Cuba says it\nreserves the right to.']];
+const ST = 5.0, A0 = -.9, ev = [], R = rng(8), end = A0 + C.length * ST; const cs = C.map(([l, c, s], i) => { const e = document.createElement('div'); e.className = 'c'; e.innerHTML = `<i style="background:${c}">${l}</i><p></p>`; $('#w').appendChild(e); const t0 = A0 + i * ST;
+  if (t0 > 0) ev.push({ t: t0, k: 'whoosh', g: .4 }, { t: t0 + .4, k: 'press', g: .8 }); for (let j = 0; j < s.length; j += 2) if (t0 + .55 + j * .022 > 0) ev.push({ t: t0 + .55 + j * .022, k: 'clack', f: 600 + R() * 300, g: .16 }); return { e, s, t0, r: [-1.2, 1.1, -.7, 1.4, 0][i], c: '' }; });
+window.V = { dur: end + 1.2, events: ev, bed: { bpm: 60, attack: 1.2, decay: .35, chords: [[45, 52, 57], [41, 48, 53], [43, 50, 55], [45, 52, 57]] } };
+window.frame = t => cs.forEach((c, i) => { const k = i === 0 ? 1 : eOut((t - c.t0) / .5), under = cs.filter((d, j) => j > i && t > d.t0 + .3).length; c.e.style.visibility = k > 0 ? 'visible' : 'hidden';
+  c.e.style.transform = `translate(${lerp(1100, 0, k)}px,${-under * 12}px) rotate(${c.r}deg)`; const s = c.s.slice(0, Math.max(0, Math.floor((t - c.t0 - .55) / .022))); if (s !== c.c) { c.c = s; c.e.querySelector('p').textContent = s; } });
+</script>
