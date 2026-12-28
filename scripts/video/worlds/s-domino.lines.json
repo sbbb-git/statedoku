@@ -1,0 +1,37 @@
+{
+ "start": 0.3,
+ "cast": {
+  "N": {
+   "voice": "en-US-AndrewNeural",
+   "rate": "-2%"
+  }
+ },
+ "lines": [
+  {
+   "who": "N",
+   "text": "Three generations, one domino table in Miami.",
+   "gap": 0
+  },
+  {
+   "who": "N",
+   "text": "Mateo thinks he has this one.",
+   "gap": 0.5
+  },
+  {
+   "who": "N",
+   "text": "About 2.9 million people of Cuban origin live in the United States.",
+   "say": "About two point nine million people of Cuban origin live in the United States.",
+   "gap": 0.6
+  },
+  {
+   "who": "N",
+   "text": "Most of them live in Florida.",
+   "gap": 0.35
+  },
+  {
+   "who": "N",
+   "text": "Now it's Mom's turn.",
+   "gap": 0.7
+  }
+ ]
+}

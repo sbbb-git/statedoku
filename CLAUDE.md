@@ -939,7 +939,7 @@ places them: re-run it after any script that rebuilds or reorders the list.
 No people drawn in code: the owner refused them outright on 28 December.
 People and realistic scenes come from an image generator, always invented
 characters. A new video ships only after both authors reviewed it.
-News videos (US and Cuba, z04 to z11, 28 December 2026): `plain: true` in
+News videos (US and Cuba, z04 to z11, z13 and z14, 28 December 2026): `plain: true` in
 `duo.json` drops the call to play. Each claim is attributed, dated on screen and
 fact-checked; no footage of strikes, no side taken, no holiday lights.
 `scripts/video/EXPERIMENTS.md` holds the calendar and how to read the result;
