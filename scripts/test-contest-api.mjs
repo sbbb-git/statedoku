@@ -1,6 +1,10 @@
 #!/usr/bin/env node
 // Unit test of functions/api/contest.js on a real SQLite (node:sqlite), no network:
 //   node scripts/test-contest-api.mjs
+import { mkdtempSync, cpSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { handle, readPost, RULES, ENDS, PURGE } from '../functions/api/contest.js';
 import { onRequestGet as adminGet, onRequestPost as adminPost } from '../functions/api/admin/contest.js';
 import { FROM, CELLS } from '../functions/_shared/picks-cells.js';
@@ -85,6 +89,22 @@ ok((await adm(adminGet, null, 'wrong')).status === 403, 'admin key needed');
 { const d = (await (await adm(adminGet)).json()).rows;
   ok(d.length === 2 && d[0].name === 'Ada L' && d[0].rank === 1 && d[0].links.length === 4 && d[1].points === 25, 'the owner sees the ranking and the posts, friends not listed');
   ok(!JSON.stringify(d).includes(a.code), 'no code in it'); }
+// The email to the candidates: queued by the owner, sent once each by email-worker/.
+ok((await adm(adminPost, { mail: [{ name: 'Ann', email: 'ann@example.com' }] }, 'wrong')).status === 403, 'only the owner queues emails');
+ok((await adm(adminPost, { mail: [{ name: '<b>', email: 'ann@example.com' }] })).status === 400 && (await adm(adminPost, { mail: [{ name: 'Ann', email: 'ann@x' }] })).status === 400, 'a bad line refuses the list');
+for (let i = 0; i < 2; i++) r = await (await adm(adminPost, { mail: [{ name: 'Ann', email: 'Ann@example.com' }, { name: 'Bob', email: 'bob@example.com' }] })).json();
+ok(r.mail.queued === 2 && r.mail.sent === 0 && !JSON.stringify(r).includes('@example'), 'two queued, never twice, no address shown');
+{ const dir = mkdtempSync(join(tmpdir(), 'cm-')); writeFileSync(join(dir, 'package.json'), '{"type":"module"}');
+  cpSync(new URL('../email-worker/src/contest-mail.js', import.meta.url), join(dir, 'm.js'));
+  const { sendContestMail, MAIL_ENDS } = await import(pathToFileURL(join(dir, 'm.js'))), out = [], real = globalThis.fetch; let down = true;
+  globalThis.fetch = async (u, o) => { const m = JSON.parse(o.body); if (down && m.to[0].startsWith('bob')) return { ok: false, status: 500 }; out.push(m); return { ok: true }; };
+  const err = console.error; console.error = () => {};
+  ok((await sendContestMail(env, MAIL_ENDS + 1)).sent === 0, 'nothing after the end'); await sendContestMail(env, 1000); down = false; await sendContestMail(env, 2000); await sendContestMail(env, 3000);
+  globalThis.fetch = real; console.error = err;
+  ok(out.map(m => m.to[0]).join() === 'ann@example.com,bob@example.com', 'one email each, a failure is tried again');
+  ok(out.every(m => /contact@statedoku\.com/.test(m.from) && /for=candidates/.test(m.html) && /for=candidates/.test(m.text) && !/undefined|[\u2012-\u2014]/.test(m.html + m.text + m.subject)) && out[0].html.includes('Hi Ann,'), 'clean email');
+  ok(sq.prepare('SELECT COUNT(*) n FROM contest_mail WHERE email IS NOT NULL').get().n === 0, 'the addresses are forgotten once sent');
+  if (process.argv[2]) writeFileSync(process.argv[2], '<meta charset=utf-8><body style="margin:0">' + out[0].html); }
 await adm(adminPost, { url: 'https://x.com/ada/status/1234567890', ok: false });
 ok((await call({ action: 'me', token: a.token })).j.points === 1610, 'a refused post loses its points');
 ok((await post(a.token, 'https://x.com/ada/status/1234567890')).j.error === 'seen', 'a refused link stays refused');

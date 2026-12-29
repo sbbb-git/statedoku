@@ -83,6 +83,10 @@
         Classement et publications déclarées. Même clé que ci-dessus. Ouvre chaque lien : une publication refusée perd ses 100 points.
       </p>
       <button id="contest-load" class="link-btn" style="border:none;margin-bottom:14px">Charger le classement</button>
+      <p style="font-size:.88rem;color:var(--text-2);margin-bottom:6px">Email aux candidats, depuis contact@statedoku.com : une ligne par personne, « Prénom, adresse ». Chaque adresse ne reçoit l'email qu'une fois.</p>
+      <textarea id="mail-list" rows="5" aria-label="Candidats, une ligne par personne" style="width:100%;padding:9px 12px;border:1.5px solid var(--border-med);border-radius:8px;font:500 .85rem var(--font)"></textarea>
+      <button id="mail-send" class="link-btn" style="border:none;margin:8px 0">Envoyer l'email</button>
+      <p id="mail-out" role="status" style="font-size:.88rem;color:var(--text-2);margin-bottom:14px"></p>
       <div id="contest-out" style="max-height:600px;overflow:auto;font-size:.9rem;color:var(--text-2)"></div>
     </div>
 
@@ -275,7 +279,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ── The contest. Nicknames and links come from candidates: textContent only,
   // and a link is opened only when it is one of the four networks. ──
-  const conOut = document.getElementById('contest-out');
+  const conOut = document.getElementById('contest-out'), mailOut = document.getElementById('mail-out'), mailList = document.getElementById('mail-list');
+  document.getElementById('mail-send').addEventListener('click', () => {
+    const mail = mailList.value.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const i = l.lastIndexOf(','); return { name: l.slice(0, i).trim(), email: l.slice(i + 1).trim() }; });
+    if (!mail.length) { mailOut.textContent = 'Colle la liste des candidats.'; return; }
+    if (!keyInput.value.trim()) { mailOut.textContent = 'Entre la clé dans le champ « Server-side game stats » plus haut.'; return; }
+    if (confirm(`Envoyer l'email à ${mail.length} personnes ?`)) contest({ mail });
+  });
   async function contest(body) {
     const key = keyInput.value.trim();
     if (!key) { conOut.textContent = 'Entre la clé dans le champ ci-dessus.'; return; }
@@ -284,8 +294,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const r = await fetch('/api/admin/contest', body
         ? { method: 'POST', headers: { 'x-admin-key': key, 'content-type': 'application/json' }, body: JSON.stringify(body) }
         : { headers: { 'x-admin-key': key }, cache: 'no-store' });
-      if (!r.ok) { conOut.textContent = `Erreur ${r.status}`; return; }
+      if (!r.ok) { (body && body.mail ? mailOut : conOut).textContent = `Erreur ${r.status}`; return; }
       const d = await r.json();
+      if (d.mail && d.mail.queued) mailOut.textContent = `${d.mail.sent} emails envoyés sur ${d.mail.queued}. Les autres partent à la minute 5 de l'heure.`;
+      if (body && body.mail) { mailList.value = ''; }
       conOut.textContent = d.rows.length ? '' : 'Aucun candidat inscrit pour le moment.';
       d.rows.forEach(v => {
         const card = document.createElement('div');

@@ -8,6 +8,7 @@
 // ─────────────────────────────────────────────────────────────────────────
 
 import { CHRISTMAS_DATE, christmasEmail } from './christmas.js';
+import { sendContestMail } from './contest-mail.js';
 
 const SITE_URL = 'https://statedoku.com';
 const FROM_EMAIL = 'reminders@statedoku.com';
@@ -173,6 +174,8 @@ export default {
     _loadTrackList(env);
     try { await _runHourly(env); }
     catch (e) { console.error('[email] cron exception:', e.message); }
+    const c = await sendContestMail(env);
+    if (c.sent || c.failed) console.log(`[contest] sent ${c.sent}, failed ${c.failed}`);
   },
 
   // Manual trigger / debug: send the header X-Trigger-Key: <MANUAL_TRIGGER_KEY>

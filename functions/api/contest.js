@@ -1,12 +1,13 @@
-// Statedoku, /api/contest (30 December 2026): the points of the candidates'
-// contest, step 1 of the hiring process (owner's request). Page: /contest/.
+// Statedoku, /api/contest (30 December 2026): the points of the Statedoku
+// contest, open to everyone and step 1 of the hiring process for candidates
+// (owner's request). Page: /contest/ (/contest/?for=candidates in their email).
 //
 // GET                 { open, ends, rules }
 // The ranking is never public (owner, 30 December 2026: "le classement doit pas
 // être visible"): no rank, no number of players, no other nickname leaves here.
 // The owner reads it on admin/dashboard/ (/api/admin/contest).
 // POST { action }     JSON, same site only
-//   join  { name }            a candidate: { token, code }
+//   join  { name }            a player: { token, code }
 //   join  { invite }          a friend, never ranked and never named: { token }
 //   me    { token }           points, friends' progress, grids counted
 //   grid  { token, date, won, picks }   one finished grid
@@ -16,10 +17,10 @@
 // A win is checked: nine different states, each one accepted by its cell
 // (functions/_shared/picks-cells.js). A loss is the page's word, so it is worth
 // little and DAY_CAP bounds it. Stored: a nickname, a random code, the hash of
-// a random token, the grids. the links of
-// the posts (never public: they carry a real name; the owner checks
-// them on admin/dashboard/). No email, no IP, nothing about the application:
-// candidates send their nickname by email. PURGE deletes everything (the
+// a random token, the grids, the links of the posts (never public: they carry a
+// real name; the owner checks them on admin/dashboard/). No email of a player, no
+// IP, nothing about an application: candidates send their nickname by email.
+// contest_mail holds the candidates' addresses until their email is sent. PURGE deletes everything (the
 // check after each deploy calls GET, so it happens without a visitor).
 // Bindings: STATS_DB (D1).
 
@@ -40,6 +41,10 @@ const SCHEMA = [
      code TEXT NOT NULL, puzzle_date TEXT NOT NULL, day TEXT NOT NULL, won INTEGER NOT NULL, at INTEGER NOT NULL,
      PRIMARY KEY (code, puzzle_date))`,
   // ok 0: refused by the owner. The candidate may then declare another post.
+  // The email to the candidates (/api/admin/contest queues it, email-worker/ sends
+  // it): once sent, the address is replaced by its hash.
+  `CREATE TABLE IF NOT EXISTS contest_mail (
+     id TEXT PRIMARY KEY, email TEXT, name TEXT, sent INTEGER)`,
   `CREATE TABLE IF NOT EXISTS contest_posts (
      code TEXT NOT NULL, network TEXT NOT NULL, url TEXT NOT NULL UNIQUE, ok INTEGER NOT NULL DEFAULT 1, at INTEGER NOT NULL,
      PRIMARY KEY (code, network))`,
@@ -50,7 +55,7 @@ const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status,
 const no = (error, status = 400) => json({ error }, status);
 const hex = b => [...b].map(x => x.toString(16).padStart(2, '0')).join('');
 const random = n => hex(crypto.getRandomValues(new Uint8Array(n)));
-const sha = async s => hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))));
+export const sha = async s => hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))));
 const nyDay = t => new Date(t - 5 * 3600_000).toISOString().slice(0, 10);   // winter time throughout
 
 function cellsOf(date, now) {
@@ -193,7 +198,7 @@ export async function handle(request, env, now) {
   const db = env.STATS_DB;
   const open = now <= ENDS;
   if (request.method === 'GET') {
-    if (db && now > PURGE) await withTables(db, () => db.batch(['grids', 'posts', 'players'].map(t => db.prepare(`DELETE FROM contest_${t}`))));
+    if (db && now > PURGE) await withTables(db, () => db.batch(['grids', 'posts', 'players', 'mail'].map(t => db.prepare(`DELETE FROM contest_${t}`))));
     return json({ open, ends: new Date(ENDS).toISOString(), rules: RULES });
   }
   if (!db) return no('unavailable', 503);
