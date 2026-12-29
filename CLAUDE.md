@@ -308,6 +308,23 @@ The privacy policies (1.7) cover jobs as well as internships since that day.
 The four first internships close on 20 December 2026: from the 21st the
 deploy fails until they are removed (or extended by the owner).
 
+**The candidates' contest, from 30 December 2026** (owner: "un concours de
+parties", step 1 of the hiring process, as on his other site; step 2 is an
+interview with HR and the founder). `/contest/` (noindex, no ads, linked from no
+indexable page; the link is in the email to candidates) shows each candidate
+their points, rank and invited friends, and the ranking. `functions/api/contest.js`
+holds the rules (`RULES`): 10 points a finished grid, 15 more when won, 50 per
+invited friend who finishes 3 grids (three friends at most), five grids a day,
+grids from 27 October 2026 only, until 10 January 2027 at 11:59 PM New York time
+(`ENDS`). A win is checked against `picks-cells.js`; a loss is the page's word.
+Tables `contest_players` and `contest_grids` in `STATS_DB`: a nickname and a
+hashed random token, never an email, an IP or an application; candidates give
+their nickname by email. `PURGE` (1 April 2027) empties them. game.js queues the
+finished grid and loads `js/contest.js` only for a player who joined. Tests:
+`scripts/test-contest-api.mjs`, in the deploy. The number of applications is
+never overstated to candidates. After the contest: remove the page (301 to
+`/careers/`), section 1.8 of the privacy pages, the API and the hook.
+
 ## SEO invariants
 
 Re-check these after any bulk edit, and after every change to the script that
