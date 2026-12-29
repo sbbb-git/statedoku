@@ -1418,7 +1418,7 @@ const Game = (() => {
     const show = () => { if (window.SDContest) SDContest.result(which, _gaveUp); };
     if (window.SDContest) return show();
     const s = document.createElement('script');
-    s.src = '/js/contest.js?v=3'; s.onload = show;
+    s.src = '/js/contest.js?v=4'; s.onload = show;
     document.head.appendChild(s);
   }
 

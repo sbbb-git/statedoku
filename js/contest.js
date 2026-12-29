@@ -1,4 +1,4 @@
-// The candidates' contest (30 December 2026): the page /contest/ and, for a
+// The Statedoku contest (30 December 2026): the page /contest/ and, for a
 // player who joined it, one line under the result of the daily game. The ranking is never shown.
 // game.js loads this file only when statedoku_v1_contest exists, after adding
 // the finished grid to statedoku_v1_contest_q; nobody else ever fetches it.
@@ -100,6 +100,8 @@
   var page = document.getElementById('contest');
   var invite = (location.search.match(/[?&]i=([0-9a-f]{8})(?:&|$)/) || [])[1];
   var closed = false;
+  // The candidates' email links to ?for=candidates: only they read about hiring.
+  var cand = /[?&]for=candidates(?:&|$)/.test(location.search) || !!(read(ME) || {}).cand;
   function say(t, err) { var s = document.getElementById('c-status'); if (s) { s.textContent = t; s.className = 'c-status' + (err ? ' err' : ''); } }
   function button(text, cls, fn) { var b = el('button', cls || 'c-btn', text); b.type = 'button'; b.addEventListener('click', fn); return b; }
   function status() { var s = el('p', 'c-status'); s.id = 'c-status'; s.setAttribute('role', 'status'); return s; }
@@ -122,7 +124,7 @@
     say('One moment...');
     post(Object.assign({ action: 'join' }, body)).then(function (j) {
       if (!j.token) return say(ERR[j.error] || 'Something went wrong. Please try again.', true);
-      if (!write(ME, { token: j.token, code: j.code, name: j.name, friend: j.friend })) return say('Your browser blocks storage for this site (private mode?). Please allow it, or use another browser.', true);
+      if (!write(ME, { token: j.token, code: j.code, name: j.name, friend: j.friend, cand: cand && !j.friend })) return say('Your browser blocks storage for this site (private mode?). Please allow it, or use another browser.', true);
       then();
     }).catch(function () { say('No connection. Please try again.', true); });
   }
@@ -141,7 +143,7 @@
     var f = el('form', 'c-form'), l = el('label', '', 'Your nickname'), i = el('input');
     l.htmlFor = i.id = 'c-name'; i.maxLength = 20; i.required = true; i.autocomplete = 'off';
     f.appendChild(l); f.appendChild(i);
-    f.appendChild(el('p', 'c-small', 'Only we see it. Reply to our email with it: that is how we link your score to your application.'));
+    f.appendChild(el('p', 'c-small', cand ? 'Only we see it. Reply to our email with it: that is how we link your score to your application.' : 'Only we see it. No email, no account: this device remembers you.'));
     var b = el('button', 'c-btn', 'Join'); b.type = 'submit'; f.appendChild(b);
     f.addEventListener('submit', function (e) { e.preventDefault(); enter({ name: i.value }, load); });
     page.appendChild(f); page.appendChild(status());
@@ -213,7 +215,7 @@
     }
     page.appendChild(status());
     var p = el('p', 'c-small');
-    p.appendChild(button('Use another device', 'c-link', function () { copy(location.origin + '/contest/#k=' + me.token, 'Private link copied. Open it on your other device and do not share it.'); }));
+    p.appendChild(button('Use another device', 'c-link', function () { copy(location.origin + '/contest/' + (cand ? '?for=candidates' : '') + '#k=' + me.token, 'Private link copied. Open it on your other device and do not share it.'); }));
     p.appendChild(document.createTextNode(' · '));
     p.appendChild(button('Leave and delete my score', 'c-link', function () {
       if (!window.confirm('Leave the contest? Your points and your nickname are deleted for good.')) return;
@@ -238,13 +240,12 @@
   }
 
   function friendView() {
-    document.querySelectorAll('.c-cand').forEach(function (e) { e.hidden = true; });
-    var h = document.querySelector('h1'); if (h) h.textContent = 'The Statedoku contest';
-    document.title = 'The Statedoku contest';
+    document.querySelectorAll('.c-play').forEach(function (e) { e.hidden = true; });
   }
 
   if (page) {
     if ((read(ME) || {}).friend || (invite && !read(ME))) friendView();
+    else if (cand) document.querySelectorAll('.c-cand').forEach(function (e) { e.hidden = false; });
     var k = (location.hash.match(/^#k=([0-9a-f]{32})$/) || [])[1];
     if (k) {
       // The private link of another device: adopt it, and take it out of the address bar.
@@ -252,7 +253,7 @@
       post({ action: 'me', token: k }).then(function (m) {
         var had = read(ME);
         if (m.status === 200 && (!had || had.token === k || window.confirm('This device already plays as ' + (had.name || 'a friend') + '. Switch to ' + (m.name || 'a friend') + '?')))
-          write(ME, { token: k, code: m.code, name: m.name, friend: !!m.friend });
+          write(ME, { token: k, code: m.code, name: m.name, friend: !!m.friend, cand: cand });
         load();
       }, load);
     } else load();
