@@ -19,7 +19,7 @@
   <meta name="theme-color" content="#FFFFFF">
   <meta name="color-scheme" content="light">
   <title>The candidates' contest | Statedoku</title>
-  <meta name="description" content="Step 1 of hiring at Statedoku: play the daily US geography puzzle, invite three friends and follow your points and your rank until January 10, 2027.">
+  <meta name="description" content="Step 1 of hiring at Statedoku: play the daily US geography puzzle, invite your friends and follow your points and your rank until January 10, 2027.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://statedoku.com/contest/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
@@ -43,16 +43,19 @@
     .c-link { background: none; border: 0; padding: 8px 0; font: inherit; color: #0F2147; text-decoration: underline; cursor: pointer; }
     .c-form label { display: block; font-weight: 700; color: #0F2147; margin-bottom: 4px; }
     .c-form input { width: 100%; max-width: 320px; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px; border: 2px solid #94A3B8; border-radius: 8px; background: #fff; }
+    .c-form .c-btn { margin-top: 10px; display: block; }
+    .legal-page [hidden] { display: none; }
     .c-small { font-size: .88rem; color: #475569; }
     .c-status { font-weight: 700; color: #047857; min-height: 1.4em; margin: 8px 0 0; }
     .c-status.err { color: #B91C1C; }
     .legal-page ol { padding-left: 1.3em; margin-bottom: 14px; }
-    .c-friends { margin: 0 0 12px; padding-left: 1.3em; }
-    .c-friends .ok { color: #047857; font-weight: 700; }
+    .c-posts .ok { color: #047857; font-weight: 700; }
     .c-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
     .c-table th, .c-table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #E2E8F0; }
     .c-table td:nth-child(2) { overflow-wrap: anywhere; }
     .c-table .me td { background: #FEF3C7; font-weight: 700; }
+    @media (max-width: 480px) { .c-table { font-size: .82rem; } .c-table th, .c-table td { padding: 8px 3px; } }
+    #c-board { overflow-x: auto; }
     @media (max-width: 480px) { .c-stats { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head>
@@ -65,18 +68,20 @@
 <main class="legal-main">
   <article class="legal-page">
     <h1>The candidates' contest</h1>
-    <p>The first step of our hiring process is a game. Play Statedoku, invite three friends and climb the ranking until <strong>January 10, 2027 at 11:59 PM, New York time</strong>.</p>
+    <p class="c-cand">The first step of our hiring process is a game. Play Statedoku, invite your friends and climb the ranking until <strong>January 10, 2027 at 11:59 PM, New York time</strong>.</p>
 
     <div class="c-card" id="contest"><p>Loading...</p></div>
     <noscript><p>The contest needs JavaScript.</p></noscript>
 
+    <div class="c-cand">
     <h2>How you score</h2>
     <ul>
       <li><strong>10 points</strong> for each grid you finish, won or lost.</li>
       <li><strong>15 more points</strong> when you win it.</li>
-      <li><strong>50 points</strong> for each friend you invite who finishes 3 grids, for three friends at most.</li>
+      <li><strong>300 points</strong> for each friend you invite who finishes 3 grids. There is no limit.</li>
+      <li><strong>100 points</strong> for a public post about Statedoku on X, LinkedIn, TikTok or Instagram, one per network, with #contest in it.</li>
     </ul>
-    <p>Five grids count per day. Today's grid counts, and so does every grid since October 27, 2026 in the <a href="/archive/">archive</a>. Each grid counts once, from the moment you join. A grid you give up scores nothing.</p>
+    <p>Five grids count per day. Today's grid counts, and so does every grid since October 27, 2026 in the <a href="/archive/">archive</a>. Each grid counts once, from the moment you join. A grid you give up scores nothing. We check the posts, and a score built with invented friends or fake accounts does not count in the selection.</p>
 
     <h2>Ranking</h2>
     <div id="c-board"><p>Loading...</p></div>
@@ -88,8 +93,10 @@
     </ol>
     <p>New to the game? The question mark at the top of the <a href="/">puzzle</a> opens the rules. If something keeps you from playing, a disability or a lack of time for example, reply to our email and we will find another way to assess your application.</p>
 
+    </div>
+
     <h2>Your data</h2>
-    <p>We store your nickname, the grids you finished and how many your friends finished. We do not store your email address or your IP address, and your friends give us no name. Everything is deleted by April 30, 2027, or as soon as you leave the contest. See the <a href="/privacy/">privacy policy</a>.</p>
+    <p>We store your nickname if you chose one, the grids you finished, which invitation a friend came from and the links of the posts you declare, which only we see. We do not store your email address or your IP address, and friends give us no name. Everything is deleted by April 30, 2027, or as soon as you leave the contest. See the <a href="/privacy/">privacy policy</a>.</p>
   </article>
 </main>
 
@@ -98,6 +105,6 @@
 </footer>
 
 <script src="/config.js?v=20"></script>
-<script src="/js/contest.js?v=1" defer></script>
+<script src="/js/contest.js?v=2" defer></script>
 </body>
 </html>

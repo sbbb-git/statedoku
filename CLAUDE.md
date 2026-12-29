@@ -313,11 +313,16 @@ parties", step 1 of the hiring process, as on his other site; step 2 is an
 interview with HR and the founder). `/contest/` (noindex, no ads, linked from no
 indexable page; the link is in the email to candidates) shows each candidate
 their points, rank and invited friends, and the ranking. `functions/api/contest.js`
-holds the rules (`RULES`): 10 points a finished grid, 15 more when won, 50 per
-invited friend who finishes 3 grids (three friends at most), five grids a day,
+holds the rules (`RULES`): 10 points a finished grid, 15 more when won, 300 per
+invited friend who finishes 3 grids (no limit, owner's choice), 100 per public post
+on X, LinkedIn, TikTok or Instagram (one per network, #contest required as the
+FTC asks; never Facebook, whose rules forbid rewarding a timeline share), five grids a day,
 grids from 27 October 2026 only, until 10 January 2027 at 11:59 PM New York time
 (`ENDS`). A win is checked against `picks-cells.js`; a loss is the page's word.
-Tables `contest_players` and `contest_grids` in `STATS_DB`: a nickname and a
+The owner refuses a post on
+`admin/dashboard/` (`/api/admin/contest`); the links never show in public. An invited
+friend sees no word about hiring. Tables `contest_players`, `contest_grids` and
+`contest_posts` in `STATS_DB`: a nickname and a
 hashed random token, never an email, an IP or an application; candidates give
 their nickname by email. `PURGE` (1 April 2027) empties them. game.js queues the
 finished grid and loads `js/contest.js` only for a player who joined. Tests:

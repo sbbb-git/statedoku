@@ -8,12 +8,15 @@
 //   join  { invite }          a friend, never ranked and never named: { token }
 //   me    { token }           points, rank, friends' progress, grids counted
 //   grid  { token, date, won, picks }   one finished grid
-//   leave { token }           deletes the player, their grids and their link
+//   post  { token, url }      the link of a public post, one per network
+//   leave { token }           deletes the player, their grids, posts and link
 //
 // A win is checked: nine different states, each one accepted by its cell
 // (functions/_shared/picks-cells.js). A loss is the page's word, so it is worth
 // little and DAY_CAP bounds it. Stored: a nickname, a random code, the hash of
-// a random token, the grids. No email, no IP, nothing about the application:
+// a random token, the grids. the links of
+// the posts (never in the public ranking: they carry a real name; the owner
+// checks them on admin/dashboard/). No email, no IP, nothing about the application:
 // candidates send their nickname by email. PURGE deletes everything (the
 // check after each deploy reads the ranking, so it happens without a visitor).
 // Bindings: STATS_DB (D1).
@@ -21,7 +24,7 @@
 import { rateLimit, getClientIp } from '../_shared/ratelimit.js';
 import { FROM, CELLS } from '../_shared/picks-cells.js';
 
-export const RULES = { finished: 10, won: 15, friend: 50, friendGrids: 3, maxFriends: 3, dayCap: 5, top: 50 };
+export const RULES = { finished: 10, won: 15, friend: 300, friendGrids: 3, post: 100, dayCap: 5, top: 50 };
 export const ENDS = Date.parse('2027-01-10T23:59:59-05:00');   // 11:59 PM in New York
 export const PURGE = Date.parse('2027-04-01T00:00:00-04:00');
 const MIN_GAP = 20_000;   // two grids less than 20 s apart are not two games
@@ -34,6 +37,10 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS contest_grids (
      code TEXT NOT NULL, puzzle_date TEXT NOT NULL, day TEXT NOT NULL, won INTEGER NOT NULL, at INTEGER NOT NULL,
      PRIMARY KEY (code, puzzle_date))`,
+  // ok 0: refused by the owner. The candidate may then declare another post.
+  `CREATE TABLE IF NOT EXISTS contest_posts (
+     code TEXT NOT NULL, network TEXT NOT NULL, url TEXT NOT NULL UNIQUE, ok INTEGER NOT NULL DEFAULT 1, at INTEGER NOT NULL,
+     PRIMARY KEY (code, network))`,
 ];
 
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status,
@@ -57,11 +64,31 @@ function isWin(cells, picks) {
     && picks.every((id, i) => typeof id === 'string' && cells[i].includes(id));
 }
 
-const pointsOf = (played, won, friends) =>
-  played * RULES.finished + won * RULES.won + Math.min(friends, RULES.maxFriends) * RULES.friend;
+// The networks where a post has a public address. Facebook is left out: its
+// promotion rules forbid rewarding a share on a personal timeline.
+const NETWORKS = [
+  ['x', /^(?:x|twitter)\.com$/, /^\/(\w{1,15})\/status\/(\d{5,25})(?:\/|$)/, m => `x.com/${m[1].toLowerCase()}/status/${m[2]}`],
+  ['linkedin', /^linkedin\.com$/, /^\/(posts\/[^/]{8,250}|feed\/update\/urn:li:\w+:\d{8,25})\/?$/, m => `linkedin.com/${m[1]}`],
+  ['tiktok', /^tiktok\.com$/, /^\/@([\w.]{1,30})\/(video|photo)\/(\d{8,25})\/?$/, m => `tiktok.com/@${m[1].toLowerCase()}/${m[2]}/${m[3]}`],
+  ['instagram', /^instagram\.com$/, /^\/(?:[\w.]{1,30}\/)?(p|reel)\/([\w-]{5,40})\/?$/, m => `instagram.com/${m[1]}/${m[2]}`],
+];
+export function readPost(url) {
+  let u;
+  try { u = new URL(/^https?:\/\//i.test(url) ? url : 'https://' + url); } catch { return null; }
+  const host = u.hostname.toLowerCase().replace(/^(?:www|m|mobile)\./, '');
+  for (const [network, h, path, make] of NETWORKS) {
+    const m = h.test(host) && decodeURIComponentSafe(u.pathname).match(path);
+    if (m) return { network, url: 'https://' + make(m) };
+  }
+  return null;
+}
+function decodeURIComponentSafe(s) { try { return decodeURIComponent(s); } catch { return s; } }
 
-async function ranking(db) {
-  const [players, friends] = await db.batch([
+const pointsOf = (played, won, friends, posts) =>
+  played * RULES.finished + won * RULES.won + friends * RULES.friend + posts * RULES.post;
+
+export async function ranking(db) {
+  const [players, friends, posts] = await db.batch([
     db.prepare(`SELECT p.code, p.name, COUNT(g.puzzle_date) AS played, COALESCE(SUM(g.won), 0) AS won
                 FROM contest_players p LEFT JOIN contest_grids g ON g.code = p.code
                 WHERE p.invited_by IS NULL GROUP BY p.code, p.name`),
@@ -69,11 +96,13 @@ async function ranking(db) {
                   SELECT p.invited_by, p.code FROM contest_players p JOIN contest_grids g ON g.code = p.code
                   WHERE p.invited_by IS NOT NULL GROUP BY p.invited_by, p.code HAVING COUNT(*) >= ${RULES.friendGrids})
                 GROUP BY invited_by`),
+    db.prepare(`SELECT code, COUNT(*) AS n FROM contest_posts WHERE ok = 1 GROUP BY code`),
   ]);
+  const s = Object.fromEntries(posts.results.map(r => [r.code, r.n]));
   const f = Object.fromEntries(friends.results.map(r => [r.code, r.n]));
   const rows = players.results.map(r => {
-    const n = Math.min(f[r.code] || 0, RULES.maxFriends);
-    return { code: r.code, name: r.name, played: r.played, won: r.won, friends: n, points: pointsOf(r.played, r.won, n) };
+    const n = f[r.code] || 0, k = s[r.code] || 0;
+    return { code: r.code, name: r.name, played: r.played, won: r.won, friends: n, posts: k, points: pointsOf(r.played, r.won, n, k) };
   }).sort((a, b) => b.points - a.points || b.won - a.won || (a.name < b.name ? -1 : 1));
   // Same points, same rank.
   rows.forEach((r, i) => { r.rank = i && rows[i - 1].points === r.points ? rows[i - 1].rank : i + 1; });
@@ -89,10 +118,11 @@ async function me(db, p, now) {
     today: grids.filter(g => g.day === nyDay(now)).length, dates: grids.map(g => g.puzzle_date) };
   if (p.invited_by) return { ...out, friend: true };
   const { results: fr } = await db.prepare(`SELECT COUNT(g.puzzle_date) AS n FROM contest_players p
-    LEFT JOIN contest_grids g ON g.code = p.code WHERE p.invited_by = ? GROUP BY p.code ORDER BY n DESC LIMIT 20`).bind(p.code).all();
+    LEFT JOIN contest_grids g ON g.code = p.code WHERE p.invited_by = ? GROUP BY p.code ORDER BY n DESC LIMIT 500`).bind(p.code).all();
+  const { results: posts } = await db.prepare(`SELECT network, url, ok FROM contest_posts WHERE code = ? ORDER BY at`).bind(p.code).all();
   const rows = await ranking(db);
   const mine = rows.find(r => r.code === p.code);
-  return { ...out, name: p.name, code: p.code, friends: fr.map(r => r.n), points: mine.points, rank: mine.rank, players: rows.length };
+  return { ...out, name: p.name, code: p.code, friends: fr.map(r => r.n), posts, points: mine.points, rank: mine.rank, players: rows.length };
 }
 
 async function join(db, b, now) {
@@ -137,7 +167,19 @@ async function grid(db, p, b, now) {
   return json({ counted, gained, ...(await me(db, p, now)) });
 }
 
-async function withTables(db, fn) {
+async function post(db, p, b, now) {
+  if (p.invited_by) return no('friend', 403);
+  const l = typeof b.url === 'string' ? readPost(b.url.trim()) : null;
+  if (!l) return no('link');
+  if (await db.prepare(`SELECT code FROM contest_posts WHERE url = ?`).bind(l.url).first()) return no('seen', 409);
+  const r = await db.prepare(`INSERT INTO contest_posts (code, network, url, ok, at) VALUES (?, ?, ?, 1, ?)
+    ON CONFLICT(code, network) DO UPDATE SET url = excluded.url, ok = 1, at = excluded.at WHERE contest_posts.ok = 0`)
+    .bind(p.code, l.network, l.url, now).run();
+  if (!r.meta || !r.meta.changes) return no('network', 409);
+  return json({ gained: RULES.post, network: l.network, ...(await me(db, p, now)) });
+}
+
+export async function withTables(db, fn) {
   try { return await fn(); } catch (e) {
     if (!/no such table/i.test(String(e && e.message))) throw e;
     for (const sql of SCHEMA) await db.prepare(sql).run();
@@ -153,7 +195,7 @@ export async function handle(request, env, now) {
     if (!db) return no('unavailable', 503);
     if (!rateLimit('contest-get:' + getClientIp(request), 60, 60_000).ok) return no('slow', 429);
     return withTables(db, async () => {
-      if (now > PURGE) { await db.batch([db.prepare(`DELETE FROM contest_grids`), db.prepare(`DELETE FROM contest_players`)]); return json({ open, players: 0, rows: [] }); }
+      if (now > PURGE) { await db.batch([db.prepare(`DELETE FROM contest_grids`), db.prepare(`DELETE FROM contest_posts`), db.prepare(`DELETE FROM contest_players`)]); return json({ open, players: 0, rows: [] }); }
       const rows = await ranking(db);
       return json({ open, players: rows.length, rows: rows.slice(0, 100).map(({ code, ...r }) => r) });
     });
@@ -167,7 +209,7 @@ export async function handle(request, env, now) {
   let b;
   try { const t = await request.text(); if (t.length > MAX_BODY) return no('size', 413); b = JSON.parse(t); } catch { return no('json'); }
   if (!b || typeof b !== 'object') return no('json');
-  if (!['join', 'me', 'grid', 'leave'].includes(b.action)) return no('action');
+  if (!['join', 'me', 'grid', 'post', 'leave'].includes(b.action)) return no('action');
   return withTables(db, async () => {
     if (b.action === 'join') {
       if (!open) return no('closed', 403);
@@ -178,10 +220,11 @@ export async function handle(request, env, now) {
     if (!p) return no('unknown', 404);
     if (b.action === 'leave') {
       // The friends stay (their grids are theirs) but point to nobody.
-      await db.batch([db.prepare(`DELETE FROM contest_grids WHERE code = ?`).bind(p.code), db.prepare(`DELETE FROM contest_players WHERE code = ?`).bind(p.code)]);
+      await db.batch([db.prepare(`DELETE FROM contest_grids WHERE code = ?`).bind(p.code), db.prepare(`DELETE FROM contest_posts WHERE code = ?`).bind(p.code), db.prepare(`DELETE FROM contest_players WHERE code = ?`).bind(p.code)]);
       return json({ left: true });
     }
     if (b.action === 'grid') return open ? grid(db, p, b, now) : no('closed', 403);
+    if (b.action === 'post') return open ? post(db, p, b, now) : no('closed', 403);
     return json(await me(db, p, now));
   });
 }

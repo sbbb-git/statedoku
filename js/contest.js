@@ -112,7 +112,10 @@
     taken: 'This nickname is taken. Please choose another one.',
     invite: 'This invitation link does not work. Ask your friend for a new one.',
     closed: 'The contest is over.',
-    slow: 'Too many tries. Please wait a few minutes.'
+    slow: 'Too many tries. Please wait a few minutes.',
+    link: 'This is not the link of a post on X, LinkedIn, TikTok or Instagram. Open your post and copy its full address.',
+    seen: 'This post was already declared.',
+    network: 'You already have a post on this network.'
   };
 
   function enter(body, then) {
@@ -129,7 +132,7 @@
     if (closed) { page.appendChild(el('p', '', 'The contest is over. The final ranking is below.')); return; }
     if (invite) {
       page.appendChild(el('h2', '', 'A friend invites you to play'));
-      page.appendChild(el('p', '', 'Statedoku is a free daily puzzle about the 50 US states. Finish 3 grids, won or lost, and your friend scores 50 points. No account and no email.'));
+      page.appendChild(el('p', '', 'Statedoku is a free daily puzzle about the 50 US states. Finish 3 grids, won or lost, and your friend scores 300 points. No account and no email.'));
       page.appendChild(button('Play for my friend', 'c-btn', function () { enter({ invite: invite }, function () { location.href = '/'; }); }));
       page.appendChild(status());
       return;
@@ -146,6 +149,37 @@
 
   function stat(v, label) { var d = el('div', 'c-stat'); d.appendChild(el('b', '', String(v))); d.appendChild(el('span', '', label)); return d; }
 
+  var NET = { x: 'X', linkedin: 'LinkedIn', tiktok: 'TikTok', instagram: 'Instagram' };
+  function drawPosts(m, link) {
+    page.appendChild(el('h3', '', 'Post about Statedoku: 100 points each'));
+    page.appendChild(el('p', '', 'One public post per network: X, LinkedIn, TikTok and Instagram. Keep #contest in it, because readers must know that the post earns you points.'));
+    var got = m.posts || [];
+    if (got.length) {
+      var ul = el('ul', 'c-posts');
+      got.forEach(function (x) { ul.appendChild(el('li', x.ok ? 'ok' : '', NET[x.network] + (x.ok ? ': 100 points' : ': not accepted, you can add another post'))); });
+      page.appendChild(ul);
+    }
+    var left = Object.keys(NET).filter(function (k) { return !got.some(function (x) { return x.network === k && x.ok; }); });
+    if (closed || !left.length) return;
+    var text = 'Can you fill today\'s grid with the right US states? I am playing the Statedoku contest, join me: ' + link + ' #contest';
+    function out(href, label) { var a = el('a', 'c-btn alt', label); a.href = href; a.target = '_blank'; a.rel = 'noopener'; page.appendChild(a); }
+    if (left.indexOf('x') >= 0) out('https://x.com/intent/post?text=' + encodeURIComponent(text), 'Post on X');
+    if (left.indexOf('linkedin') >= 0) out('https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(text), 'Post on LinkedIn');
+    page.appendChild(button('Copy the text', 'c-btn alt', function () { copy(text, 'Text copied. Paste it in your post.'); }));
+    var f = el('form', 'c-form'), l = el('label', '', 'Link of your post'), i = el('input'), b = el('button', 'c-btn', 'Add my post');
+    l.htmlFor = i.id = 'c-post'; i.type = 'url'; i.required = true; i.maxLength = 400; i.autocomplete = 'off'; i.placeholder = 'https://'; b.type = 'submit';
+    f.noValidate = true;
+    f.appendChild(l); f.appendChild(i); f.appendChild(b);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); say('One moment...');
+      post({ action: 'post', token: read(ME).token, url: i.value }).then(function (j) {
+        if (!j.gained) return say(ERR[j.error] || 'Something went wrong. Please try again.', true);
+        return load().then(function () { say('Added: 100 points. We check every post.'); });
+      }).catch(function () { say('No connection. Please try again.', true); });
+    });
+    page.appendChild(f);
+  }
+
   function drawMe(m) {
     var me = read(ME);
     page.textContent = '';
@@ -160,25 +194,23 @@
       s.appendChild(stat(m.today + ' / 5', 'grids today'));
     }
     page.appendChild(s);
-    if (m.friend && m.played >= 3) page.appendChild(el('p', '', 'Thank you! Your friend got the 50 points. A new grid is out every day.'));
+    if (m.friend && m.played >= 3) page.appendChild(el('p', '', 'Thank you! Your friend got the 300 points. A new grid is out every day.'));
     var g = nextGrid(m.dates);
     if (g && !closed && (m.friend || m.today < 5)) {
       var a = el('a', 'c-btn', g.today ? 'Play today\'s grid' : 'Play the grid of ' + new Date(g.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' }));
       a.href = g.href; page.appendChild(a);
     } else if (!closed && m.today >= 5 && !m.friend) page.appendChild(el('p', '', NOTE.cap));
     if (!m.friend) {
-      page.appendChild(el('h3', '', 'Your three friends'));
-      var ul = el('ol', 'c-friends');
-      for (var i = 0; i < 3; i++) {
-        var k = m.friends[i];
-        ul.appendChild(el('li', k >= 3 ? 'ok' : '', k === undefined ? 'Not invited yet' : k >= 3 ? 'Done: 50 points' : 'Joined: ' + Math.min(k, 3) + ' of 3 grids'));
-      }
-      page.appendChild(ul);
+      var link = location.origin + '/contest/?i=' + m.code;
+      var done = m.friends.filter(function (k) { return k >= 3; }).length, on = m.friends.filter(function (k) { return k < 3; });
+      page.appendChild(el('h3', '', 'Invite friends: 300 points each'));
+      page.appendChild(el('p', '', !m.friends.length ? 'Nobody has joined with your link yet. There is no limit.'
+        : n(done, 'friend', 'friends') + ' counted' + (on.length ? ', ' + on.length + ' on the way (' + on.slice(0, 8).map(function (k) { return k + ' of 3 grids'; }).join(', ') + (on.length > 8 ? '...' : '') + ')' : '') + '. There is no limit.'));
       if (!closed) {
-        var link = location.origin + '/contest/?i=' + m.code;
-        page.appendChild(button('Copy my invitation link', 'c-btn', function () { copy(link, 'Link copied. Send it to three friends.'); }));
+        page.appendChild(button('Copy my invitation link', 'c-btn', function () { copy(link, 'Link copied. Send it to your friends.'); }));
         if (navigator.share) page.appendChild(button('Share it', 'c-btn alt', function () { navigator.share({ title: 'Statedoku', text: 'Play 3 grids of this US states puzzle with me:', url: link }).catch(function () {}); }));
       }
+      drawPosts(m, link);
     }
     page.appendChild(status());
     var p = el('p', 'c-small');
@@ -197,11 +229,11 @@
     host.textContent = '';
     if (!b.rows.length) { host.appendChild(el('p', '', 'Nobody has joined yet. Be the first.')); return; }
     var t = el('table', 'c-table'), h = el('tr');
-    ['Rank', 'Player', 'Points', 'Won', 'Friends'].forEach(function (x) { var th = el('th', '', x); th.scope = 'col'; h.appendChild(th); });
+    ['Rank', 'Player', 'Points', 'Won', 'Friends', 'Posts'].forEach(function (x) { var th = el('th', '', x); th.scope = 'col'; h.appendChild(th); });
     var th = el('thead'), tb = el('tbody'); th.appendChild(h); t.appendChild(th);
     b.rows.forEach(function (r) {
       var tr = el('tr', r.name === me.name ? 'me' : '');
-      [r.rank, r.name, r.points, r.won + ' / ' + r.played, r.friends + ' / 3'].forEach(function (x) { tr.appendChild(el('td', '', String(x))); });
+      [r.rank, r.name, r.points, r.won + ' / ' + r.played, r.friends, r.posts].forEach(function (x) { tr.appendChild(el('td', '', String(x))); });
       tb.appendChild(tr);
     });
     t.appendChild(tb); host.appendChild(t);
@@ -223,7 +255,14 @@
     }).catch(function () { page.textContent = ''; page.appendChild(el('p', '', 'The scores could not load.')); page.appendChild(button('Try again', 'c-btn', load)); });
   }
 
+  function friendView() {
+    document.querySelectorAll('.c-cand').forEach(function (e) { e.hidden = true; });
+    var h = document.querySelector('h1'); if (h) h.textContent = 'The Statedoku contest';
+    document.title = 'The Statedoku contest';
+  }
+
   if (page) {
+    if ((read(ME) || {}).friend || (invite && !read(ME))) friendView();
     var k = (location.hash.match(/^#k=([0-9a-f]{32})$/) || [])[1];
     if (k) {
       // The private link of another device: adopt it, and take it out of the address bar.
