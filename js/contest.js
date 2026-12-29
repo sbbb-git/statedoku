@@ -1,5 +1,5 @@
 // The candidates' contest (30 December 2026): the page /contest/ and, for a
-// player who joined it, one line under the result of the daily game.
+// player who joined it, one line under the result of the daily game. The ranking is never shown.
 // game.js loads this file only when statedoku_v1_contest exists, after adding
 // the finished grid to statedoku_v1_contest_q; nobody else ever fetches it.
 (function () {
@@ -83,7 +83,7 @@
     else if (!j) msg = 'Your grid is saved. It will be sent when the connection is back.';
     else if (j.counted === 'yes') {
       msg = friend ? (j.played >= 3 ? 'Thank you! You played your 3 grids and your friend got the points.' : 'Grid ' + j.played + ' of 3 for your friend.')
-        : '+' + j.gained + ' points. You have ' + j.points + ' points, rank ' + j.rank + ' of ' + j.players + '.';
+        : '+' + j.gained + ' points. You have ' + j.points + ' points.';
     } else if (j.counted === 'fast') msg = 'Your grid will be counted in a few seconds.';
     else msg = NOTE[j.counted] || NOTE[j.error] || 'This grid could not be counted.';
     box.appendChild(el('b', '', 'Contest: '));
@@ -92,7 +92,7 @@
       var g = nextGrid(j && j.dates);
       if (g && !(j && (j.counted === 'cap' || j.error))) { var a = el('a', '', 'Next grid that counts'); a.href = g.href; a.style.cssText = 'color:#0F2147;font-weight:700'; box.appendChild(a); box.appendChild(document.createTextNode(' · ')); }
     }
-    var c = el('a', '', friend ? 'My progress' : 'Ranking'); c.href = '/contest/'; c.style.cssText = 'color:#0F2147;font-weight:700';
+    var c = el('a', '', friend ? 'My progress' : 'My score'); c.href = '/contest/'; c.style.cssText = 'color:#0F2147;font-weight:700';
     box.appendChild(c);
   }
 
@@ -129,7 +129,7 @@
 
   function drawJoin() {
     page.textContent = '';
-    if (closed) { page.appendChild(el('p', '', 'The contest is over. The final ranking is below.')); return; }
+    if (closed) { page.appendChild(el('p', '', 'The contest is over.')); return; }
     if (invite) {
       page.appendChild(el('h2', '', 'A friend invites you to play'));
       page.appendChild(el('p', '', 'Statedoku is a free daily puzzle about the 50 US states. Finish 3 grids, won or lost, and your friend scores 300 points. No account and no email.'));
@@ -141,7 +141,7 @@
     var f = el('form', 'c-form'), l = el('label', '', 'Your nickname'), i = el('input');
     l.htmlFor = i.id = 'c-name'; i.maxLength = 20; i.required = true; i.autocomplete = 'off';
     f.appendChild(l); f.appendChild(i);
-    f.appendChild(el('p', 'c-small', 'It is shown in the ranking, so avoid your full name. Reply to our email with it: that is how we link your score to your application.'));
+    f.appendChild(el('p', 'c-small', 'Only we see it. Reply to our email with it: that is how we link your score to your application.'));
     var b = el('button', 'c-btn', 'Join'); b.type = 'submit'; f.appendChild(b);
     f.addEventListener('submit', function (e) { e.preventDefault(); enter({ name: i.value }, load); });
     page.appendChild(f); page.appendChild(status());
@@ -188,7 +188,6 @@
     if (m.friend) s.appendChild(stat(Math.min(m.played, 3) + ' / 3', 'grids finished'));
     else {
       s.appendChild(stat(m.points, m.points === 1 ? 'point' : 'points'));
-      s.appendChild(stat(m.rank + ' / ' + m.players, 'rank'));
       s.appendChild(stat(m.played, m.played === 1 ? 'grid finished' : 'grids finished'));
       s.appendChild(stat(m.won, m.won === 1 ? 'grid won' : 'grids won'));
       s.appendChild(stat(m.today + ' / 5', 'grids today'));
@@ -224,27 +223,10 @@
     page.appendChild(p);
   }
 
-  function drawBoard(b) {
-    var host = document.getElementById('c-board'), me = read(ME) || {};
-    host.textContent = '';
-    if (!b.rows.length) { host.appendChild(el('p', '', 'Nobody has joined yet. Be the first.')); return; }
-    var t = el('table', 'c-table'), h = el('tr');
-    ['Rank', 'Player', 'Points', 'Won', 'Friends', 'Posts'].forEach(function (x) { var th = el('th', '', x); th.scope = 'col'; h.appendChild(th); });
-    var th = el('thead'), tb = el('tbody'); th.appendChild(h); t.appendChild(th);
-    b.rows.forEach(function (r) {
-      var tr = el('tr', r.name === me.name ? 'me' : '');
-      [r.rank, r.name, r.points, r.won + ' / ' + r.played, r.friends, r.posts].forEach(function (x) { tr.appendChild(el('td', '', String(x))); });
-      tb.appendChild(tr);
-    });
-    t.appendChild(tb); host.appendChild(t);
-    host.appendChild(el('p', 'c-small', n(b.players, 'player', 'players') + (b.open ? '' : ', final ranking') + '.'));
-  }
-
   function load() {
     var me = read(ME);
-    return flush().then(function () { return fetch('/api/contest?board=1').then(function (r) { if (!r.ok) throw 0; return r.json(); }); }).then(function (b) {
+    return flush().then(function () { return fetch('/api/contest').then(function (r) { if (!r.ok) throw 0; return r.json(); }); }).then(function (b) {
       closed = !b.open;
-      drawBoard(b);
       me = read(ME);
       if (!me) return drawJoin();
       return post({ action: 'me', token: me.token }).then(function (m) {

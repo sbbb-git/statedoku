@@ -312,7 +312,9 @@ deploy fails until they are removed (or extended by the owner).
 parties", step 1 of the hiring process, as on his other site; step 2 is an
 interview with HR and the founder). `/contest/` (noindex, no ads, linked from no
 indexable page; the link is in the email to candidates) shows each candidate
-their points, rank and invited friends, and the ranking. `functions/api/contest.js`
+their own points and invited friends only. The ranking is never public (owner:
+"le classement doit pas être visible"): not on the page, not in the API, and no
+rank or number of players either; the owner reads it on `admin/dashboard/`. `functions/api/contest.js`
 holds the rules (`RULES`): 10 points a finished grid, 15 more when won, 300 per
 invited friend who finishes 3 grids (no limit, owner's choice), 100 per public post
 on X, LinkedIn, TikTok or Instagram (one per network, #contest required as the

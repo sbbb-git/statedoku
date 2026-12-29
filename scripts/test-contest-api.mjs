@@ -68,9 +68,9 @@ for (let f = 0; f < 4; f++) {
 }
 ok((await call({ action: 'join', invite: "' OR 1=1" })).j.error === 'invite', 'bad invite');
 await play(b.token, 0);
-r = await call(null, { q: '?board=1' });
-ok(r.j.players === 2 && r.j.rows[0].name === 'Ada L' && r.j.rows[0].rank === 1 && r.j.rows[1].points === 25, 'ranking, friends not listed');
-ok(!JSON.stringify(r.j).includes(a.code) && !JSON.stringify(r.j).includes(a.token), 'the ranking gives no code');
+// The ranking is the owner's: nothing public tells a rank, a nickname or a number of players.
+r = await call(null, { q: '?board=1' }); ok(Object.keys(r.j).sort().join() === 'ends,open,rules', 'no public ranking');
+r = await call({ action: 'me', token: a.token }); ok(!('rank' in r.j) && !('players' in r.j) && !JSON.stringify(r.j).includes('Bo'), 'a candidate sees only their own score');
 // Posts: one per network, never the same link twice, the owner can refuse one.
 const post = (token, url) => call({ action: 'post', token, url });
 for (const bad of ['', 'https://facebook.com/x/posts/123456789', 'https://x.com/home', 'https://evil.test/x.com/a/status/12345678', 'https://x.com.evil.test/a/status/12345678', 'javascript:alert(1)', 'https://instagram.com/stories/me/12345678'])
@@ -82,12 +82,13 @@ for (const u of ['https://www.linkedin.com/posts/ada-l_statedoku-activity-728000
 ok(readPost('https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7280000000000000000/').network === 'linkedin', 'encoded LinkedIn link');
 const adm = async (m, body, key = 'k'.repeat(20)) => m({ env: { ...env, ADMIN_API_KEY: 'k'.repeat(20) }, request: new Request('https://statedoku.com/api/admin/contest', { method: body ? 'POST' : 'GET', headers: { 'x-admin-key': key, 'cf-connecting-ip': '10.9.9.' + (++ip) }, body: body ? JSON.stringify(body) : undefined }) });
 ok((await adm(adminGet, null, 'wrong')).status === 403, 'admin key needed');
-ok((await (await adm(adminGet)).json()).rows[0].links.length === 4, 'the owner sees the posts');
+{ const d = (await (await adm(adminGet)).json()).rows;
+  ok(d.length === 2 && d[0].name === 'Ada L' && d[0].rank === 1 && d[0].links.length === 4 && d[1].points === 25, 'the owner sees the ranking and the posts, friends not listed');
+  ok(!JSON.stringify(d).includes(a.code), 'no code in it'); }
 await adm(adminPost, { url: 'https://x.com/ada/status/1234567890', ok: false });
 ok((await call({ action: 'me', token: a.token })).j.points === 1610, 'a refused post loses its points');
 ok((await post(a.token, 'https://x.com/ada/status/1234567890')).j.error === 'seen', 'a refused link stays refused');
 ok((await post(a.token, 'https://x.com/ada/status/777777777')).j.points === 1710, 'another post may replace it');
-ok(!/x\.com|linkedin/.test(JSON.stringify((await call(null, { q: '?board=1' })).j)), 'the public ranking shows no link');
 const fr = (await call({ action: 'join', invite: a.code })).j; ok((await post(fr.token, 'https://x.com/fr/status/55555555')).s === 403, 'a friend has no post');
 
 now = Date.parse('2026-12-31T05:30:00Z');
@@ -98,7 +99,7 @@ ok((await call({ action: 'grid', token: a.token, date: day(7), won: false })).j.
 ok((await call({ action: 'join', name: 'Late' })).j.error === 'closed', 'no late entry');
 ok((await call({ action: 'me', token: a.token })).j.points === 1760, 'the score stays readable');
 ok((await post(a.token, 'https://x.com/ada/status/888888888')).j.error === 'closed', 'no late post');
-ok((await call({ action: 'leave', token: b.token })).j.left && (await call(null, { q: '?board=1' })).j.players === 1, 'leaving deletes');
-now = PURGE + 1000; await call(null, { q: '?board=1' });
+ok((await call({ action: 'leave', token: b.token })).j.left && (await (await adm(adminGet)).json()).rows.length === 1, 'leaving deletes');
+now = PURGE + 1000; await call();
 ok(sq.prepare('SELECT COUNT(*) n FROM contest_players').get().n === 0 && sq.prepare('SELECT COUNT(*) n FROM contest_grids').get().n === 0 && sq.prepare('SELECT COUNT(*) n FROM contest_posts').get().n === 0, 'purged');
 console.log(`contest API: ${checks} checks passed (${RULES.dayCap} grids a day)`);

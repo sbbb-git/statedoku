@@ -165,10 +165,11 @@ const pk = await get(BASE + '/api/picks');
 if (pk.status !== 200 || (await pk.text()).trim() !== 'ok') fail(`/api/picks health answered ${pk.status}`);
 const pkBad = await get(BASE + '/api/picks?date=2020-01-01');
 if (pkBad.status !== 400) fail(`/api/picks answered ${pkBad.status} to a date before the first counted grid`);
-// /api/contest (30 December 2026): the ranking answers, an unknown player is
-// refused; nothing is written. Reading it also runs the purge once its day comes.
+// /api/contest (30 December 2026): the rules answer and say nothing of the
+// players, an unknown player is refused; nothing is written. The GET also runs the purge once its day comes.
 const ct = await get(BASE + '/api/contest?board=1');
-if (ct.status !== 200 || !Array.isArray((await ct.json().catch(() => ({}))).rows)) fail(`/api/contest answered ${ct.status} for the ranking`);
+const ctj = await ct.json().catch(() => ({}));
+if (ct.status !== 200 || !ctj.rules || ctj.rows || ctj.players !== undefined) fail(`/api/contest answered ${ct.status}, or shows the ranking`);
 const ctBad = await get(BASE + '/api/contest', { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/json' }, body: '{"action":"me","token":"nope"}' });
 if (ctBad.status !== 404) fail(`/api/contest answered ${ctBad.status} to an unknown player`);
 // HEAD on the sitemap and the public API answers like GET (7 December 2026: it was a 404).

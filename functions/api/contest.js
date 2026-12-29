@@ -2,11 +2,13 @@
 // contest, step 1 of the hiring process (owner's request). Page: /contest/.
 //
 // GET                 { open, ends, rules }
-// GET ?board=1        the ranking: rank, nickname, points, grids, wins, friends
+// The ranking is never public (owner, 30 December 2026: "le classement doit pas
+// être visible"): no rank, no number of players, no other nickname leaves here.
+// The owner reads it on admin/dashboard/ (/api/admin/contest).
 // POST { action }     JSON, same site only
 //   join  { name }            a candidate: { token, code }
 //   join  { invite }          a friend, never ranked and never named: { token }
-//   me    { token }           points, rank, friends' progress, grids counted
+//   me    { token }           points, friends' progress, grids counted
 //   grid  { token, date, won, picks }   one finished grid
 //   post  { token, url }      the link of a public post, one per network
 //   leave { token }           deletes the player, their grids, posts and link
@@ -15,10 +17,10 @@
 // (functions/_shared/picks-cells.js). A loss is the page's word, so it is worth
 // little and DAY_CAP bounds it. Stored: a nickname, a random code, the hash of
 // a random token, the grids. the links of
-// the posts (never in the public ranking: they carry a real name; the owner
-// checks them on admin/dashboard/). No email, no IP, nothing about the application:
+// the posts (never public: they carry a real name; the owner checks
+// them on admin/dashboard/). No email, no IP, nothing about the application:
 // candidates send their nickname by email. PURGE deletes everything (the
-// check after each deploy reads the ranking, so it happens without a visitor).
+// check after each deploy calls GET, so it happens without a visitor).
 // Bindings: STATS_DB (D1).
 
 import { rateLimit, getClientIp } from '../_shared/ratelimit.js';
@@ -122,7 +124,7 @@ async function me(db, p, now) {
   const { results: posts } = await db.prepare(`SELECT network, url, ok FROM contest_posts WHERE code = ? ORDER BY at`).bind(p.code).all();
   const rows = await ranking(db);
   const mine = rows.find(r => r.code === p.code);
-  return { ...out, name: p.name, code: p.code, friends: fr.map(r => r.n), posts, points: mine.points, rank: mine.rank, players: rows.length };
+  return { ...out, name: p.name, code: p.code, friends: fr.map(r => r.n), posts, points: mine.points };
 }
 
 async function join(db, b, now) {
@@ -191,14 +193,8 @@ export async function handle(request, env, now) {
   const db = env.STATS_DB;
   const open = now <= ENDS;
   if (request.method === 'GET') {
-    if (new URL(request.url).searchParams.get('board') === null) return json({ open, ends: new Date(ENDS).toISOString(), rules: RULES });
-    if (!db) return no('unavailable', 503);
-    if (!rateLimit('contest-get:' + getClientIp(request), 60, 60_000).ok) return no('slow', 429);
-    return withTables(db, async () => {
-      if (now > PURGE) { await db.batch([db.prepare(`DELETE FROM contest_grids`), db.prepare(`DELETE FROM contest_posts`), db.prepare(`DELETE FROM contest_players`)]); return json({ open, players: 0, rows: [] }); }
-      const rows = await ranking(db);
-      return json({ open, players: rows.length, rows: rows.slice(0, 100).map(({ code, ...r }) => r) });
-    });
+    if (db && now > PURGE) await withTables(db, () => db.batch(['grids', 'posts', 'players'].map(t => db.prepare(`DELETE FROM contest_${t}`))));
+    return json({ open, ends: new Date(ENDS).toISOString(), rules: RULES });
   }
   if (!db) return no('unavailable', 503);
   const origin = request.headers.get('origin');
