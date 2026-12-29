@@ -20,3 +20,21 @@ try {
     for (const n of rows) console.log(`  ${n.dueAt} ${n.channelService} | ${clean(n.text).slice(0, 60)}${n.error ? ' | ' + clean(n.error.message).slice(0, 300) : ''}`);
   }
 } catch (e) { console.log('::warning::could not read the recent Buffer posts: ' + clean(e.message).slice(0, 600)); }
+// Why a channel may refuse a post without leaving an error behind (28 and 29
+// December 2026: no YouTube Short, nothing in Buffer): its connection state
+// and what is left of its daily limit. One query each, so an unknown field
+// only loses its own line.
+try {
+  const org = (await gql('query { account { organizations { id } } }')).account.organizations[0].id;
+  const chans = (await gql(`query { channels(input: { organizationId: ${JSON.stringify(org)} }) { id service } }`)).channels;
+  for (const f of ['isDisconnected', 'isLocked', 'isQueuePaused']) {
+    try { const d = await gql(`query { channels(input: { organizationId: ${JSON.stringify(org)} }) { service ${f} } }`); console.log(`${f}: ` + d.channels.map((c) => `${c.service} ${c[f]}`).join(', ')); }
+    catch (e) { console.log(`${f}: ${clean(e.message).slice(0, 200)}`); }
+  }
+  for (const day of [0, 1]) {
+    const date = new Date(Date.now() + day * 86400e3).toISOString();
+    try { const d = await gql(`query { dailyPostingLimits(input: { channelIds: ${JSON.stringify(chans.map((c) => c.id))}, date: ${JSON.stringify(date)} }) { channelId sent scheduled limit isAtLimit } }`);
+      for (const l of d.dailyPostingLimits) console.log(`limit ${date.slice(0, 10)}: ${chans.find((c) => c.id === l.channelId)?.service} sent ${l.sent}, scheduled ${l.scheduled}, limit ${l.limit}, at limit ${l.isAtLimit}`); }
+    catch (e) { console.log(`limit: ${clean(e.message).slice(0, 300)}`); }
+  }
+} catch (e) { console.log('::warning::could not read the channels: ' + clean(e.message).slice(0, 300)); }
