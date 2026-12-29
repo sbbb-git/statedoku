@@ -76,6 +76,16 @@
       <div id="reviews-list" style="max-height:600px;overflow:auto"></div>
     </div>
 
+    <!-- The candidates' contest (/api/admin/contest, 30 December 2026) -->
+    <div class="panel" id="contest-panel">
+      <h2>Concours des candidats</h2>
+      <p style="font-size:.88rem;color:var(--text-2);margin-bottom:10px">
+        Classement et publications déclarées. Même clé que ci-dessus. Ouvre chaque lien : une publication refusée perd ses 100 points.
+      </p>
+      <button id="contest-load" class="link-btn" style="border:none;margin-bottom:14px">Charger le classement</button>
+      <div id="contest-out" style="max-height:600px;overflow:auto;font-size:.9rem;color:var(--text-2)"></div>
+    </div>
+
     <!-- Cloudflare Web Analytics CTA -->
     <div class="panel">
       <h2>🌍 Visitor analytics (Cloudflare)</h2>
@@ -262,6 +272,45 @@ document.addEventListener('DOMContentLoaded', () => {
       revSum.textContent = 'Échec du chargement.';
     }
   });
+
+  // ── The contest. Nicknames and links come from candidates: textContent only,
+  // and a link is opened only when it is one of the four networks. ──
+  const conOut = document.getElementById('contest-out');
+  async function contest(body) {
+    const key = keyInput.value.trim();
+    if (!key) { conOut.textContent = 'Entre la clé dans le champ ci-dessus.'; return; }
+    sessionStorage.setItem(SK_KEY, key);
+    try {
+      const r = await fetch('/api/admin/contest', body
+        ? { method: 'POST', headers: { 'x-admin-key': key, 'content-type': 'application/json' }, body: JSON.stringify(body) }
+        : { headers: { 'x-admin-key': key }, cache: 'no-store' });
+      if (!r.ok) { conOut.textContent = `Erreur ${r.status}`; return; }
+      const d = await r.json();
+      conOut.textContent = d.rows.length ? '' : 'Aucun candidat inscrit pour le moment.';
+      d.rows.forEach(v => {
+        const card = document.createElement('div');
+        card.style.cssText = 'border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff;overflow-wrap:anywhere';
+        const head = document.createElement('strong');
+        head.textContent = `${v.rank}. ${v.name} : ${v.points} points`;
+        const sub = document.createElement('div');
+        sub.textContent = `${v.played} parties, ${v.won} gagnées, ${v.friends} amis`;
+        card.append(head, sub);
+        v.links.forEach(l => {
+          const row = document.createElement('div'); row.style.marginTop = '6px';
+          const a = document.createElement('a');
+          if (/^https:\/\/(x|linkedin|tiktok|instagram)\.com\//.test(l.url)) a.href = l.url;
+          a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = l.url;
+          const b = document.createElement('button');
+          b.className = 'link-btn'; b.style.cssText = 'border:none;margin-left:8px;padding:4px 10px';
+          b.textContent = l.ok ? 'Refuser' : 'Accepter';
+          b.addEventListener('click', () => contest({ url: l.url, ok: !l.ok }));
+          row.append(a, l.ok ? '' : ' (refusée)', b); card.appendChild(row);
+        });
+        conOut.appendChild(card);
+      });
+    } catch (e) { conOut.textContent = 'Échec du chargement.'; }
+  }
+  document.getElementById('contest-load').addEventListener('click', () => contest());
 
   function formatStats(s) {
     let lines = [];

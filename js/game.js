@@ -1255,7 +1255,7 @@ const Game = (() => {
     if (typeof Analytics !== 'undefined') {
       Analytics.track('puzzle_lost', { puzzle_date: _dateStr, mistakes: _gaveUp ? _errors : MAX_ERRORS, streak: _streakBand() });
     }
-    setTimeout(() => _showGameOverBanner(), 350);
+    setTimeout(() => { _showGameOverBanner(); _contest('gameover'); }, 350);
   }
 
   function _showGameOverBanner() {
@@ -1402,6 +1402,24 @@ const Game = (() => {
       sum += _cellShares(r, c)[id] || 0;
     }
     return sum;
+  }
+
+  // The candidates' contest (30 December 2026, /contest/): a player who joined it
+  // has statedoku_v1_contest. The finished grid waits in _contest_q, where
+  // js/contest.js takes it; nobody else loads that file.
+  function _contest(which) {
+    if (!Store.get(CONFIG.STORAGE_KEY + '_contest') || _noSync || !_picksEligible()) return;
+    if (!_gaveUp) {
+      const KEY = CONFIG.STORAGE_KEY + '_contest_q';
+      let q = Store.json(KEY, []); if (!Array.isArray(q)) q = [];
+      if (!q.some(g => g && g.date === _dateStr)) q.push({ date: _dateStr, won: _solved, picks: _solved ? _grid.flat() : [] });
+      Store.set(KEY, JSON.stringify(q));
+    }
+    const show = () => { if (window.SDContest) SDContest.result(which, _gaveUp); };
+    if (window.SDContest) return show();
+    const s = document.createElement('script');
+    s.src = '/js/contest.js?v=3'; s.onload = show;
+    document.head.appendChild(s);
   }
 
   // Grids from 27 October 2026 only: before it most cells accepted one state.
@@ -1566,7 +1584,7 @@ const Game = (() => {
       Analytics.track('puzzle_solve', { puzzle_date: _dateStr, time_seconds: elapsed, mistakes: _errors, streak: _streakBand() });
     }
 
-    setTimeout(() => { _showSolvedBanner(); _renderCells(); }, 350);
+    setTimeout(() => { _showSolvedBanner(); _renderCells(); _contest('solved'); }, 350);
   }
 
   function _showSolvedBanner() {

@@ -5,7 +5,7 @@
 // cache-bust pass rewrites 2,000 pages without changing a word, and
 // stamping them all as fresh is what gets lastmod discounted.
 export const LASTMOD = {
-  "/": "2026-12-07",
+  "/": "2026-12-26",
   "/about/": "2026-12-01",
   "/api/": "2026-08-07",
   "/archive/": "2026-10-25",
@@ -103,7 +103,7 @@ export const LASTMOD = {
   "/es/play/swing-states/": "2026-12-07",
   "/es/play/thirteen-colonies/": "2026-12-07",
   "/es/play/time-zones/": "2026-12-07",
-  "/es/privacy/": "2026-12-14",
+  "/es/privacy/": "2026-12-29",
   "/es/states/": "2026-12-23",
   "/es/states/alabama/": "2026-12-23",
   "/es/states/alaska/": "2026-12-23",
@@ -225,7 +225,7 @@ export const LASTMOD = {
   "/fr/play/swing-states/": "2026-12-07",
   "/fr/play/thirteen-colonies/": "2026-12-07",
   "/fr/play/time-zones/": "2026-12-07",
-  "/fr/privacy/": "2026-12-14",
+  "/fr/privacy/": "2026-12-29",
   "/fr/terms/": "2026-09-02",
   "/fr/widgets/": "2026-11-04",
   "/how-to-play/": "2026-12-07",
@@ -363,7 +363,7 @@ export const LASTMOD = {
   "/play/thirteen-colonies/": "2026-12-07",
   "/play/time-zones/": "2026-12-07",
   "/press/": "2026-11-19",
-  "/privacy/": "2026-12-14",
+  "/privacy/": "2026-12-29",
   "/quiz/": "2026-11-04",
   "/regions/": "2026-10-07",
   "/regions/east-north-central/": "2026-08-09",

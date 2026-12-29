@@ -165,6 +165,13 @@ const pk = await get(BASE + '/api/picks');
 if (pk.status !== 200 || (await pk.text()).trim() !== 'ok') fail(`/api/picks health answered ${pk.status}`);
 const pkBad = await get(BASE + '/api/picks?date=2020-01-01');
 if (pkBad.status !== 400) fail(`/api/picks answered ${pkBad.status} to a date before the first counted grid`);
+// /api/contest (30 December 2026): the rules answer and say nothing of the
+// players, an unknown player is refused; nothing is written. The GET also runs the purge once its day comes.
+const ct = await get(BASE + '/api/contest?board=1');
+const ctj = await ct.json().catch(() => ({}));
+if (ct.status !== 200 || !ctj.rules || ctj.rows || ctj.players !== undefined) fail(`/api/contest answered ${ct.status}, or shows the ranking`);
+const ctBad = await get(BASE + '/api/contest', { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/json' }, body: '{"action":"me","token":"nope"}' });
+if (ctBad.status !== 404) fail(`/api/contest answered ${ctBad.status} to an unknown player`);
 // HEAD on the sitemap and the public API answers like GET (7 December 2026: it was a 404).
 for (const u of ['/sitemap.xml', '/api/states']) {
   const hd = await get(BASE + u, { method: 'HEAD', headers: { 'user-agent': UA } });
@@ -184,7 +191,7 @@ for (const l of ['en', 'fr', 'es']) {
   if (si.status !== 200) fail(`/data/search-${l}.json answered ${si.status}`);
   else { try { const j = await si.json(); if (!j || !(Array.isArray(j) ? j.length : (j.pages || j.items || Object.keys(j)).length)) fail(`/data/search-${l}.json is empty`); } catch { fail(`/data/search-${l}.json is not JSON`); } }
 }
-console.log(`endpoints: 17 checked (/api/events, manifest, states.json, IndexNow key, /api/feedback twice, /api/apply twice, /api/picks twice, three search indexes, HEAD on the sitemap and /api/states, /api/events twice for the games); careers form ${apReady ? 'ready' : 'not ready (no RESEND_API_KEY on the Pages project, or no opening): the pages show the email address'}`);
+console.log(`endpoints: 19 checked (/api/contest twice, /api/events, manifest, states.json, IndexNow key, /api/feedback twice, /api/apply twice, /api/picks twice, three search indexes, HEAD on the sitemap and /api/states, /api/events twice for the games); careers form ${apReady ? 'ready' : 'not ready (no RESEND_API_KEY on the Pages project, or no opening): the pages show the email address'}`);
 
 if (failures) { console.log(`${failures} failure(s)`); process.exit(1); }
 console.log('production check passed');
