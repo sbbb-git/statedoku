@@ -18,11 +18,11 @@ for (const v of [...videos, ...kept].sort((a, b) => a.date < b.date ? -1 : 1)) {
   if (!fs.existsSync(path.join(ROOT, 'media/videos', v.slug + '.mp4'))) throw new Error('missing ' + v.slug);
   const url = `https://statedoku.com/media/videos/${v.slug}.mp4`, tags = v.tags.map(t => '#' + t).join(' ');
   // plain: news and other serious subjects carry no call to play.
-  const cta = v.plain ? '' : '\n\nA new US map puzzle every day, free: link in bio.';
+  const cta = v.plain ? '' : v.page ? `\n\nFree, no email: statedoku.com${v.page.replace(/\/$/, '')}` : '\n\nA new US map puzzle every day, free: link in bio.';
   bank.videos.splice(day(v.date), 0, { n: v.n, format: 'duo', by: v.by, slug: v.slug,
-    text: `${v.text} ${tags}${v.plain ? '' : ` https://statedoku.com/?utm_source=x&utm_medium=video&utm_campaign=${v.slug.slice(4)}`}`, url,
+    text: `${v.text} ${tags}${v.plain ? '' : ` https://statedoku.com${v.page || '/'}?utm_source=x&utm_medium=video&utm_campaign=${v.slug.slice(4)}`}`, url,
     tiktok: `${v.text}${cta}\n\n${tags} ${v.plain ? "#usa" : "#usa #50states"}`, vertical_url: url,
-    youtube: { title: v.title, description: `${v.text}\n\n${v.plain ? 'Statedoku: US geography, one map a day.' : 'A new US map puzzle every day, free, no sign-up: statedoku.com (link on the channel page).'}\n\n#shorts ${tags}` } });
+    youtube: { title: v.title, description: `${v.text}\n\n${v.plain ? 'Statedoku: US geography, one map a day.' : v.page ? `Free, no email: statedoku.com${v.page.replace(/\/$/, '')}` : 'A new US map puzzle every day, free, no sign-up: statedoku.com (link on the channel page).'}\n\n#shorts ${tags}` } });
 }
 bank.note_duo = 'z01 onwards: the duo series from 28 December 2026 (scripts/video/duo.json, add-duo.cjs); `by` is the author.';
 for (const k of ['n', 'slug', 'text', 'tiktok']) if (new Set(bank.videos.map(v => v[k])).size !== bank.videos.length) throw new Error('duplicate ' + k);

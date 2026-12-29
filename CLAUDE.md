@@ -972,6 +972,8 @@ characters. A new video ships only after both authors reviewed it.
 Real animation only (owner, 28 December 2026: "trop juste des illustrations"): in every
 shot something or someone does a full action; a zoom on a still does not count. z12 to
 z14, stills with camera moves, sit in `waiting` in `duo.json` until they are animated.
+z19 (30 December) announces the contest: `page` in `duo.json` sends the three texts to that
+page instead of the homepage.
 News videos (US and Cuba, z04 to z11, 28 December 2026): `plain: true` in
 `duo.json` drops the call to play. Each claim is attributed, dated on screen and
 fact-checked; no footage of strikes, no side taken, no holiday lights.
