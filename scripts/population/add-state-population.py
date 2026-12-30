@@ -13,7 +13,7 @@ Data: popdata.py and scripts/data/state-maps.json (build-state-maps.py).
 
     python3 scripts/population/add-state-population.py
 """
-import html, json, re, sys
+import html, json, re, struct, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from popdata import *
@@ -79,7 +79,16 @@ def map_section(s, l):
         star = 'The red star marks the capital.'
     base = f'/img/maps/states/{slug}'
     A = 'font-weight:700;color:var(--navy);'
+    # Licence metadata for image search (the "Licensable" badge), as on /learn/us-map/:
+    # "florida map" and "texas map" are the largest demand the state pages serve, and
+    # that demand is mostly image results. Sizes are read from the files.
+    pw, ph = struct.unpack('>II', (ROOT / f'img/maps/states/{slug}-map.png').read_bytes()[16:24])
+    S = 'https://statedoku.com'
+    who = {'license': S + ll, 'acquireLicensePage': S + ll, 'creditText': 'Statedoku', 'copyrightNotice': 'Statedoku', 'creator': {'@type': 'Organization', 'name': 'Statedoku', 'url': S + '/'}}
+    ld = json.dumps([{'@context': 'https://schema.org', '@type': 'ImageObject', 'contentUrl': f'{S}{base}-map.png', 'name': H, 'description': alt, 'width': pw, 'height': ph, **who},
+                     {'@context': 'https://schema.org', '@type': 'ImageObject', 'contentUrl': f'{S}{base}-county-map.svg', 'name': sm, 'description': alt2, 'width': int(w), 'height': int(h), **who}], ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     return f'''<!-- state-map -->
+    <script type="application/ld+json">{ld}</script>
     <h2 id="map">{esc(H)}</h2>
     <figure style="margin:0 0 14px;"><a href="{base}-map.svg"><img src="{base}-map.png" width="{w}" height="{h}" alt="{esc(alt)}" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;"></a>
       <figcaption style="font-size:.85rem;color:var(--text-2);margin-top:6px;">{star} <a href="{ll}" style="color:var(--text-2);">{lic}</a>. {dl}: <a href="{base}-map.png" download style="{A}">PNG</a>, <a href="{base}-map.svg" download style="{A}">SVG</a>.</figcaption></figure>
