@@ -68,6 +68,10 @@ CITE = re.compile(r'<a href="[^"]*" rel="noopener" data-cite>(.*?)</a>', re.S)
 PRACTICE = re.compile(r'\s*<!-- practice-games -->.*?<!-- /practice-games -->', re.S)
 # The "In the news" line of scripts/news/link-news.py, same treatment.
 NEWS_LINKS = re.compile(r'\s*<!-- news-links -->.*?<!-- /news-links -->', re.S)
+# The licence metadata of a page's maps (ImageObject JSON-LD written by
+# add-state-population.py): it describes the images for image search and changes
+# nothing a reader sees, so adding or refreshing it does not re-date the page.
+MAP_LICENCE = re.compile(r'\s*<script type="application/ld\+json">\[\{"@context":"https://schema\.org","@type":"ImageObject".*?</script>', re.S)
 DECOR = re.compile('[\u2190\u2192\U0001F300-\U0001FAFF\u2600-\u26FF\u2700-\u27BF\uFE0F]')
 
 
@@ -86,6 +90,7 @@ def reader_text(html):
     html = H1_BADGE_NEW.sub('<h1>', html)
     html = PRACTICE.sub('', html)
     html = NEWS_LINKS.sub('', html)
+    html = MAP_LICENCE.sub('', html)
     html = COMMENT.sub('', html)
     html = GA_BLOCK.sub('', html)
     html = THEME.sub('', html)
