@@ -162,7 +162,7 @@ Each game exists in English, French and Spanish: replace /play/ with /fr/play/ o
 
 - [About Statedoku, The Daily US States Puzzle Game](https://statedoku.com/about/): The story behind Statedoku: a free daily puzzle that combines Sudoku logic with American geography. Created independently, no signup required, mobile-first.
 - [Press Kit, Statedoku | Daily US Geography Puzzle](https://statedoku.com/press/): Press kit for Statedoku, daily 3×3 US states puzzle. Logos, screenshots (multiple sizes), founder bio, factsheet, blurbs in EN/FR/ES.
-- [Careers at Statedoku: remote jobs and paid internships in New York](https://statedoku.com/careers/): Statedoku, a free daily US geography puzzle, is hiring remotely in New York State: a full-time SEO and GEO specialist and one paid intern for 2027.
+- [Statedoku careers: remote jobs, paid internships, New York](https://statedoku.com/careers/): Statedoku, a free daily US geography puzzle, is hiring remotely in New York State: a full-time SEO and GEO specialist and one paid intern for 2027.
 - [US States JSON API (Free), Statedoku Developer API](https://statedoku.com/api/): Free public JSON API for US states data: capitals, populations, regions, borders. CORS enabled, no auth required, attribution welcome. Updated 2026.
 - Contact: contact@statedoku.com
 - Community: https://www.reddit.com/r/Statedoku/

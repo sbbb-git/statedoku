@@ -132,7 +132,7 @@ style = tmpl[tmpl.index('  <style>'):tmpl.index('  </style>') + len('  </style>\
 header = tmpl[tmpl.index('<body'):tmpl.index('<main>')]
 footer = tmpl[tmpl.index('</main><footer>'):]
 
-page = f'''{head_top}  <title>{TITLE} | Statedoku</title>
+page = f'''{head_top}  <title>{TITLE}</title>
   <meta name="description" content="{DESC}">
   <meta name="keywords" content="us flag, flag of the united states, united states flag, american flag, 50 stars, 13 stripes, flag history">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -363,7 +363,7 @@ body_fr = nb(f'''  <section class="lt-hero">
 
 '''
 
-page_fr = f'''{head_top_fr}  <title>{nb(TITLE_FR)} | Statedoku</title>
+page_fr = f'''{head_top_fr}  <title>{nb(TITLE_FR)}</title>
   <meta name="description" content="{DESC_FR}">
   <meta name="keywords" content="drapeau américain, drapeau des États-Unis, 50 étoiles, 13 bandes, histoire du drapeau">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -514,7 +514,7 @@ body_es = f'''  <section class="lt-hero">
 
 '''
 
-page_es = f'''{head_top_es}  <title>{TITLE_ES} | Statedoku</title>
+page_es = f'''{head_top_es}  <title>{TITLE_ES}</title>
   <meta name="description" content="{DESC_ES}">
   <meta name="keywords" content="bandera de Estados Unidos, bandera estadounidense, 50 estrellas, 13 franjas, historia de la bandera">
   <meta name="robots" content="index, follow, max-image-preview:large">

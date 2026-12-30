@@ -346,7 +346,7 @@ def job_page(o):
 
 def hub_page():
     path = '/careers/'
-    title = 'Careers at Statedoku: remote jobs and paid internships in New York'
+    title = 'Statedoku careers: remote jobs, paid internships, New York'
     interns = [o for o in OPENINGS if o.get('kind') != 'job']
     jobs = [o for o in OPENINGS if o.get('kind') == 'job']
     words = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six'}

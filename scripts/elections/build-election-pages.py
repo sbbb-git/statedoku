@@ -106,7 +106,7 @@ T = {
      ('Which state has picked the winner most often since 1976?', f'Ohio, in 12 of the {F["n76"]} elections; the only miss was 2020.'),
      (f'Which states changed sides between {F["prev"]} and {F["last"]}?', f'{names("en", F["flips"])}, all from the Democratic to the Republican candidate.')]),
  'fr': dict(
-   title='Présidentielles américaines par État, cartes de 1804 à 2024 | Statedoku',
+   title='Présidentielles américaines par État, cartes de 1804 à 2024',
    desc="Toutes les présidentielles américaines sur une carte interactive, de 1804 à 2024 : qui a gagné chaque État, les grands électeurs et le vote populaire.",
    h1='Les élections présidentielles américaines État par État, de 1804 à 2024', crumb='Cartes des présidentielles',
    sub="Choisissez une année pour voir qui a gagné chaque État, et touchez un État pour tout son historique.",
