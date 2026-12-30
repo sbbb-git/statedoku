@@ -591,6 +591,10 @@ rebuilds them and the source links, then commit and run
   title and the description of the 100 EN and ES state pages (Colorado EN and
   Wyoming ES keep their titles: they already rank). Each December: add the new
   file, change `YEAR`, fix the asserts and the prose they guard, fact-check.
+  Since 30 December 2026 it also writes, right after `<!-- state-map -->`, a
+  JSON-LD array of two ImageObject (the state map and the county map) with
+  the licence, credit and creator of `/learn/us-map/`; `reader_text` drops it
+  (`MAP_LICENCE` in `build-sitemap-lastmod.py`), so it never re-dates a page.
 - **Maps**: `scripts/maps/build-state-maps.py` (50 state maps with cities and
   50 county maps, `img/maps/states/`) and `build-us-maps.py` (the country with
   names, capitals, abbreviations, blank, `img/maps/us/`), from Census
