@@ -1,6 +1,6 @@
 {
   "source": "statedoku-audience",
-  "collected_at": "2027-01-01T21:39:18.539Z",
+  "collected_at": "2027-01-01T22:41:27.126Z",
   "site": "https://statedoku.com",
   "gameplay": {
     "totals": [
@@ -312,7 +312,7 @@
     "countries": [
       {
         "country": "US",
-        "n": 1911
+        "n": 1908
       },
       {
         "country": "AU",
@@ -414,7 +414,7 @@
     "langs": [
       {
         "lang": "en",
-        "n": 2344
+        "n": 2341
       },
       {
         "lang": "fr",
@@ -452,8 +452,8 @@
       {
         "src": "archive",
         "event_type": "puzzle_first_move",
-        "last_7d": 7,
-        "prev_7d": 17
+        "last_7d": 5,
+        "prev_7d": 19
       },
       {
         "src": "archive",
@@ -464,20 +464,20 @@
       {
         "src": "archive",
         "event_type": "puzzle_lost",
-        "last_7d": 2,
-        "prev_7d": 6
+        "last_7d": 1,
+        "prev_7d": 7
       },
       {
         "src": "archive",
         "event_type": "puzzle_solve",
-        "last_7d": 4,
-        "prev_7d": 3
+        "last_7d": 3,
+        "prev_7d": 4
       },
       {
         "src": "archive",
         "event_type": "puzzle_start",
-        "last_7d": 8,
-        "prev_7d": 29
+        "last_7d": 5,
+        "prev_7d": 32
       },
       {
         "src": "direct",
@@ -500,8 +500,8 @@
       {
         "src": "direct",
         "event_type": "puzzle_first_move",
-        "last_7d": 37,
-        "prev_7d": 36
+        "last_7d": 35,
+        "prev_7d": 38
       },
       {
         "src": "direct",
@@ -518,14 +518,14 @@
       {
         "src": "direct",
         "event_type": "puzzle_solve",
-        "last_7d": 12,
-        "prev_7d": 15
+        "last_7d": 10,
+        "prev_7d": 17
       },
       {
         "src": "direct",
         "event_type": "puzzle_start",
-        "last_7d": 117,
-        "prev_7d": 99
+        "last_7d": 115,
+        "prev_7d": 101
       },
       {
         "src": "guide",
@@ -585,7 +585,7 @@
         "src": "other",
         "event_type": "puzzle_first_move",
         "last_7d": 20,
-        "prev_7d": 34
+        "prev_7d": 33
       },
       {
         "src": "other",
@@ -603,13 +603,13 @@
         "src": "other",
         "event_type": "puzzle_solve",
         "last_7d": 4,
-        "prev_7d": 7
+        "prev_7d": 6
       },
       {
         "src": "other",
         "event_type": "puzzle_start",
         "last_7d": 38,
-        "prev_7d": 53
+        "prev_7d": 51
       },
       {
         "src": "search",
@@ -724,14 +724,14 @@
       {
         "streak": "1",
         "event_type": "puzzle_solve",
-        "last_7d": 19,
-        "prev_7d": 19
+        "last_7d": 17,
+        "prev_7d": 21
       },
       {
         "streak": "2-3",
         "event_type": "puzzle_solve",
         "last_7d": 3,
-        "prev_7d": 2
+        "prev_7d": 1
       },
       {
         "streak": "4-7",
@@ -748,14 +748,14 @@
       {
         "streak": "archive",
         "event_type": "puzzle_lost",
-        "last_7d": 14,
-        "prev_7d": 26
+        "last_7d": 13,
+        "prev_7d": 27
       },
       {
         "streak": "archive",
         "event_type": "puzzle_solve",
-        "last_7d": 5,
-        "prev_7d": 9
+        "last_7d": 4,
+        "prev_7d": 10
       }
     ],
     "play": {
@@ -1078,6 +1078,6 @@
         }
       ]
     },
-    "generated_at": "2027-01-01T21:39:20.672Z"
+    "generated_at": "2027-01-01T22:41:30.973Z"
   }
 }
