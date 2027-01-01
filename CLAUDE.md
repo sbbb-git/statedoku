@@ -38,8 +38,10 @@ still works: `cd bot && npx wrangler deploy`.
 The reminder worker in `email-worker/` has its own workflow since 24 December
 2026, "Reminder emails (worker)" (`.github/workflows/email-worker.yml`, modes
 `check` and `deploy`), which first runs `scripts/test-email-worker.mjs`. On
-25 December 2026 the daily email is the Christmas edition (`christmas.js`);
-subscribers only: no mass email to addresses that never asked for one.
+25 December 2026 the daily email is the Christmas edition (`christmas.js`)
+and on 2 January 2027 the New Year edition (`newyear.js`, greetings only,
+owner's request of 1 January); subscribers only: no mass email to addresses
+that never asked for one.
 
 ## History was rewritten on 8 October 2026
 

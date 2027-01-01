@@ -8,6 +8,7 @@
 // ─────────────────────────────────────────────────────────────────────────
 
 import { CHRISTMAS_DATE, christmasEmail } from './christmas.js';
+import { NEW_YEAR_DATE, newYearEmail } from './newyear.js';
 import { sendContestMail } from './contest-mail.js';
 
 const SITE_URL = 'https://statedoku.com';
@@ -88,7 +89,10 @@ function _longDate(lang) {
 async function _sendOne(sub, env) {
   const lang = ['en','fr','es'].includes(sub.lang) ? sub.lang : 'en';
   const playHref = _playUrl(lang, sub);
-  const xmas = _today() === CHRISTMAS_DATE ? christmasEmail(lang, playHref, UNSUB[lang](sub.token)) : null;
+  // A special edition replaces the day's reminder, never adds a second email.
+  const day = _today();
+  const xmas = day === CHRISTMAS_DATE ? christmasEmail(lang, playHref, UNSUB[lang](sub.token))
+    : day === NEW_YEAR_DATE ? newYearEmail(lang, playHref, UNSUB[lang](sub.token)) : null;
   const html = xmas ? xmas.html : `
     <div style="font-family:system-ui,-apple-system,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#0A0A0A;line-height:1.55">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">

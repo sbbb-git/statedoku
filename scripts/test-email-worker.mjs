@@ -24,17 +24,22 @@ async function run(iso) {
   return mails;
 }
 const xmas = { en: 'Merry Christmas', fr: 'joyeux Noël', es: 'feliz Navidad' };
-for (const [iso, isXmas] of [['2026-12-24T16:05:00Z', 0], ['2026-12-25T16:05:00Z', 1], ['2026-12-26T16:05:00Z', 0], ['2027-12-25T16:05:00Z', 0]]) {
+const newYear = { en: 'Happy New Year', fr: 'bonne année', es: 'feliz Año Nuevo' };
+for (const [iso, isXmas, isNewYear] of [['2026-12-24T16:05:00Z', 0], ['2026-12-25T16:05:00Z', 1], ['2026-12-26T16:05:00Z', 0], ['2027-12-25T16:05:00Z', 0],
+  ['2027-01-01T16:05:00Z', 0], ['2027-01-02T16:05:00Z', 0, 1], ['2027-01-03T16:05:00Z', 0], ['2028-01-02T16:05:00Z', 0]]) {
   const mails = await run(iso);
   ok(mails.length === 3, `${iso}: one email each, never two`);
   for (const m of mails) {
     const lang = m.to[0].slice(0, 2);
     ok(m.subject.includes(xmas[lang]) === !!isXmas, `${iso} ${lang}: ${m.subject}`);
     ok(m.html.includes('merry-christmas-2026.jpg') === !!isXmas, 'image');
+    ok(m.subject.includes(newYear[lang]) === !!isNewYear, `${iso} ${lang}: ${m.subject}`);
+    ok(m.html.includes('2027</td>') === !!isNewYear, 'new year heading');
+    ok(isXmas || isNewYear || /grid|grille|cuadrícula/.test(m.subject), 'the plain reminder on an ordinary day');
     ok(m.html.includes(`/api/unsubscribe?token=tok-${lang}`), 'unsubscribe link');
     ok(m.headers['List-Unsubscribe'].includes(`tok-${lang}`), 'unsubscribe header');
     ok(!/undefined|[\u2012-\u2014]/.test(m.html + m.subject), 'clean text');
-    if (isXmas && process.argv[2]) writeFileSync(join(process.argv[2], `mail-${lang}.html`), '<meta charset=utf-8>' + m.html);
+    if ((isXmas || isNewYear) && process.argv[2]) writeFileSync(join(process.argv[2], `mail-${isXmas ? 'christmas' : 'newyear'}-${lang}.html`), '<meta charset=utf-8>' + m.html);
   }
   ok((await run(iso.replace('T16', 'T15'))).length === 0, 'nobody outside their hour');
 }
